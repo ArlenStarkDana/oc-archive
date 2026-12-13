@@ -62,11 +62,14 @@ main{min-height:60vh}
 .sec-h h2{font:700 clamp(22px,3vw,28px)/1.2 var(--serif);margin:0}
 .sec-h .note{margin:0}
 .graph-head{display:block}
-.graph-head .graph-toolbar{width:100%;display:flex;justify-content:flex-end;margin-top:10px}
+.graph-head .graph-toolbar{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-end;margin-top:10px}
 .graph-head .graph-tools{width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:10px}
 .graph-head .graph-tools .note{max-width:min(100%,560px);text-align:right;line-height:1.7}
 @media(max-width:720px){.graph-head .graph-toolbar,.graph-head .graph-tools{justify-content:flex-start;align-items:flex-start}.graph-head .graph-tools .note{text-align:left;max-width:100%}}
 
+/* Reference character sheets */
+.ref-sheet{display:grid;gap:28px;max-width:900px;margin:0 auto}.ref-sheet section{min-width:0}.ref-sheet h3{margin:0 0 12px;font-size:18px}.ref-sheet .dl{margin:0}.ref-sheet .prose{overflow-wrap:anywhere}.ref-sheet .rel{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center}.ref-sheet .ref-event{margin:12px 0}.ref-field-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) auto;gap:8px;align-items:start;margin:8px 0}.ref-field-row textarea{min-height:42px;resize:vertical}.ref-field-row .ib{margin-top:4px}.ref-fields{margin:10px 0}.ref-cards .ccard .pic{aspect-ratio:1;}.ref-sheet .dl dd{white-space:pre-wrap;overflow-wrap:anywhere}.ext-entry .row{flex-wrap:wrap}.ext-entry-name{min-width:0}.ref-profile-tag{margin-top:12px}.ref-sheet .ref-section{padding-top:22px;border-top:1px solid var(--line)}
+@media(max-width:600px){.ref-field-row{grid-template-columns:minmax(0,1fr) auto}.ref-field-row textarea{grid-column:1/-1;grid-row:2}.ref-field-row .ib{grid-column:2;grid-row:1}.ext-entry{align-items:flex-start;flex-wrap:wrap}}
 /* placeholders */
 .ph{width:100%;height:100%;display:grid;place-items:center;container-type:size;background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 11px),var(--soft);color:var(--mut)}
 .ph span{font:700 38cqmin/1 var(--serif)}
@@ -87,6 +90,12 @@ main{min-height:60vh}
 .wb p{margin:0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cnt{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--mut)}
 .avs{display:flex;padding-left:6px}.avs>span{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);margin-left:-6px;overflow:hidden;background:var(--soft)}.avs img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* world type and custom tabs */
+.world-type-group{margin-top:28px}.world-type-group .world-cat-group{margin-top:18px;margin-left:0}.world-type-group .world-cat-group h3{font-size:17px}.world-tab-manage{flex-shrink:0;align-self:center;margin-left:auto;white-space:nowrap}.world-extra-row{display:flex;gap:6px;align-items:center;margin-bottom:10px}.world-extra-row input{flex:1;min-width:0}.world-extra-row button{flex-shrink:0}
+/* homepage world categories */
+.world-cat-group{margin-top:28px}.world-cat-heading{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}.world-cat-heading h3{font:700 21px/1.3 var(--serif);margin:0;overflow-wrap:anywhere}.world-cat-heading small{font:13px var(--sans);color:var(--mut);flex-shrink:0}.world-cat-filters{margin-bottom:12px}.world-cat-filters button{overflow-wrap:anywhere;max-width:100%}.world-cat-row,.world-cat-assign{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:10px}.world-cat-row input,.world-cat-assign select{min-width:0;width:100%}.world-cat-assign{grid-template-columns:minmax(0,1fr) minmax(0,.65fr) minmax(0,1fr)}.world-cat-assign span{overflow-wrap:anywhere}.world-cat-assigns{max-height:340px;overflow:auto;padding:4px 2px}.world-cat-manager h3{font-size:16px;margin:20px 0 10px}.world-cat-manager .note{margin-bottom:12px}.world-cat-count{opacity:.75;font-size:13px}.world-cat-row .btn{white-space:nowrap}
+@media(max-width:480px){.world-cat-assign{grid-template-columns:1fr;gap:4px;margin-bottom:14px}}
 
 /* world header */
 .whead{position:relative;min-height:clamp(260px,36vw,420px);display:flex;align-items:flex-end;color:#fff;background:#151515;overflow:hidden}
@@ -177,6 +186,7 @@ main{min-height:60vh}
 .fchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
 .fchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:14px var(--sans);cursor:pointer;min-height:36px}
 .fchips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tl-filters{margin-bottom:24px;display:grid;gap:14px}.tl-filter-label{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:7px}.tl-filters .fchips{margin-bottom:0}.tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tl-tag{font:13px var(--sans);border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer;overflow-wrap:anywhere;max-width:100%}.tl-tag.on{border-color:var(--ac);color:var(--ac)}.tl-tag-checks{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:8px}.tl-tag-checks .ck{overflow-wrap:anywhere;max-width:100%}.tl-tag-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
 .tl{list-style:none;margin:0;padding:0;max-width:900px}
 .ev{position:relative;display:grid;grid-template-columns:10em minmax(0,1fr);gap:30px;padding-bottom:34px}
 .ev::after{content:"";position:absolute;left:calc(10em + 15px);top:12px;bottom:-12px;border-left:1px solid var(--line)}
@@ -378,6 +388,14 @@ body.sorting,body.sorting *{cursor:grabbing!important;-webkit-user-select:none;u
 .wy:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
 .wy>:first-child{margin-top:0}.wy p{margin:0 0 .6em}
 .wy h3{margin:1em 0 .4em}
+.wy .wy-move{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--mut);cursor:grab;touch-action:none;user-select:none;vertical-align:middle}
+.wy .wy-move:hover,.wy .wy-move:focus-visible{color:var(--ac);border-color:var(--line);background:var(--soft)}
+.wy .wy-move .i{width:20px;height:20px;pointer-events:none}
+.wy .wy-hr{display:flex;align-items:center;gap:10px;margin:.65em 0;min-height:36px}
+.wy .wy-hr hr{flex:1;width:auto;margin:0}
+.wy .wy-moving{opacity:.45;outline:1px dashed var(--ac);border-radius:6px}
+.wy-drop-line{position:fixed;height:3px;border-radius:3px;background:var(--ac,#b82439);box-shadow:0 0 0 1px var(--card,#fff);pointer-events:none;z-index:1000}
+.wy-drop-line::before{content:'';position:absolute;left:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:inherit}
 .wf{margin:.4em 0 .8em;border:1px dashed var(--line);border-radius:10px;padding:8px 10px 6px}
 .wf-h{display:flex;align-items:center;gap:8px}
 .wf-tri{flex:none;width:0;height:0;border-left:7px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent;transform:rotate(90deg);transition:transform .15s;cursor:pointer;margin:0 4px}
@@ -502,6 +520,11 @@ const thumbOf=u=>{const m=typeof u==='string'&&/^img\/([A-Za-z0-9_-]+)\.([a-z0-9
 const IM=u=>{const t=thumbOf(u);return t?`src="${esc(t)}" data-full="${esc(u)}"`:`src="${esc(U(u))}"`};
 let S,EDIT=false,PUB=false,storeOK=false,R={v:'home'},evF='all',GR=[],lastKey='';
 const ROs=[],POS={};
+// World graph visibility is a local display preference, not character data.
+const worldGraphHidden=new Map();
+function hideNonOriginal(wid){if(!worldGraphHidden.has(wid)){let hidden=false;try{hidden=localStorage.getItem('oc-graph-hide-nonoriginal:'+wid)==='1'}catch(e){}worldGraphHidden.set(wid,hidden)}return worldGraphHidden.get(wid)}
+function setHideNonOriginal(wid,hidden){worldGraphHidden.set(wid,hidden);try{localStorage.setItem('oc-graph-hide-nonoriginal:'+wid,hidden?'1':'0')}catch(e){}}
+
 const W=id=>S.worlds.find(w=>w.id===id);
 const C=id=>S.chars.find(c=>c.id===id);
 const charsOf=wid=>S.chars.filter(c=>c.worldId===wid);
@@ -515,6 +538,8 @@ const refTag=c=>refKind(c)==='original'?'原創・未建檔':'非原創';
 const personLabel=c=>c.name+(isExternal(c)?'（'+refTag(c)+'）':'');
 const extLabel=c=>c.name+(c.source?' · '+c.source:'')+'（'+refTag(c)+'）';
 function newExternal(wid,name,kind='nonoriginal'){name=name.trim();kind=kind==='original'?'original':'nonoriginal';let x=externalOf(wid).find(c=>c.name===name&&refKind(c)===kind);if(!x){x={id:'ext'+uid(),worldId:wid,name,source:'',avatar:'',external:true,kind};S.externalChars.push(x)}return x}
+const profileLink=c=>isExternal(c)?'#x-'+c.id:'#c-'+c.id;
+const cleanProfile=p=>({fields:(Array.isArray(p?.fields)?p.fields:[]).filter(f=>f&&typeof f.label==='string').map(f=>({label:f.label,value:String(f.value??'')})),canon:String(p?.canon??''),setting:String(p?.setting??''),notes:String(p?.notes??'')});
 const extBtn=wid=>`<button class="btn" data-act="extMgr" data-w="${wid}">${ic('edit')}未建檔角色管理</button>`;
 const tplOf=id=>S.templates.find(t=>t.id===id);
 const tabOf=(cid,tid)=>{const c=C(cid);return c?c.tabs.find(t=>t.id===tid):null};
@@ -528,14 +553,31 @@ const DEF_TABS=['intro','gallery','articles','timeline','rel','paro'];
 const newTab=(type,name)=>({id:uid(),type,name:name||TYPES[type].name,items:[],body:''});
 
 const arr=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>Object.assign({id:uid()},x));
+const cleanEventTags=a=>[...new Set((Array.isArray(a)?a:[]).filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean))];
+const eventTagsOf=w=>cleanEventTags([...(w.eventTags||[]),...w.events.flatMap(e=>e.tags||[])]);
+const tagFilters=new Map();
+const tagScope=(w,cid)=>JSON.stringify([w.id,cid||'']);
+const currentEventTag=(w,cid)=>{const t=tagFilters.get(tagScope(w,cid))||'';return eventTagsOf(w).includes(t)?t:''};
+const normalizeWorldCats=a=>{const seen=new Set(),names=new Set();return (Array.isArray(a)?a:[]).filter(c=>{if(!c||typeof c.id!=='string'||!c.id||typeof c.name!=='string'||!c.name.trim()||seen.has(c.id)||names.has(c.name.trim()))return false;seen.add(c.id);names.add(c.name.trim());return true}).map(c=>({id:c.id,name:c.name.trim()}))};
+let homeWorldCat='all',homeWorldType='all';
+const WORLD_TYPES=[['original','原創'],['derivative','二創'],['','未設定類型']];
+const worldType=w=>['original','derivative'].includes(w.worldType)?w.worldType:'';
+const worldTypeOptions=v=>WORLD_TYPES.map(([id,name])=>`<option value="${id}" ${id===v?'selected':''}>${name}</option>`).join('');
+const worldTabs=w=>Array.isArray(w.customTabs)?w.customTabs:[];
+const cleanWorldTabs=a=>{const ids=new Set();return (Array.isArray(a)?a:[]).filter(t=>t&&typeof t.id==='string'&&/^extra[a-z0-9]+$/.test(t.id)&&typeof t.name==='string'&&t.name.trim()&&!ids.has(t.id)&&ids.add(t.id)).map(t=>({id:t.id,name:t.name.trim()}))};
+const worldCatId=w=>S.worldCategories.some(c=>c.id===w.categoryId)?w.categoryId:'';
+const worldCatOptions=(cats,current)=>`<option value="">未分類</option>${cats.map(c=>`<option value="${esc(c.id)}" ${current===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}`;
 function norm(d){d=d&&typeof d==='object'?d:{};
  d.site=Object.assign({title:'OC 檔案館',subtitle:'',accent:'#d7263d',theme:'auto'},d.site||{});
  d.labels=Object.assign({},DEF_L,d.labels||{});
  d.graphSizes=d.graphSizes&&typeof d.graphSizes==='object'&&!Array.isArray(d.graphSizes)?d.graphSizes:{};
  d.defaultTabs=Array.isArray(d.defaultTabs)?d.defaultTabs.filter(t=>t&&TYPES[t.type]).map(t=>t.type==='gallery'&&t.name==='委託圖庫'?Object.assign({},t,{name:'圖庫'}):t):null;
  d.templates=arr(d.templates).map(t=>Object.assign({name:'模板'},t,{fields:arr(t.fields).map(f=>Object.assign({label:'',long:false},f))}));
- d.worlds=arr(d.worlds).map(w=>Object.assign({name:'未命名世界',tagline:'',cover:'',desc:''},w,{sections:arr(w.sections).map(s=>Object.assign({title:'',body:''},s)),paros:arr(w.paros).map(p=>Object.assign({name:'',parent:'',desc:'',body:'',cover:''},p)),events:arr(w.events).map(e=>Object.assign({date:'',title:'',desc:''},e,{chars:Array.isArray(e.chars)?e.chars:[]}))}));
- d.externalChars=arr(d.externalChars).map(c=>Object.assign({worldId:'',name:'未命名角色',source:'',avatar:''},c,{external:true,kind:refKind(c)}));
+ d.worlds=arr(d.worlds).map(w=>Object.assign({name:'未命名世界',tagline:'',cover:'',desc:''},w,{sections:arr(w.sections).map(s=>Object.assign({title:'',body:''},s)),paros:arr(w.paros).map(p=>Object.assign({name:'',parent:'',desc:'',body:'',cover:''},p)),events:arr(w.events).map(e=>Object.assign({date:'',title:'',desc:''},e,{chars:Array.isArray(e.chars)?e.chars:[],tags:cleanEventTags(e.tags)})),eventTags:cleanEventTags(w.eventTags)}));
+ d.worldCategories=normalizeWorldCats(d.worldCategories);
+ const worldCatIds=new Set(d.worldCategories.map(c=>c.id));
+ d.worlds.forEach(w=>{w.eventTags=eventTagsOf(w);w.categoryId=worldCatIds.has(w.categoryId)?w.categoryId:'';w.worldType=worldType(w);w.customTabs=cleanWorldTabs(w.customTabs);w.sections.forEach(s=>{s.tabId=w.customTabs.some(t=>t.id===s.tabId)?s.tabId:''})});
+ d.externalChars=arr(d.externalChars).map(c=>Object.assign({worldId:'',name:'未命名角色',source:'',avatar:''},c,{external:true,kind:refKind(c),profile:cleanProfile(c.profile)}));
  d.chars=arr(d.chars).map(c=>{const o=Object.assign({worldId:'',name:'未命名角色',subtitle:'',avatar:'',paroOf:'',paroUnder:''},c,{tags:Array.isArray(c.tags)?c.tags:[],fields:arr(c.fields).map(f=>Object.assign({label:'',value:'',long:false},f)),refs:arr(c.refs),relations:arr(c.relations),paros:arr(c.paros).map(v=>Object.assign({},v,{fields:Array.isArray(v.fields)?v.fields:[]}))});
   if(!Array.isArray(o.tabs)){o.tabs=DEF_TABS.map(t=>newTab(t));const g=o.tabs.find(t=>t.type==='gallery'),a=o.tabs.find(t=>t.type==='articles');g.items=arr(c.gallery);a.items=arr(c.articles)}
   o.tabs=arr(o.tabs).map(t=>Object.assign({},t,{type:TYPES[t.type]?t.type:'text',name:(t.type==='gallery'&&t.name==='委託圖庫')?'圖庫':(t.name??TYPES[t.type]?.name??'分類'),items:arr(t.items).map(g=>t.type==='gallery'?Object.assign({},g,{with:Array.isArray(g.with)?g.with.filter(x=>typeof x==='string'):[]}):g),body:t.body||''}));
@@ -566,8 +608,9 @@ function tabsBar(base,tabs,cur,sortP,extra=''){return `<nav class="tabs" aria-la
 /* ---------- router ---------- */
 function parse(h){h=decodeURIComponent((h||'').replace(/^#/,''));let m;
  if(h==='settings')return{v:'settings'};
- if(m=/^w-([a-z0-9]+)(?:-([a-z]+))?$/.exec(h))return{v:'world',id:m[1],tab:m[2]||'chars'};
+ if(m=/^w-([a-z0-9]+)(?:-([a-z0-9]+))?$/.exec(h))return{v:'world',id:m[1],tab:m[2]||'chars'};
  if(m=/^p-([a-z0-9]+)-([a-z0-9]+)$/.exec(h))return{v:'paro',id:m[1],pid:m[2]};
+ if(m=/^x-([a-z0-9]+)$/.exec(h))return{v:'ref',id:m[1]};
  if(m=/^c-([a-z0-9]+)(?:-([a-z0-9]+))?(?:-([a-z0-9]+))?$/.exec(h))return{v:'char',id:m[1],tab:m[2]||'',item:m[3]||''};
  return{v:'home'}}
 function go(h){R=parse(h);try{if(location.hash.slice(1)!==h)history.pushState(null,'','#'+h)}catch(e){}render()}
@@ -580,8 +623,9 @@ function render(){ROs.splice(0).forEach(o=>o.disconnect());GR=[];
  if(R.v==='world'&&!W(R.id))R={v:'home'};
  if(R.v==='paro'&&!(W(R.id)&&W(R.id).paros.some(p=>p.id===R.pid)))R=W(R.id)?{v:'world',id:R.id,tab:'paro'}:{v:'home'};
  if(R.v==='char'&&!C(R.id))R={v:'home'};
+ if(R.v==='ref'&&!X(R.id))R={v:'home'};
  if(R.v==='settings'&&PUB)R={v:'home'};
- const body=R.v==='world'?vWorld(W(R.id),R.tab):R.v==='paro'?vParo(W(R.id),W(R.id).paros.find(p=>p.id===R.pid)):R.v==='char'?vChar(C(R.id),R.tab,R.item):R.v==='settings'?vSettings():vHome();
+ const body=R.v==='world'?vWorld(W(R.id),R.tab):R.v==='paro'?vParo(W(R.id),W(R.id).paros.find(p=>p.id===R.pid)):R.v==='char'?vChar(C(R.id),R.tab,R.item):R.v==='ref'?vRef(X(R.id)):R.v==='settings'?vSettings():vHome();
  app.innerHTML=topbar()+'<main>'+body+'</main>'+footer();
  const key=R.v+(R.id||'')+(R.pid||'')+(R.item||'');if(key!==lastKey){lastKey=key;window.scrollTo(0,0)}
  mountGraphs();if(EDIT)mdBars(app)}
@@ -589,40 +633,62 @@ function render(){ROs.splice(0).forEach(o=>o.disconnect());GR=[];
 function topbar(){let cr='';const sep='<span>/</span>';
  if(R.v==='world'||R.v==='paro'){const w=W(R.id);cr=`${sep}<a href="#w-${w.id}">${lbl('world:'+w.id+':name',w.name)}</a>`;if(R.v==='paro'){const p=w.paros.find(x=>x.id===R.pid);cr+=`${sep}<a href="#w-${w.id}-paro">${lbl('label:wParo',L('wParo'))}</a>${sep}<a href="#p-${w.id}-${p.id}">${lbl('paro:'+w.id+':'+p.id+':name',p.name)}</a>`}}
  if(R.v==='char'){const c=C(R.id),w=W(c.worldId);cr=(w?`${sep}<a href="#w-${w.id}">${lbl('world:'+w.id+':name',w.name)}</a>`:'')+`${sep}<a href="#c-${c.id}">${lbl('char:'+c.id+':name',c.name)}</a>`}
+ if(R.v==='ref'){const c=X(R.id),w=W(c.worldId);cr=(w?`${sep}<a href="#w-${w.id}-refs">${esc(w.name)} · 參考角色</a>`:'')+`${sep}<a href="${profileLink(c)}">${esc(c.name)}</a>`}
  if(R.v==='settings')cr=sep+'<a href="#settings">設定</a>';
  return `<header class="top"><a class="brand" href="#"><i></i>${lbl('site:title',S.site.title)}</a><nav class="crumbs" aria-label="位置">${cr}</nav><div class="tools">${PUB?'':`${GH.cfg?`<button class="btn sm ${DIRTY?'pri':''}" data-act="push" title="${DIRTY?'把修改上傳到 GitHub，大約一分鐘後網站更新':'所有修改都已上傳'}">${ic('cloud')}<span>${DIRTY?'上傳變更':'已同步'}</span></button>`:''}<button class="btn sm ${EDIT&&!GH.cfg?'pri':''}" data-act="toggleEdit" title="${EDIT?'切換成訪客看到的樣子':'開啟編輯'}">${ic(EDIT?'eye':'edit')}<span>${EDIT?'預覽':'編輯'}</span></button><a class="ib" href="#settings" aria-label="設定" title="設定">${ic('gear')}</a>`}</div></header>`}
 function footer(){const f=L('footer')||`© ${new Date().getFullYear()} ${S.site.title}`;return `<footer class="foot"><span>${esc(f)}</span>${PUB?`<button class="lk" data-act="manage">管理此網站</button>`:`<span>${GH.cfg?`已連線 GitHub：${esc(GH.cfg.owner)}/${esc(GH.cfg.repo)}`:storeOK?'資料自動保存在這個瀏覽器':'這個瀏覽器無法保存，請定期到設定匯出備份'}</span>`}</footer>`}
 
 /* ---------- home ---------- */
-function vHome(){const ws=S.worlds;
+function vHome(){const ws=S.worlds,cats=S.worldCategories;
+ if(homeWorldCat!=='all'&&homeWorldCat!==''&&!cats.some(c=>c.id===homeWorldCat))homeWorldCat='all';
+ const typed=ws.filter(w=>homeWorldType==='all'||worldType(w)===homeWorldType);
+ const visible=typed.filter(w=>homeWorldCat==='all'||worldCatId(w)===homeWorldCat);
+ const typeFilters=[['all','全部世界觀'],...WORLD_TYPES];
+ const typeBar=`<div class="fchips world-cat-filters" role="group" aria-label="世界觀類型篩選">${typeFilters.map(([id,name])=>`<button data-act="homeWorldType" data-type="${id}" aria-pressed="${homeWorldType===id}" class="${homeWorldType===id?'on':''}">${name} <span class="world-cat-count">(${id==='all'?ws.length:ws.filter(w=>worldType(w)===id).length})</span></button>`).join('')}</div>`;
+ const filters=[['all','全部分類'],...cats.map(c=>[c.id,c.name]),['','未分類']];
+ const filt=typeBar+(cats.length?`<div class="tl-filter-label">自訂分類</div><div class="fchips world-cat-filters" role="group" aria-label="世界觀分類篩選">${filters.map(([id,name])=>`<button data-act="homeWorldCat" data-cat="${esc(id)}" aria-pressed="${homeWorldCat===id}" class="${homeWorldCat===id?'on':''}">${esc(name)} <span class="world-cat-count">(${id==='all'?typed.length:typed.filter(w=>worldCatId(w)===id).length})</span></button>`).join('')}</div>`:'');
+ const grid=list=>`<div class="wgrid" data-sort="World">${list.map(wcard).join('')}</div>`;
+ const group=(list,id,name)=>{const xs=list.filter(w=>worldCatId(w)===id);return xs.length?`<section class="world-cat-group"><div class="world-cat-heading"><h3>${esc(name)}</h3><small>${xs.length} ${esc(L('worldCount'))}</small></div>${grid(xs)}</section>`:''};
+ const grids=visible.length?WORLD_TYPES.map(([id,name])=>{const list=visible.filter(w=>worldType(w)===id);if(!list.length)return '';return `<section class="world-type-group"><div class="world-cat-heading"><h3>${name}</h3><small>${list.length} ${esc(L('worldCount'))}</small></div>${cats.length&&homeWorldCat==='all'?[...cats.map(c=>group(list,c.id,c.name)),group(list,'','未分類')].join(''):grid(list)}</section>`}).join(''):empty('沒有符合目前分類的世界觀。');
  return `<section class="hero"><h1>${ed('site:title',S.site.title)}</h1>${S.site.subtitle||EDIT?`<p>${ed('site:subtitle',S.site.subtitle)}</p>`:''}<div class="stat"><div><b>${ws.length}</b>${ed('label:worldCount',L('worldCount'))}</div><div><b>${S.chars.length}</b>${ed('label:charCount',L('charCount'))}</div></div>${S.sample&&EDIT?'<p class="smp">目前是範例內容。虛線框起來的文字都可以直接點開修改；卡片右上角的把手可以拖曳排序。</p>':''}</section><hr class="hr">
- <section class="band"><div class="sec-h"><h2>${ed('label:worlds',L('worlds'))}</h2>${E(`<button class="btn pri" data-act="addWorld">${ic('plus')}新增世界觀</button>`)}</div>
- ${ws.length?`<div class="wgrid" data-sort="World">${ws.map(wcard).join('')}</div>`:empty('還沒有世界觀。',EDIT?`<button class="btn pri" data-act="addWorld">${ic('plus')}建立第一個世界觀</button>`:'')}</section>`}
+ <section class="band"><div class="sec-h"><h2>${ed('label:worlds',L('worlds'))}</h2>${E(`<div class="row"><button class="btn" data-act="worldCatMgr">${ic('edit')}分類管理</button><button class="btn pri" data-act="addWorld">${ic('plus')}新增世界觀</button></div>`)}</div>
+ ${filt}${ws.length||cats.length?grids:empty('還沒有世界觀。',EDIT?`<button class="btn pri" data-act="addWorld">${ic('plus')}建立第一個世界觀</button>`:'')}</section>`}
 function wcard(w){const cs=charsOf(w.id);return `<a class="wcard" href="#w-${w.id}" data-sid="${w.id}" draggable="false">${E(grip('cgrip'))}<div class="cov">${pic(w.cover,w.name)}</div><div class="wb"><h3>${esc(w.name)}</h3>${w.tagline?`<p>${esc(w.tagline)}</p>`:''}<div class="cnt">${cs.length?`<span class="avs">${cs.slice(0,5).map(c=>`<span>${pic(c.avatar,c.name)}</span>`).join('')}</span>`:''}${cs.length} ${esc(L('charCount'))}</div></div></a>`}
 
 /* ---------- world ---------- */
 function vWorld(w,tab){const cs=charsOf(w.id);
- const tabs=[{k:'chars',key:'label:wChars',l:L('wChars'),n:cs.length},{k:'about',key:'label:wAbout',l:L('wAbout')},{k:'timeline',key:'label:wTimeline',l:L('wTimeline'),n:w.events.length},{k:'graph',key:'label:wGraph',l:L('wGraph')},{k:'paro',key:'label:wParo',l:L('wParo'),n:w.paros.length+extNodes(w).length}];
- const body=tab==='about'?wAbout(w):tab==='timeline'?timeline(w,null):tab==='graph'?wGraph(w,cs):tab==='paro'?wParo(w):wChars(w,cs);
+ const tabs=[{k:'chars',key:'label:wChars',l:L('wChars'),n:cs.length},{k:'refs',key:'label:wRefs',l:'參考角色',n:externalOf(w.id).length},{k:'about',key:'label:wAbout',l:L('wAbout')},{k:'timeline',key:'label:wTimeline',l:L('wTimeline'),n:w.events.length},{k:'graph',key:'label:wGraph',l:L('wGraph')},{k:'paro',key:'label:wParo',l:L('wParo'),n:w.paros.length+extNodes(w).length}];
+ tabs.push(...worldTabs(w).map(t=>({k:t.id,key:'worldtab:'+w.id+':'+t.id,l:t.name})));if(!tabs.some(t=>t.k===tab))tab='chars';const custom=worldTabs(w).find(t=>t.id===tab);
+ const body=custom?wCustom(w,custom):tab==='refs'?wRefs(w):tab==='about'?wAbout(w):tab==='timeline'?timeline(w,null):tab==='graph'?wGraph(w,cs):tab==='paro'?wParo(w):wChars(w,cs);
  return `<section class="whead">${w.cover?`<div class="bg"><img src="${esc(U(w.cover))}" alt=""></div>${credit(w.coverArtist,w.coverLink)}`:''}<div class="in"><a class="back" href="#">${ic('back')}${lbl('label:allWorlds',L('allWorlds'))}</a><h1>${ed('world:'+w.id+':name',w.name)}</h1>${w.tagline||EDIT?`<p>${ed('world:'+w.id+':tagline',w.tagline)}</p>`:''}${E(`<div class="row" style="margin-top:18px"><button class="btn sm" data-act="editWorld" data-id="${w.id}">${ic('img')}封面與總覽</button><button class="btn sm" data-act="delWorld" data-id="${w.id}">${ic('trash')}刪除</button></div>`)}</div></section>
- ${tabsBar('w-'+w.id,tabs,tab)}<section class="band">${body}</section>`}
+ ${tabsBar('w-'+w.id,tabs,tab,null,E(`<button type="button" class="btn sm world-tab-manage" data-act="worldTabMgr" data-w="${w.id}">${ic('plus')}分類管理</button>`))}<section class="band">${body}</section>`}
 function wChars(w,cs){return `<div class="sec-h"><h2>${ed('label:wChars',L('wChars'))}</h2>${E(`<button class="btn pri" data-act="addChar" data-w="${w.id}">${ic('plus')}新增角色</button>`)}</div>
  ${cs.length?`<div class="cgrid" data-sort="Char" data-p="${w.id}">${cs.map(c=>`<a class="ccard" href="#c-${c.id}" data-sid="${c.id}" draggable="false">${E(grip('cgrip'))}<div class="pic">${pic(c.avatar,c.name)}</div><h3>${esc(c.name)}</h3>${c.subtitle?`<p>${esc(c.subtitle)}</p>`:''}</a>`).join('')}</div>`:empty('這個世界觀還沒有角色。',EDIT?`<button class="btn pri" data-act="addChar" data-w="${w.id}">${ic('plus')}新增角色</button>`:'')}`}
-function wAbout(w){const has=w.desc||w.sections.length;
+function wRefs(w){const xs=externalOf(w.id);return `<div class="sec-h"><h2>參考角色</h2>${E(extBtn(w.id))}</div><p class="note">非原創及未建檔原創角色的獨立設定，不列入正式 OC 角色統計。</p>${['nonoriginal','original'].map(kind=>{const list=xs.filter(x=>refKind(x)===kind);return `<section style="margin-bottom:32px"><h3>${kind==='nonoriginal'?'非原創角色':'原創・未建檔'}</h3>${list.length?`<div class="cgrid ref-cards">${list.map(c=>`<a class="ccard" href="${profileLink(c)}"><div class="pic">${pic(c.avatar,c.name)}</div><h3>${esc(c.name)}</h3>${c.source?`<p>${esc(c.source)}</p>`:''}</a>`).join('')}</div>`:empty('尚未新增此類角色。')}</section>`}).join('')}`}
+function vRef(c){const w=W(c.worldId),p=cleanProfile(c.profile),fields=p.fields.filter(f=>f.label.trim()&&f.value.trim()),rels=S.chars.flatMap(o=>o.relations.filter(r=>r.to===c.id).map(r=>({o,r}))),events=S.worlds.flatMap(w=>w.events.filter(e=>e.chars.includes(c.id)).map(e=>({w,e})));
+ const section=(title,body)=>body.trim()?`<section class="ref-section"><h3>${title}</h3><div class="prose">${fmt(body)}</div></section>`:'';
+ const settings=fields.length||p.canon.trim()||p.setting.trim()||p.notes.trim();
+ return `<section class="chead"><div class="pic">${pic(c.avatar,c.name,'refav'+c.id,c.name)}</div><div class="info">${w?`<a class="back" href="#w-${w.id}-refs">${ic('back')}${esc(w.name)} · 參考角色</a>`:''}<h1>${esc(c.name)}</h1>${c.source?`<p class="sub">${esc(c.source)}</p>`:''}<div class="ref-profile-tag"><span class="ext-tag">${refTag(c)}</span> <span class="note">獨立參考設定，非正式 OC 角色單</span></div>${E(`<div class="row" style="margin-top:20px"><button class="btn pri" data-act="editRefProfile" data-id="${esc(c.id)}">${ic('edit')}編輯角色設定</button><button class="btn" data-act="editRefBasic" data-id="${esc(c.id)}">${ic('img')}名稱、來源與頭像</button></div>`)}</div></section><section class="band ref-sheet"><section><div class="sec-h"><h2>角色設定</h2></div>${fields.length?`<dl class="dl">${fields.map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}${!settings?empty('尚未填寫角色設定。',E(`<button class="btn pri" data-act="editRefProfile" data-id="${esc(c.id)}">${ic('plus')}新增設定</button>`)):''}</section>${section(refKind(c)==='nonoriginal'?'原作設定':'原始角色設定',p.canon)}${section('本世界觀／AU 設定',p.setting)}${section('補充備註',p.notes)}<section class="ref-section"><div class="sec-h"><h2>相關角色</h2></div>${rels.length?rels.map(({o,r})=>`<div class="rel"><a class="ra" href="${charLink(o,'rel')}">${pic(o.avatar,o.name)}</a><div><a class="nm" href="${charLink(o,'rel')}">${esc(o.name)}</a><div>${esc(r.label)}${r.mutual?' <span class="w">雙向</span>':''}</div>${r.note?`<p>${esc(r.note)}</p>`:''}</div>${E(ctl('Rel',o.id,r.id,{grip:false}))}</div>`).join(''):empty('尚未建立與 OC 的關係。')}</section>${w?`<section class="ref-section">${timeline(w,c.id)}</section>`:''}${events.some(v=>v.w.id!==c.worldId)?`<section class="ref-section"><h3>其他世界觀的事件</h3>${events.filter(v=>v.w.id!==c.worldId).map(({w,e})=>`<p><a href="#w-${w.id}-timeline">${esc(w.name)} · ${esc(e.title)}</a> <span class="note">${esc(e.date)}</span></p>`).join('')}</section>`:''}</section>`}
+function worldSections(w,id=''){return w.sections.filter(s=>(s.tabId||'')===id)}
+function worldSectionList(w,id=''){return `<div data-sort="Sec" data-p="${w.id}">${worldSections(w,id).map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl('Sec',w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div></article>`).join('')}</div>`}
+function wCustom(w,t){return `<div class="sec-h"><h2>${esc(t.name)}</h2>${E(`<button class="btn pri" data-act="addSec" data-w="${w.id}" data-tab="${t.id}">${ic('plus')}新增設定段落</button>`)}</div>${worldSections(w,t.id).length?worldSectionList(w,t.id):empty('這個分類尚未有內容。')}`}
+function wAbout(w){const has=w.desc||worldSections(w).length;
  return `<div class="sec-h"><h2>${ed('label:wAbout',L('wAbout'))}</h2>${E(`<div class="row"><button class="btn" data-act="editWorld" data-id="${w.id}">${ic('edit')}編輯總覽</button><button class="btn pri" data-act="addSec" data-w="${w.id}">${ic('plus')}新增設定段落</button></div>`)}</div>
  ${w.desc?`<div class="prose lead">${fmt(w.desc)}</div>`:''}${!has?empty('尚未撰寫世界設定。'):''}
- <div data-sort="Sec" data-p="${w.id}">${w.sections.map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl('Sec',w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div></article>`).join('')}</div>`}
+ ${worldSectionList(w)}`}
 function timeline(w,cid,t){const cs=[...charsOf(w.id),...externalOf(w.id)];let f=cid||evF;if(!cid&&f!=='all'&&!cs.some(c=>c.id===f))f='all';
- const evs=f==='all'?w.events:w.events.filter(e=>e.chars.includes(f));
- const filt=cid||!cs.length?'':`<div class="fchips" role="group" aria-label="篩選角色">${[['all','全部'],...cs.map(c=>[c.id,personLabel(c)])].map(([k,l])=>`<button class="${k===f?'on':''}" data-act="evF" data-id="${k}">${esc(l)}</button>`).join('')}</div>`;
+ const tag=currentEventTag(w,cid),tags=eventTagsOf(w),base=f==='all'?w.events:w.events.filter(e=>e.chars.includes(f)),evs=tag?base.filter(e=>(e.tags||[]).includes(tag)):base;
+ const filt=cid||!cs.length?'':`<div><div class="tl-filter-label">依角色篩選</div><div class="fchips" role="group" aria-label="篩選角色">${[['all','全部角色'],...cs.map(c=>[c.id,personLabel(c)])].map(([k,l])=>`<button type="button" class="${k===f?'on':''}" aria-pressed="${k===f}" data-act="evF" data-id="${esc(k)}">${esc(l)}</button>`).join('')}</div></div>`;
+ const tagBtn=(k,l)=>`<button type="button" class="${k===tag?'on':''}" aria-pressed="${k===tag}" data-act="evTagF" data-w="${esc(w.id)}" data-c="${esc(cid||'')}" data-tag="${esc(k)}">${esc(l)}</button>`;
+ const tf=tags.length?`<div><div class="tl-filter-label">依事件標籤篩選</div><div class="fchips" role="group" aria-label="篩選事件標籤">${tagBtn('','全部標籤')}${tags.map(k=>tagBtn(k,'#'+k)).join('')}</div></div>`:'';
  const h=t?ed('tab:'+cid+':'+t.id,t.name):ed('label:wTimeline',L('wTimeline'));
- return `<div class="sec-h"><h2>${h}</h2>${E(`<div class="row">${extBtn(w.id)}<button class="btn pri" data-act="addEv" data-p="${w.id}" data-c="${cid||''}">${ic('plus')}新增事件</button></div>`)}</div>${cid?`<p class="note">來自「${esc(w.name)}」的時間線，只顯示和這個角色有關的事件。</p>`:''}${filt}
- ${evs.length?`<ol class="tl" data-sort="Ev" data-p="${w.id}">${evs.map(e=>`<li class="ev" data-sid="${e.id}"><span class="dot"></span><div class="dt">${esc(e.date)}</div><div class="bd"><div class="eh"><h3>${esc(e.title)}</h3>${E(ctl('Ev',w.id,e.id))}</div>${e.desc?`<div class="prose">${fmt(e.desc)}</div>`:''}${chipsOf(e.chars.map(person).filter(Boolean))}</div></li>`).join('')}</ol>`:empty(cid?'這個角色還沒有相關事件。':'還沒有事件。')}`}
-const chipsOf=list=>list.length?`<div class="chips">${list.map(c=>isExternal(c)?`<span class="chip ext-chip" title="${esc(c.source||refTag(c))}"><span class="a">${pic(c.avatar,c.name)}</span>${esc(c.name)} <small class="ext-tag">${refTag(c)}</small></span>`:`<a class="chip" href="#c-${c.id}"><span class="a">${pic(c.avatar,c.name)}</span>${esc(c.name)}</a>`).join('')}</div>`:'';
-function wGraph(w,cs){const nodes=[...cs,...externalOf(w.id)],ids=new Set(nodes.map(c=>c.id)),edges=[];
- cs.forEach(c=>c.relations.forEach(r=>{const x=X(r.to);if(x&&!ids.has(x.id)){nodes.push(x);ids.add(x.id)}if(ids.has(r.to)&&r.to!==c.id)edges.push({a:c.id,b:r.to,label:r.label,mutual:!!r.mutual})}));
+ return `<div class="sec-h"><h2>${h}</h2>${E(`<div class="row">${extBtn(w.id)}<button type="button" class="btn" data-act="evTagMgr" data-w="${esc(w.id)}">標籤管理</button><button class="btn pri" data-act="addEv" data-p="${w.id}" data-c="${cid||''}">${ic('plus')}新增事件</button></div>`)}</div>${cid?`<p class="note">來自「${esc(w.name)}」的時間線，只顯示和這個角色有關的事件。</p>`:''}${filt||tf?`<div class="tl-filters">${filt}${tf}</div>`:''}
+ ${evs.length?`<ol class="tl" data-sort="Ev" data-p="${w.id}">${evs.map(e=>`<li class="ev" data-sid="${e.id}"><span class="dot"></span><div class="dt">${esc(e.date)}</div><div class="bd"><div class="eh"><h3>${esc(e.title)}</h3>${E(ctl('Ev',w.id,e.id))}</div>${e.desc?`<div class="prose">${fmt(e.desc)}</div>`:''}${chipsOf(e.chars.map(person).filter(Boolean))}${(e.tags||[]).length?`<div class="tl-tags">${e.tags.map(k=>`<button type="button" class="tl-tag${k===tag?' on':''}" data-act="evTagF" data-w="${esc(w.id)}" data-c="${esc(cid||'')}" data-tag="${esc(k)}">#${esc(k)}</button>`).join('')}</div>`:''}</div></li>`).join('')}</ol>`:empty(tag||(!cid&&f!=='all')?'沒有符合目前篩選條件的事件。':cid?'這個角色還沒有相關事件。':'還沒有事件。')}`}
+const chipsOf=list=>list.length?`<div class="chips">${list.map(c=>isExternal(c)?`<a class="chip ext-chip" href="${profileLink(c)}" title="${esc(c.source||refTag(c))}"><span class="a">${pic(c.avatar,c.name)}</span>${esc(c.name)} <small class="ext-tag">${refTag(c)}</small></a>`:`<a class="chip" href="#c-${c.id}"><span class="a">${pic(c.avatar,c.name)}</span>${esc(c.name)}</a>`).join('')}</div>`:'';
+function wGraph(w,cs){const hidden=hideNonOriginal(w.id),visible=c=>!hidden||!isExternal(c)||refKind(c)==='original',nodes=[...cs,...externalOf(w.id).filter(visible)],ids=new Set(nodes.map(c=>c.id)),edges=[];
+ cs.forEach(c=>c.relations.forEach(r=>{const x=X(r.to);if(x&&visible(x)&&!ids.has(x.id)){nodes.push(x);ids.add(x.id)}if(ids.has(r.to)&&r.to!==c.id)edges.push({a:c.id,b:r.to,label:r.label,mutual:!!r.mutual})}));
  if(nodes.length)GR.push({key:'w'+w.id,nodes,edges,center:null});
- return `<div class="sec-h graph-head"><h2>${ed('label:wGraph',L('wGraph'))}</h2><div class="graph-tools"><div class="graph-toolbar">${E(extBtn(w.id))}</div><p class="note">${ed('label:graphNote',L('graphNote'))} 未建檔原創角色與非原創角色以虛線外框及類型標示，沒有個人頁；尚未建立關係的角色也會顯示，但不會有連線。</p></div></div>${nodes.length?`<div class="fig" data-graph="w${w.id}"><svg role="img" aria-label="角色關係圖"></svg></div>${edges.length?'':'<p class="note">目前還沒有角色之間的關係。</p>'}${E('<p class="note">關係在各角色頁的「關係」分類新增。</p>')}`:empty('先新增 OC 或未建檔角色，才能畫出關係圖。')}`}
+ return `<div class="sec-h graph-head"><h2>${ed('label:wGraph',L('wGraph'))}</h2><div class="graph-tools"><div class="graph-toolbar"><button type="button" class="btn${hidden?' pri':''}" data-act="toggleGraphNonOriginal" data-w="${esc(w.id)}">${ic('eye')}${hidden?'顯示非原創角色':'隱藏非原創角色'}</button>${E(extBtn(w.id))}</div><p class="note">${ed('label:graphNote',L('graphNote'))} 未建檔原創角色與非原創角色以虛線外框及類型標示，點擊可查看獨立參考設定；尚未建立關係的角色也會顯示，但不會有連線。${hidden?' 目前已隱藏非原創角色及其關係連線。':''}</p></div></div>${nodes.length?`<div class="fig" data-graph="w${w.id}"><svg role="img" aria-label="角色關係圖"></svg></div>${edges.length?'':`<p class="note">${hidden?'目前顯示的角色之間沒有關係連線。':'目前還沒有角色之間的關係。'}</p>`}${E('<p class="note">關係在各角色頁的「關係」分類新增。</p>')}`:empty(hidden?'目前沒有可顯示的原創角色。可按上方「顯示非原創角色」恢復顯示。':'先新增 OC 或未建檔角色，才能畫出關係圖。')}`}
 
 /* ---------- paro ---------- */
 function paroKids(w,p){return w.paros.filter(x=>(w.paros.some(y=>y.id===x.parent)?x.parent:'')===p)}
@@ -745,7 +811,7 @@ function cRel(c,t){const out=c.relations.map(r=>({r,o:person(r.to)})).filter(x=>
  const edges=[...out.map(x=>({a:c.id,b:x.o.id,label:x.r.label,mutual:!!x.r.mutual})),...inc.map(x=>({a:x.o.id,b:c.id,label:x.r.label,mutual:!!x.r.mutual}))];
  if(nodes.length>1)GR.push({key:'c'+c.id,nodes,edges,center:c.id});
  const wn=o=>o.worldId!==c.worldId&&W(o.worldId)?`<span class="w">${esc(W(o.worldId).name)}</span>`:'';
- const item=(x,own)=>`<div class="rel"${own?` data-sid="${x.r.id}"`:''}>${isExternal(x.o)?`<span class="ra">${pic(x.o.avatar,x.o.name)}</span>`:`<a class="ra" href="#c-${x.o.id}" aria-label="${esc(x.o.name)}">${pic(x.o.avatar,x.o.name)}</a>`}<div>${isExternal(x.o)?`<span class="nm">${esc(x.o.name)}</span> <span class="ext-tag">${refTag(x.o)}</span>${x.o.source?` <span class="w">${esc(x.o.source)}</span>`:''}`:`<a class="nm" href="#c-${x.o.id}">${esc(x.o.name)}</a>`} ${wn(x.o)}<div><b>${esc(x.r.label)}</b>${x.r.mutual?' <span class="w">雙向</span>':''}</div>${x.r.note?`<p>${esc(x.r.note)}</p>`:''}</div>${E(ctl('Rel',own?c.id:x.o.id,x.r.id,{grip:own}))}</div>`;
+ const item=(x,own)=>`<div class="rel"${own?` data-sid="${x.r.id}"`:''}>${isExternal(x.o)?`<a class="ra" href="${profileLink(x.o)}" aria-label="${esc(x.o.name)}">${pic(x.o.avatar,x.o.name)}</a>`:`<a class="ra" href="#c-${x.o.id}" aria-label="${esc(x.o.name)}">${pic(x.o.avatar,x.o.name)}</a>`}<div>${isExternal(x.o)?`<a class="nm" href="${profileLink(x.o)}">${esc(x.o.name)}</a> <span class="ext-tag">${refTag(x.o)}</span>${x.o.source?` <span class="w">${esc(x.o.source)}</span>`:''}`:`<a class="nm" href="#c-${x.o.id}">${esc(x.o.name)}</a>`} ${wn(x.o)}<div><b>${esc(x.r.label)}</b>${x.r.mutual?' <span class="w">雙向</span>':''}</div>${x.r.note?`<p>${esc(x.r.note)}</p>`:''}</div>${E(ctl('Rel',own?c.id:x.o.id,x.r.id,{grip:own}))}</div>`;
  return `<div class="sec-h">${H(c,t)}${E(`<div class="row">${extBtn(c.worldId)}<button class="btn pri" data-act="addRel" data-id="${c.id}">${ic('plus')}新增關係</button></div>`)}</div>
  ${E('<p class="note">「新增關係」可選擇已建檔 OC、未建檔原創或非原創角色；「未建檔角色管理」可修改名稱、類型、來源與頭像。</p>')}
  ${nodes.length>1?`<div class="fig" data-graph="c${c.id}"><svg role="img" aria-label="${esc(c.name)}的關係圖"></svg></div>`:''}
@@ -804,16 +870,16 @@ function Graph(host,g){const svg=host.querySelector('svg'),{key,nodes,edges,cent
    const ra=rad(e.a),rb=rad(e.b),sx=a.x+ux*(ra+3),sy=a.y+uy*(ra+3),ex=b.x-ux*(rb+(e.mutual?3:7)),ey=b.y-uy*(rb+(e.mutual?3:7)),cx=(a.x+b.x)/2-uy*off,cy=(a.y+b.y)/2+ux*off;
    s+=`<path class="edge" d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}"${e.mutual?'':` marker-end="url(#ar-${key})"`}/>`;
    if(e.label){const mx=.25*sx+.5*cx+.25*ex,my=.25*sy+.5*cy+.25*ey;lb+=`<text class="el" x="${mx.toFixed(1)}" y="${(my+4).toFixed(1)}">${esc(e.label)}</text>`}});
-  s+=lb+nodes.map((n,i)=>{const p=P(n.id),r=rad(n.id);return `<g class="nd${n.id===center?' ctr':''}${isExternal(n)?' ext-node':''}" data-n="${n.id}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" ${isExternal(n)?'role="img"':'tabindex="0" role="link"'} aria-label="${esc(personLabel(n))}">${isExternal(n)?`<title>${esc(extLabel(n))}</title>`:''}<circle class="nb" r="${r+2}"/>${n.avatar?`<image href="${esc(U(n.avatar))}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${key}-${i})"/>`:`<text class="ni" y="${(r*.33).toFixed(1)}" style="font-size:${(r*.9).toFixed(0)}px">${esc(first(n.name))}</text>`}<text class="nl" y="${r+19}">${esc(n.name)}</text>${isExternal(n)?`<text class="nl nt" y="${r+33}">${refTag(n)}</text>`:''}</g>`}).join('');
+  s+=lb+nodes.map((n,i)=>{const p=P(n.id),r=rad(n.id);return `<g class="nd${n.id===center?' ctr':''}${isExternal(n)?' ext-node':''}" data-n="${n.id}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" tabindex="0" role="link" aria-label="${esc(personLabel(n))}">${isExternal(n)?`<title>${esc(extLabel(n))}</title>`:''}<circle class="nb" r="${r+2}"/>${n.avatar?`<image href="${esc(U(n.avatar))}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${key}-${i})"/>`:`<text class="ni" y="${(r*.33).toFixed(1)}" style="font-size:${(r*.9).toFixed(0)}px">${esc(first(n.name))}</text>`}<text class="nl" y="${r+19}">${esc(n.name)}</text>${isExternal(n)?`<text class="nl nt" y="${r+33}">${refTag(n)}</text>`:''}</g>`}).join('');
   svg.innerHTML=s};
  this.fit=()=>{const Wd=host.clientWidth,Hh=host.clientHeight;if(!Wd||!Hh)return;const ps=nodes.map(n=>st[n.id]),xs=ps.map(p=>p.x),ys=ps.map(p=>p.y);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pad=Math.max(...nodes.map(n=>rad(n.id)))+46;
   const k=Math.min(Math.max(1,Wd-pad*2)/((x1-x0)||1),Math.max(1,Hh-pad*2-24)/((y1-y0)||1),1.25);T={k,tx:Wd/2-(x0+x1)/2*k,ty:(Hh-24)/2-(y0+y1)/2*k+8};paint()};
  let drag=null;
  svg.addEventListener('pointerdown',e=>{const n=e.target.closest('.nd');if(!n)return;drag={id:n.dataset.n,x0:e.clientX,y0:e.clientY,moved:false};try{svg.setPointerCapture(e.pointerId)}catch(_){}});
  svg.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;drag.moved=true;const rc=svg.getBoundingClientRect();st[drag.id]={x:(e.clientX-rc.left-T.tx)/T.k,y:(e.clientY-rc.top-T.ty)/T.k};paint()});
- svg.addEventListener('pointerup',()=>{const d=drag;drag=null;if(d&&!d.moved&&d.id!==center&&C(d.id))go('c-'+d.id)});
+ svg.addEventListener('pointerup',()=>{const d=drag;drag=null;if(d&&!d.moved&&d.id!==center&&person(d.id))go(profileLink(person(d.id)).slice(1))});
  svg.addEventListener('pointercancel',()=>{drag=null});
- svg.addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.nd');if(n&&e.key==='Enter'&&n.dataset.n!==center&&C(n.dataset.n))go('c-'+n.dataset.n)});
+ svg.addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.nd');if(n&&e.key==='Enter'&&n.dataset.n!==center&&person(n.dataset.n))go(profileLink(person(n.dataset.n)).slice(1))});
  this.fit()}
 function mountGraphs(){GR.forEach(g=>{const host=app.querySelector(`[data-graph="${g.key}"]`);if(!host)return;const G=new Graph(host,g);const graphRO=new ResizeObserver(()=>G.fit());graphRO.observe(host);ROs.push(graphRO)})}
 
@@ -842,9 +908,21 @@ function confirmBox(title,text,fn,ok='刪除'){modal({title,body:`<p>${esc(text)
 function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 const need=(v,msg)=>{if(!String(v||'').trim()){toast(msg);return false}return true};
 
+function worldCategoryManager(){
+ const row=c=>`<div class="world-cat-row" data-cat-id="${esc(c.id)}"><input aria-label="分類名稱" value="${esc(c.name)}" placeholder="例如：原創世界、夢向"><button type="button" class="btn sm" data-cat-remove>移除</button></div>`;
+ const el=modal({title:'世界觀分類管理',wide:true,body:`<div class="world-cat-manager"><p class="note">新增或更名分類，並分配各世界觀。移除分類只會讓其中的世界觀回到未分類，不會刪除任何世界觀或角色資料。按儲存才會生效。</p><div data-cat-rows>${S.worldCategories.map(row).join('')}</div><button type="button" class="btn" data-cat-add>${ic('plus')}新增分類</button><h3>世界觀分類分配</h3><p class="note">每個世界觀可設定原創／二創，並另外選擇自訂分類。</p><div class="world-cat-assigns">${S.worlds.map(w=>`<label class="world-cat-assign"><span>${esc(w.name)}</span><select data-type-world="${esc(w.id)}" aria-label="${esc(w.name)}的類型">${worldTypeOptions(worldType(w))}</select><select data-cat-world="${esc(w.id)}" aria-label="${esc(w.name)}的分類">${worldCatOptions(S.worldCategories,worldCatId(w))}</select></label>`).join('')||'<p class="note">目前沒有世界觀。</p>'}</div></div>`,onOk:f=>{const cats=$$('.world-cat-row',f).map(r=>({id:r.dataset.catId,name:r.querySelector('input').value.trim()}));if(cats.some(c=>!c.name)){toast('請填寫分類名稱或移除空白列');return false}if(new Set(cats.map(c=>c.name)).size!==cats.length){toast('分類名稱不能重複');return false}if(cats.some(c=>['全部世界觀','未分類'].includes(c.name))){toast('請使用其他分類名稱');return false}const ids=new Set(cats.map(c=>c.id)),assign=new Map($$('[data-cat-world]',f).map(x=>[x.dataset.catWorld,x.value]));S.worldCategories=cats;S.worlds.forEach(w=>{const id=assign.get(w.id);w.categoryId=ids.has(id)?id:'';w.worldType=worldType({worldType:$('[data-type-world="'+w.id+'"]',f)?.value})});save();render()}});
+ const sync=()=>{const cats=$$('.world-cat-row',el).map(r=>({id:r.dataset.catId,name:r.querySelector('input').value.trim()||'（尚未命名）'}));$$('[data-cat-world]',el).forEach(s=>{const v=s.value;s.innerHTML=worldCatOptions(cats,v);s.value=cats.some(c=>c.id===v)?v:''})};
+ el.addEventListener('input',e=>{if(e.target.closest('.world-cat-row'))sync()});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-cat-add],[data-cat-remove]');if(!b)return;if(b.hasAttribute('data-cat-remove'))b.closest('.world-cat-row').remove();else{const box=el.querySelector('[data-cat-rows]');box.insertAdjacentHTML('beforeend',row({id:uid(),name:''}));box.lastElementChild.querySelector('input').focus()}sync()});
+}
+function worldTabManager(w){
+ const row=t=>`<div class="world-extra-row" data-extra-id="${esc(t.id)}"><input value="${esc(t.name)}" placeholder="例如：家族設定" aria-label="分類名稱"><button type="button" class="btn sm" data-extra-up aria-label="向上移動">↑</button><button type="button" class="btn sm" data-extra-down aria-label="向下移動">↓</button><button type="button" class="btn sm" data-extra-del>移除</button></div>`;
+ const el=modal({title:'世界觀分頁分類管理',body:`<p class="note">原有角色、參考角色、世界設定、時間線、關係圖、Paro 分支保留。可新增自由設定分頁、重新命名、調整順序。移除分頁後，裡面的段落會移回世界設定，不會刪除。</p><div data-extra-rows>${worldTabs(w).map(row).join('')}</div><button type="button" class="btn" data-extra-add>${ic('plus')}新增分類</button>`,onOk:f=>{const ts=$$('.world-extra-row',f).map(r=>({id:r.dataset.extraId,name:r.querySelector('input').value.trim()}));if(ts.some(t=>!t.name)){toast('請填寫分類名稱');return false}const reserved=[L('wChars'),'參考角色',L('wAbout'),L('wTimeline'),L('wGraph'),L('wParo')];if(new Set(ts.map(t=>t.name)).size!==ts.length||ts.some(t=>reserved.includes(t.name))){toast('分類名稱不能重複');return false}w.customTabs=ts;w.sections.forEach(s=>{if(s.tabId&&!ts.some(t=>t.id===s.tabId))s.tabId=''});save();if(R.tab?.startsWith('extra')&&!ts.some(t=>t.id===R.tab))go('w-'+w.id+'-about');else render()}});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-extra-add],[data-extra-up],[data-extra-down],[data-extra-del]');if(!b)return;const box=$('[data-extra-rows]',el);if(b.hasAttribute('data-extra-add')){box.insertAdjacentHTML('beforeend',row({id:'extra'+uid(),name:''}));box.lastElementChild.querySelector('input').focus();return}const r=b.closest('.world-extra-row');if(b.hasAttribute('data-extra-del'))r.remove();else if(b.hasAttribute('data-extra-up')&&r.previousElementSibling)box.insertBefore(r,r.previousElementSibling);else if(b.hasAttribute('data-extra-down')&&r.nextElementSibling)box.insertBefore(r.nextElementSibling,r)});
+}
 function worldForm(w){const n=!w;modal({title:n?'新增世界觀':'封面與總覽',
- body:fld('名稱',inp('name',w?.name||'','例如：霧港'))+fld('一句話介紹',inp('tagline',w?.tagline||''))+fldD('封面圖',imgFA('cover',w?.cover,2000,w),'建議使用橫式圖片')+fld('世界總覽',ta('desc',w?.desc||'',6),'空一行會分成新段落；細節可以在「世界設定」分頁分段新增'),
- onOk:f=>{const v=vals(f);if(!need(v.name,'請填寫名稱'))return false;if(n){w={id:uid(),sections:[],paros:[],events:[]};S.worlds.push(w)}Object.assign(w,{name:v.name.trim(),tagline:v.tagline.trim(),cover:v.cover,desc:v.desc},artOf(v,'cover'));save();n?go('w-'+w.id):render()}})}
+ body:fld('名稱',inp('name',w?.name||'','例如：霧港'))+fld('世界觀分類',`<select name="categoryId">${worldCatOptions(S.worldCategories,w?worldCatId(w):homeWorldCat)}</select>`,'可在首頁的「分類管理」新增或調整分類。')+fld('世界觀類型',`<select name="worldType">${worldTypeOptions(w?worldType(w):homeWorldType)}</select>`)+fld('一句話介紹',inp('tagline',w?.tagline||''))+fldD('封面圖',imgFA('cover',w?.cover,2000,w),'建議使用橫式圖片')+fld('世界總覽',ta('desc',w?.desc||'',6),'空一行會分成新段落；細節可以在「世界設定」分頁分段新增'),
+ onOk:f=>{const v=vals(f);if(!need(v.name,'請填寫名稱'))return false;if(n){w={id:uid(),sections:[],paros:[],events:[]};S.worlds.push(w)}Object.assign(w,{name:v.name.trim(),tagline:v.tagline.trim(),cover:v.cover,desc:v.desc,categoryId:S.worldCategories.some(c=>c.id===v.categoryId)?v.categoryId:'',worldType:worldType(v),customTabs:worldTabs(w)},artOf(v,'cover'));save();n?go('w-'+w.id):render()}})}
 function pofFld(c,lbl){const others=S.chars.filter(x=>!c||x.id!==c.id),cur=c?.paroOf||'',cws=cur&&C(cur)?chainW(cur):[];
  if(!others.length)return '';
  const osel=`<select name="paroOf"><option value="">選擇角色…</option>${S.worlds.map(w=>{const cs=others.filter(x=>x.worldId===w.id);return cs.length?`<optgroup label="${esc(w.name)}">${cs.map(x=>`<option value="${x.id}" data-w="${chainW(x.id).join(' ')}" ${cur===x.id?'selected':''}>${esc(x.name)}${lnkOf(x)?'（'+esc(chainW(x.id).slice(1).map(i=>W(i)?W(i).name:'').join(' › '))+' 的 Paro）':''}</option>`).join('')}</optgroup>`:''}).join('')}</select>`;
@@ -860,15 +938,20 @@ function charForm(c,wid){const n=!c;
  onOk:f=>{const v=vals(f);if(!need(v.name,'請填寫名字'))return false;
   if(n){const t=tplOf(v.tpl);const layout=S.defaultTabs&&S.defaultTabs.length?S.defaultTabs:DEF_TABS.map(type=>({type,name:TYPES[type].name}));c={id:uid(),refs:[],relations:[],paros:[],tabs:layout.map(x=>newTab(x.type,x.name)),fields:t?t.fields.map(x=>({id:uid(),label:x.label,value:'',long:!!x.long})):[]};S.chars.push(c)}
   Object.assign(c,artOf(v,'avatar'),{name:v.name.trim(),subtitle:v.subtitle.trim(),avatar:v.avatar,worldId:v.worldId,paroOf:v.isParo&&v.paroOf&&(!c||v.paroOf!==c.id)?v.paroOf:'',paroUnder:v.isParo&&v.paroOf?(v.paroUnder||''):'',tags:v.tags.split(/[,，、]/).map(s=>s.trim()).filter(Boolean)});save();n?go('c-'+c.id):render()}})}
-function secForm(wid,sid){const w=W(wid),s=sid?w.sections.find(x=>x.id===sid):null;
- modal({title:s?'編輯設定段落':'新增設定段落',body:fld('標題',inp('title',s?.title||'','例如：地理、勢力、魔法體系'))+fld('內容',ta('body',s?.body||'',10),'空一行會分成新段落'),
+function secForm(wid,sid,tid){const w=W(wid),s=sid?w.sections.find(x=>x.id===sid):null;
+ modal({title:s?'編輯設定段落':'新增設定段落',body:fld('標題',inp('title',s?.title||'','例如：地理、勢力、魔法體系'))+fld('所屬分類',`<select name="tabId"><option value="">${esc(L('wAbout'))}</option>${worldTabs(w).map(t=>`<option value="${t.id}" ${(s?s.tabId:tid)===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`)+fld('內容',ta('body',s?.body||'',10),'空一行會分成新段落'),
  onOk:f=>{const v=vals(f);if(!need(v.title,'請填寫標題'))return false;if(s)Object.assign(s,v);else w.sections.push({id:uid(),...v});save();render()}})}
 const eventChecks=(list,sel)=>`<div class="checks">${list.map(c=>`<label><input type="checkbox" name="chars" value="${esc(c.id)}" ${sel.includes(c.id)?'checked':''}>${esc(isExternal(c)?extLabel(c):c.name)}</label>`).join('')}</div>`;
 function evForm(wid,eid,cid){const w=W(wid),e=eid?w.events.find(x=>x.id===eid):null,cs=charsOf(wid),xs=externalOf(wid),sel=e?e.chars:(cid?[cid]:evF!=='all'&&[...cs,...xs].some(c=>c.id===evF)?[evF]:[]);
+ const selectedTags=e?e.tags||[]:[currentEventTag(w,cid)].filter(Boolean);
+ const tagField=fldD('事件標籤（選填）',`<div class="tl-tag-checks">${eventTagsOf(w).map(k=>`<label class="ck"><input type="checkbox" name="eventTags" value="${esc(k)}" ${selectedTags.includes(k)?'checked':''}>#${esc(k)}</label>`).join('')||'<p class="note">尚未建立標籤，可直接在下方新增。</p>'}</div>`)+fld('新增自訂標籤',`<textarea name="newTags" rows="2" placeholder="每行一個標籤，例如：家族紀事"></textarea>`,'可同時選取既有標籤及新增多個標籤。');
  const pos=e?'':fld('放在',`<select name="pos"><option value="end">最後面</option><option value="start">最前面</option>${w.events.map(x=>`<option value="${x.id}">「${esc(x.title)}」之後</option>`).join('')}</select>`,'之後也可以直接拖曳調整順序');
- modal({title:e?'編輯事件':'新增事件',body:fld('時間',inp('date',e?.date||'','例如：霧港曆 318 年冬、高中二年級'))+fld('事件',inp('title',e?.title||''))+fld('說明',ta('desc',e?.desc||'',4))+fldD('相關角色（OC）',cs.length?eventChecks(cs,sel):'<p class="note">目前沒有 OC 角色。</p>')+fldD('相關角色（原創・未建檔）',xs.some(x=>refKind(x)==='original')?eventChecks(xs.filter(x=>refKind(x)==='original'),sel):'<p class="note">目前沒有未建檔原創角色。</p>')+fldD('相關角色（非原創）',xs.some(x=>refKind(x)==='nonoriginal')?eventChecks(xs.filter(x=>refKind(x)==='nonoriginal'),sel):'<p class="note">目前沒有已建立的非原創角色。</p>')+fld('直接新增未建檔原創角色',`<textarea name="newOriginal" rows="3" placeholder="每行填寫一個角色名稱"></textarea>`,'只建立引用，不建立角色單。')+fld('直接新增非原創角色',`<textarea name="newExternal" rows="3" placeholder="每行填寫一個角色名稱"></textarea>`,'同世界觀、同類型、同名角色會自動沿用。')+pos,
- onOk:f=>{const v=vals(f);if(!need(v.title,'請填寫事件名稱'))return false;const chars=[...new Set([...$$('input[name=chars]:checked',f).map(x=>x.value),...v.newOriginal.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(n=>newExternal(wid,n,'original').id),...v.newExternal.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(n=>newExternal(wid,n).id)])];const d={date:v.date.trim(),title:v.title.trim(),desc:v.desc,chars};
+ modal({title:e?'編輯事件':'新增事件',body:fld('時間',inp('date',e?.date||'','例如：霧港曆 318 年冬、高中二年級'))+fld('事件',inp('title',e?.title||''))+fld('說明',ta('desc',e?.desc||'',4))+tagField+fldD('相關角色（OC）',cs.length?eventChecks(cs,sel):'<p class="note">目前沒有 OC 角色。</p>')+fldD('相關角色（原創・未建檔）',xs.some(x=>refKind(x)==='original')?eventChecks(xs.filter(x=>refKind(x)==='original'),sel):'<p class="note">目前沒有未建檔原創角色。</p>')+fldD('相關角色（非原創）',xs.some(x=>refKind(x)==='nonoriginal')?eventChecks(xs.filter(x=>refKind(x)==='nonoriginal'),sel):'<p class="note">目前沒有已建立的非原創角色。</p>')+fld('直接新增未建檔原創角色',`<textarea name="newOriginal" rows="3" placeholder="每行填寫一個角色名稱"></textarea>`,'只建立引用，不建立角色單。')+fld('直接新增非原創角色',`<textarea name="newExternal" rows="3" placeholder="每行填寫一個角色名稱"></textarea>`,'同世界觀、同類型、同名角色會自動沿用。')+pos,
+ onOk:f=>{const v=vals(f);if(!need(v.title,'請填寫事件名稱'))return false;const chars=[...new Set([...$$('input[name=chars]:checked',f).map(x=>x.value),...v.newOriginal.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(n=>newExternal(wid,n,'original').id),...v.newExternal.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(n=>newExternal(wid,n).id)])];const tags=cleanEventTags([...$$('input[name=eventTags]:checked',f).map(x=>x.value),...v.newTags.split(/\r?\n/)]);w.eventTags=cleanEventTags([...eventTagsOf(w),...tags]);const d={date:v.date.trim(),title:v.title.trim(),desc:v.desc,chars,tags};
   if(e)Object.assign(e,d);else{const x={id:uid(),...d};if(v.pos==='start')w.events.unshift(x);else{const i=w.events.findIndex(y=>y.id===v.pos);i<0?w.events.push(x):w.events.splice(i+1,0,x)}}save();render()}})}
+function eventTagManager(w){const row=(k='')=>`<div class="tl-tag-row" data-old-tag="${esc(k)}"><input aria-label="標籤名稱" value="${esc(k)}" placeholder="輸入標籤名稱"><button type="button" class="btn sm" data-remove-tag>移除</button></div>`;
+ const el=modal({title:'事件標籤管理',body:`<p class="note">${esc(w.name)}的專用標籤。更名會同步更新所有事件；移除只會移除標籤，不會刪除事件。按儲存才會生效。</p><div data-tag-rows>${eventTagsOf(w).map(row).join('')}</div><button type="button" class="btn" data-add-tag>${ic('plus')}新增標籤</button>`,onOk:f=>{const rows=$$('.tl-tag-row',f),pairs=rows.map(r=>[r.dataset.oldTag,r.querySelector('input').value.trim()]);if(pairs.some(p=>!p[1])){toast('請填寫標籤名稱或移除空白列');return false}const names=pairs.map(p=>p[1]);if(new Set(names).size!==names.length){toast('標籤名稱不能重複');return false}const changes=new Map(pairs.filter(p=>p[0]));w.events.forEach(e=>{e.tags=cleanEventTags((e.tags||[]).map(k=>changes.get(k)))});w.eventTags=names;for(const [key,value] of tagFilters){if(JSON.parse(key)[0]===w.id)tagFilters.set(key,changes.get(value)||'')}save();render()}});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-add-tag],[data-remove-tag]');if(!b)return;if(b.hasAttribute('data-remove-tag'))b.closest('.tl-tag-row').remove();else{const list=el.querySelector('[data-tag-rows]');list.insertAdjacentHTML('beforeend',row());list.lastElementChild.querySelector('input').focus()}})}
 function paroForm(wid,pid,parent){const w=W(wid),p=pid?w.paros.find(x=>x.id===pid):null;
  const bad=new Set();if(p){const walk=id=>{bad.add(id);w.paros.filter(x=>x.parent===id).forEach(x=>{if(!bad.has(x.id))walk(x.id)})};walk(p.id)}
  const cur=p?p.parent:(parent||'');
@@ -896,8 +979,8 @@ function relForm(cid,rid){const c=C(cid);if(!c)return;const r=rid?c.relations.fi
  const el=modal({title:r?'編輯關係':'新增關係',body:fld('對象',`<select name="to"><option value="" ${!r&&!defaultNew?'selected':''} disabled>請選擇角色</option><option value="__original__" ${defaultNew?'selected':''}>＋ 新增未建檔原創角色</option><option value="__external__">＋ 新增非原創角色</option>${opts}${extOpts}</select>`)+`<div data-ext-new hidden>${fld('角色名稱',inp('extName','','例如：尚未建立角色單的人物'))}${fld('作品／角色來源（選填）',inp('extSource','','例如：原作、朋友的 OC'))}<p class="note">只加入未建檔角色名單，不會建立 OC 角色單。</p></div>`+fld('關係',inp('label',r?.label||'','例如：青梅竹馬、宿敵、師徒'))+`<label class="ck"><input type="checkbox" name="mutual" ${r?.mutual?'checked':''}>雙向關係（對方也是這樣看待${esc(c.name)}）</label>`+fld('補充',ta('note',r?.note||'',3)),
  onOk:f=>{const v=vals(f);if(!need(v.label,'請填寫關係'))return false;if(!need(v.to,'請選擇對象'))return false;let to=v.to;if(to==='__external__'||to==='__original__'){if(!need(v.extName,'請填寫角色名稱'))return false;const x=newExternal(c.worldId,v.extName,to==='__original__'?'original':'nonoriginal');if(v.extSource.trim()&&!x.source)x.source=v.extSource.trim();to=x.id}if(!person(to)||to===cid){toast('請選擇有效的關係對象');return false}const d={to,label:v.label.trim(),mutual:!!v.mutual,note:v.note};if(r)Object.assign(r,d);else c.relations.push({id:uid(),...d});save();render()}});
  const sync=()=>{el.querySelector('[data-ext-new]').hidden=!['__external__','__original__'].includes(el.querySelector('[name=to]').value)};el.querySelector('[name=to]').addEventListener('change',sync);sync()}
-function extManager(wid){const xs=externalOf(wid),w=W(wid);const el=modal({title:'未建檔角色管理',body:`<p class="note">${esc(w?.name||'其他')}：管理尚未建立角色單的原創角色與非原創角色。兩者皆可供關係圖與時間線引用，不會出現在正式 OC 角色列表或統計中。</p><button type="button" class="btn pri" data-ext-add>${ic('plus')}新增未建檔角色</button><div class="ext-list">${xs.length?xs.map(x=>`<div class="ext-entry"><div class="ext-entry-name"><b>${esc(x.name)}</b> <span class="ext-tag">${refTag(x)}</span>${x.source?`<div class="note">${esc(x.source)}</div>`:''}</div><div class="row"><button type="button" class="btn sm" data-ext-edit="${esc(x.id)}">編輯</button><button type="button" class="btn sm" data-ext-del="${esc(x.id)}">刪除</button></div></div>`).join(''):'<p class="note">尚未新增未建檔角色。</p>'}</div>`});
- el.addEventListener('click',e=>{const b=e.target.closest('[data-ext-add],[data-ext-edit],[data-ext-del]');if(!b)return;if(b.hasAttribute('data-ext-add')||b.hasAttribute('data-ext-edit')){el.close();extForm(wid,X(b.dataset.extEdit));return}const x=X(b.dataset.extDel);if(!x)return;confirmBox(`刪除「${x.name}」？`,'會移除所有引用這位角色的關係及時間線標記，但不會刪除事件或 OC 角色。',()=>{removeExternal(new Set([x.id]));save();render();el.close();extManager(wid)})})}
+function extManager(wid){const xs=externalOf(wid),w=W(wid);const el=modal({title:'未建檔角色管理',body:`<p class="note">${esc(w?.name||'其他')}：管理尚未建立角色單的原創角色與非原創角色。兩者皆可供關係圖與時間線引用，不會出現在正式 OC 角色列表或統計中。</p><button type="button" class="btn pri" data-ext-add>${ic('plus')}新增未建檔角色</button><div class="ext-list">${xs.length?xs.map(x=>`<div class="ext-entry"><div class="ext-entry-name"><b>${esc(x.name)}</b> <span class="ext-tag">${refTag(x)}</span>${x.source?`<div class="note">${esc(x.source)}</div>`:''}</div><div class="row"><button type="button" class="btn sm" data-ext-profile="${esc(x.id)}">角色設定</button><button type="button" class="btn sm" data-ext-edit="${esc(x.id)}">基本資料</button><button type="button" class="btn sm" data-ext-del="${esc(x.id)}">刪除</button></div></div>`).join(''):'<p class="note">尚未新增未建檔角色。</p>'}</div>`});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-ext-add],[data-ext-edit],[data-ext-del],[data-ext-profile]');if(!b)return;if(b.hasAttribute('data-ext-profile')){el.close();go('x-'+b.dataset.extProfile);return}if(b.hasAttribute('data-ext-add')||b.hasAttribute('data-ext-edit')){el.close();extForm(wid,X(b.dataset.extEdit));return}const x=X(b.dataset.extDel);if(!x)return;confirmBox(`刪除「${x.name}」？`,'會刪除這位角色的設定，並移除所有引用這位角色的關係及時間線標記，但不會刪除事件或 OC 角色。',()=>{removeExternal(new Set([x.id]));save();render();el.close();extManager(wid)})})}
 // Keep the uncropped source and framing so that the avatar can be adjusted again.
 function avatarCropField(){return `<div class="avatar-editor" data-avatar-editor><div class="avatar-stage"><canvas width="320" height="320" tabindex="0" aria-label="頭像裁切預覽，可拖曳或用方向鍵移動" data-crop-canvas hidden></canvas><div class="avatar-mask" data-crop-mask hidden></div><div data-crop-status>尚未選擇圖片</div></div><div class="row"><label class="btn sm">${ic('img')}選擇圖片<input type="file" accept="image/*" data-crop-file hidden></label><button type="button" class="btn sm" data-crop-remove>移除</button></div><div class="avatar-adjust" data-crop-adjust hidden><label>圖片縮放 <output data-crop-percent>100%</output></label><input type="range" min="1" max="3" step="0.01" value="1" data-crop-zoom aria-label="圖片縮放"><div class="row"><button type="button" class="btn sm" data-crop-reset>恢復置中</button></div><p class="avatar-help">拖曳圖片可上下左右移動，圓框內就是顯示的頭像。放大後可移動更多範圍。</p></div></div>`}
 function mountAvatarCrop(root,existing){const q=s=>root.querySelector(s),cv=q('[data-crop-canvas]'),mask=q('[data-crop-mask]'),status=q('[data-crop-status]'),adjust=q('[data-crop-adjust]'),zoom=q('[data-crop-zoom]'),file=q('[data-crop-file]'),percent=q('[data-crop-percent]');
@@ -925,7 +1008,11 @@ function mountAvatarCrop(root,existing){const q=s=>root.querySelector(s),cv=q('[
  cv.addEventListener('keydown',e=>{const step=e.shiftKey?20:5,dirs={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};if(im&&dirs[e.key]){e.preventDefault();move(...dirs[e.key])}});
  root.readAvatar=()=>{if(loading){toast('圖片仍在處理中');return null}if(!changed)return {avatar:original,avatarOriginal:existing?.avatarOriginal||'',avatarCrop:existing?.avatarCrop||null};if(removed)return {avatar:'',avatarOriginal:'',avatarCrop:null};if(!im)return null;try{const out=document.createElement('canvas');out.width=out.height=800;paint(out);let avatar=out.toDataURL('image/webp',.9);if(!avatar.startsWith('data:image/webp'))avatar=out.toDataURL('image/png');return {avatar,avatarOriginal:src,avatarCrop:{...frame}}}catch(e){toast('無法儲存裁切結果，請重新上傳原圖');return null}};
  initial();return root}
-function extForm(wid,x){const el=modal({title:x?'編輯未建檔角色':'新增未建檔角色',body:fld('角色類型',`<select name="kind"><option value="original" ${!x||refKind(x)==='original'?'selected':''}>原創・未建檔</option><option value="nonoriginal" ${x&&refKind(x)==='nonoriginal'?'selected':''}>非原創</option></select>`)+fld('名稱',inp('name',x?.name||''))+fld('作品／角色來源（選填）',inp('source',x?.source||''))+fldD('頭像（選填）',avatarCropField()),onOk:f=>{const v=vals(f),name=v.name.trim();if(!need(name,'請填寫角色名稱'))return false;const kind=v.kind==='original'?'original':'nonoriginal';if(externalOf(wid).some(o=>o!==x&&o.name===name&&refKind(o)===kind)){toast('這個世界觀已有同類型、相同名稱的角色');return false}const avatar=f.querySelector('[data-avatar-editor]').readAvatar();if(!avatar)return false;const d=x||newExternal(wid,name,kind);Object.assign(d,{name,kind,source:v.source.trim()},avatar);save();render();extManager(wid)}});mountAvatarCrop(el.querySelector('[data-avatar-editor]'),x);el.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>extManager(wid)))}
+function extForm(wid,x,fromProfile=false){const el=modal({title:x?'編輯未建檔角色':'新增未建檔角色',body:fld('角色類型',`<select name="kind"><option value="original" ${!x||refKind(x)==='original'?'selected':''}>原創・未建檔</option><option value="nonoriginal" ${x&&refKind(x)==='nonoriginal'?'selected':''}>非原創</option></select>`)+fld('名稱',inp('name',x?.name||''))+fld('作品／角色來源（選填）',inp('source',x?.source||''))+fldD('頭像（選填）',avatarCropField()),onOk:f=>{const v=vals(f),name=v.name.trim();if(!need(name,'請填寫角色名稱'))return false;const kind=v.kind==='original'?'original':'nonoriginal';if(externalOf(wid).some(o=>o!==x&&o.name===name&&refKind(o)===kind)){toast('這個世界觀已有同類型、相同名稱的角色');return false}const avatar=f.querySelector('[data-avatar-editor]').readAvatar();if(!avatar)return false;const d=x||newExternal(wid,name,kind);Object.assign(d,{name,kind,source:v.source.trim()},avatar);save();render();if(!fromProfile)extManager(wid)}});mountAvatarCrop(el.querySelector('[data-avatar-editor]'),x);if(!fromProfile)el.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>extManager(wid)))}
+function refProfileForm(c){const p=cleanProfile(c.profile),presets=['別名','性別','年齡','生日','身高','體重','種族','身分／職業','所屬勢力','性格','能力'];
+ const field=(f={label:'',value:''})=>`<div class="ref-field-row"><input data-ref-label aria-label="欄位名稱" placeholder="欄位名稱" value="${esc(f.label)}"><textarea data-ref-value aria-label="欄位內容" rows="2" placeholder="欄位內容">${esc(f.value)}</textarea><button type="button" class="ib" data-ref-remove title="移除欄位" aria-label="移除欄位">${ic('trash')}</button></div>`;
+ const el=modal({title:'編輯角色設定 · '+c.name,wide:true,body:`<p class="note">所有欄位皆選填。原作資料與本世界觀的改動可分開記錄；空白欄位不會顯示。</p><div class="fl"><span>基本／自訂欄位</span><div class="ref-fields" data-ref-fields>${(p.fields.length?p.fields:presets.map(label=>({label,value:''}))).map(field).join('')}</div><button type="button" class="btn" data-ref-add>${ic('plus')}新增自訂欄位</button></div>`+fld(refKind(c)==='nonoriginal'?'原作設定':'原始角色設定',ta('canon',p.canon,5,'原作背景、經歷、能力等'))+fld('本世界觀／AU 設定',ta('setting',p.setting,6,'與原作不同的設定、與 OC 的故事等'))+fld('補充備註',ta('notes',p.notes,4)),onOk:f=>{const v=vals(f),fields=$$('.ref-field-row',f).map(r=>({label:r.querySelector('[data-ref-label]').value.trim(),value:r.querySelector('[data-ref-value]').value}));if(fields.some(f=>!f.label&&f.value.trim())){toast('有內容的欄位請填寫名稱');return false}c.profile=cleanProfile({fields:fields.filter(f=>f.label),canon:v.canon,setting:v.setting,notes:v.notes});save();render();toast('角色設定已儲存')}});
+ el.addEventListener('click',e=>{const add=e.target.closest('[data-ref-add]'),del=e.target.closest('[data-ref-remove]');if(add){const list=el.querySelector('[data-ref-fields]');list.insertAdjacentHTML('beforeend',field());list.lastElementChild.querySelector('input').focus()}else if(del)del.closest('.ref-field-row').remove()})}
 function removeExternal(ids){S.externalChars=S.externalChars.filter(c=>!ids.has(c.id));S.chars.forEach(c=>c.relations=c.relations.filter(r=>!ids.has(r.to)));S.worlds.forEach(w=>w.events.forEach(e=>e.chars=e.chars.filter(id=>!ids.has(id))))}
 
 
@@ -933,12 +1020,15 @@ function removeExternal(ids){S.externalChars=S.externalChars.filter(c=>!ids.has(
 const MDOPS=[['b','<b>B</b>','粗體'],['i','<i>I</i>','斜體'],['s','<s>S</s>','刪除線'],['q','引言','引言'],['h','小標題','小標題'],['l','清單','清單'],['hr','分隔線','分隔線'],['fold','折疊','折疊區塊（點標題展開）'],['tabs','分頁','分頁區塊（像 Notion 的 Tab）'],['a','連結','連結'],['img','圖片','插入圖片（也可以直接貼上或拖進來）']];
 /* ---------- visual editor (stores the same text format) ---------- */
 const WY_EMPTY='<p><br></p>';
+const wyGrip=()=>`<button type="button" class="wy-move" contenteditable="false" draggable="false" title="拖曳調整位置；鍵盤可按 ↑／↓ 移動" aria-label="拖曳調整區塊位置">${ic('grip')}</button>`;
+function wyHr(){const d=document.createElement('div');d.className='wy-hr';d.contentEditable='false';d.innerHTML=wyGrip()+'<hr>';return d}
 function wyFromMd(src){const h=document.createElement('div');h.innerHTML=md(src||'');
+ h.querySelectorAll('hr').forEach(r=>r.replaceWith(wyHr()));
  h.querySelectorAll('figure.mimg').forEach(f=>{const i=f.querySelector('img'),c=f.querySelector('figcaption');f.replaceWith(wyImg(i?i.dataset.src:'',c?c.textContent:'',i?i.getAttribute('src'):''))});
  [...h.querySelectorAll('details.fold,.mtabs')].reverse().forEach(d=>{if(d.tagName==='DETAILS'){const t=d.querySelector(':scope>summary'),b=d.querySelector(':scope>.fb');d.replaceWith(wyFold(t?t.textContent:'',b?b.innerHTML:''))}else{const ns=[...d.querySelectorAll(':scope>.mtb>button')].map(x=>x.textContent),ps=[...d.querySelectorAll(':scope>.mtp')].map(x=>x.innerHTML);d.replaceWith(wyTabs(ns.map((n,i)=>[n,ps[i]||''])))}});return h.innerHTML||WY_EMPTY}
 function wyImg(src,cap,shown){const f=document.createElement('figure');f.className='wimg';f.contentEditable='false';f.innerHTML=`<img src="${esc(shown||U(src))}" data-src="${esc(src)}" alt=""><input class="wi-c" value="${esc(cap||'')}" placeholder="圖片說明（可不填）"><span class="wy-x" title="移除圖片">✕</span>`;return f}
 async function wyAddFiles(ed,files){const fs=[...files].filter(f=>/^image\//.test(f.type));if(!fs.length)return false;for(const f of fs){try{const u=await readImg(f,1800);wyInsertBlock(ed,wyImg(u,'',u))}catch(e){toast('有一張圖片讀不出來')}}return true}
-function wyFold(title,body){const d=document.createElement('div');d.className='wf';d.innerHTML=`<div class="wf-h" contenteditable="false"><span class="wf-tri" title="收合／展開"></span><input class="wf-t" value="${esc(title||'')}" placeholder="折疊標題（點這裡輸入）"><span class="wy-x" title="移除這個折疊（保留內容）">✕</span></div><div class="wf-b">${body||WY_EMPTY}</div>`;return d}
+function wyFold(title,body){const d=document.createElement('div');d.className='wf';d.innerHTML=`<div class="wf-h" contenteditable="false">${wyGrip()}<span class="wf-tri" title="收合／展開"></span><input class="wf-t" value="${esc(title||'')}" placeholder="折疊標題（點這裡輸入）"><span class="wy-x" title="移除這個折疊（保留內容）">✕</span></div><div class="wf-b">${body||WY_EMPTY}</div>`;return d}
 const wyTabIn=n=>`<input class="wt-n" value="${esc(n||'')}" placeholder="分頁名稱" size="${wySz(n)}">`;
 const wySz=n=>Math.max(5,[...String(n||'')].reduce((a,ch)=>a+(/[\x00-\xff]/.test(ch)?1:2),0)+1);
 function wyTabs(list){const d=document.createElement('div');d.className='wt';
@@ -952,7 +1042,7 @@ function wyBlocks(root){const out=[];let buf='';const push=s=>{s=s.replace(/^\n+
   if(c.classList.contains('wf')){const ti=c.querySelector(':scope>.wf-h>.wf-t'),b=c.querySelector(':scope>.wf-b');out.push(`[折疊] ${(ti?ti.value:'').replace(/\n/g,' ').trim()||'展開'}\n${b?wyBlocks(b):''}\n[/折疊]`);return}
   if(c.classList.contains('wt')){const ns=[...c.querySelectorAll(':scope>.wt-bar .wt-n')],ps=[...c.querySelectorAll(':scope>.wt-p')];out.push(ps.map((p,i)=>`[分頁] ${(ns[i]?ns[i].value:'').replace(/\n/g,' ').trim()||'分頁 '+(i+1)}\n${wyBlocks(p)}`).join('\n')+'\n[/分頁]');return}
   if(c.classList.contains('wimg')){const i=c.querySelector('img'),cp=c.querySelector('.wi-c');if(i&&i.dataset.src)out.push(`![${(cp?cp.value:'').replace(/[\[\]\n]/g,' ').trim()}](${i.dataset.src})`);return}
-  if(t==='HR'){out.push('---');return}
+  if(t==='HR'||c.classList.contains('wy-hr')){out.push('---');return}
   if(/^H[1-6]$/.test(t)){push('## '+wyInline(c).replace(/\n/g,' '));return}
   if(t==='BLOCKQUOTE'){const s=wyBlocks(c).split('\n').filter(x=>x.trim());if(s.length)out.push(s.map(x=>'> '+x).join('\n'));return}
   if(t==='UL'||t==='OL'){const s=[...c.children].map(li=>wyInline(li).replace(/\n/g,' ').trim()).filter(Boolean);if(s.length)out.push(s.map(x=>'- '+x).join('\n'));return}
@@ -960,8 +1050,31 @@ function wyBlocks(root){const out=[];let buf='';const push=s=>{s=s.replace(/^\n+
   push(wyInline(c))});fl();return out.join('\n\n')}
 function wyTail(ed){[ed,...ed.querySelectorAll('.wf-b,.wt-p')].forEach(box=>{const l=box.lastElementChild;const blank=l&&/^(P|DIV)$/.test(l.tagName)&&!l.classList.length&&!l.textContent.trim()&&!l.querySelector('img');if(!blank){const p=document.createElement('p');p.innerHTML='<br>';box.appendChild(p)}})}
 function wySync(ed){wyTail(ed);const t=ed._ta;if(!t)return;const v=wyBlocks(ed);if(t.value!==v){t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}))}}
+// Move complete blocks, not their text or input values. Keep the drop marker outside the editor.
+function wyMoveMount(ed){
+ let drag=null;
+ const boxOK=b=>b===ed||b?.matches('.wf-b,.wt-p');
+ const targetAt=(x,y,block)=>{let hit=document.elementFromPoint(x,y);if(!hit||!ed.contains(hit)||block.contains(hit))return null;
+  let box=hit.closest('.wf-b,.wt-p,.wy');if(!boxOK(box)||block.contains(box))return null;
+  const candidates=[...box.children].filter(n=>n!==block&&n.getClientRects().length);
+  let before=null,top=null;
+  for(const n of candidates){const r=n.getBoundingClientRect();if(y<r.top+r.height/2){before=n;top=r.top;break}}
+  const r=box.getBoundingClientRect();if(top===null)top=candidates.length?candidates[candidates.length-1].getBoundingClientRect().bottom:r.top+4;
+  const left=before?before.getBoundingClientRect().left:r.left+4;
+  return {box,before,top,left,width:Math.max(16,r.right-left-5)};
+ };
+ const update=()=>{if(!drag||!drag.active)return;const d=drag;d.target=targetAt(d.x,d.y,d.block);const t=d.target;d.line.hidden=!t;if(t)Object.assign(d.line.style,{left:t.left+'px',top:t.top+'px',width:t.width+'px'});};
+ const scroll=()=>{if(!drag?.active)return;const d=drag,sc=ed.closest('.mb');if(sc){const r=sc.getBoundingClientRect(),v=d.y<r.top+38?-12:d.y>r.bottom-38?12:0;if(v&&d.x>=r.left&&d.x<=r.right){sc.scrollTop+=v;update()}}d.raf=requestAnimationFrame(scroll)};
+ const finish=commit=>{if(!drag)return;const d=drag;drag=null;cancelAnimationFrame(d.raf);d.line?.remove();d.block.classList.remove('wy-moving');if(commit&&d.active&&d.target&&ed.contains(d.target.box)&&!d.block.contains(d.target.box)){const {box,before}=d.target;box.insertBefore(d.block,before);wySync(ed)}try{if(d.handle.hasPointerCapture(d.pid))d.handle.releasePointerCapture(d.pid)}catch(_){} };
+ ed.addEventListener('pointerdown',e=>{const handle=e.target.closest('.wy-move');if(!handle||e.button!==0||drag)return;const block=handle.closest('.wy-hr,.wf');if(!block||!boxOK(block.parentElement))return;e.preventDefault();e.stopPropagation();drag={handle,block,pid:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,active:false};try{handle.setPointerCapture(e.pointerId)}catch(_){} });
+ ed.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;const d=drag;d.x=e.clientX;d.y=e.clientY;if(!d.active){if(Math.hypot(d.x-d.x0,d.y-d.y0)<5)return;d.active=true;d.block.classList.add('wy-moving');d.line=document.createElement('div');d.line.className='wy-drop-line';document.body.appendChild(d.line);d.raf=requestAnimationFrame(scroll)}e.preventDefault();e.stopPropagation();update()});
+ ed.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.pid){e.preventDefault();e.stopPropagation();if(drag.active){drag.x=e.clientX;drag.y=e.clientY;update()}finish(true)}});
+ ed.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.pid)finish(false)});
+ ed.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.pid)finish(false)});
+ ed.addEventListener('keydown',e=>{const handle=e.target.closest('.wy-move');if(!handle||!['ArrowUp','ArrowDown'].includes(e.key))return;const block=handle.closest('.wy-hr,.wf');if(!block||!boxOK(block.parentElement))return;const sibling=e.key==='ArrowUp'?block.previousElementSibling:block.nextElementSibling;if(!sibling)return;e.preventDefault();if(e.key==='ArrowUp')sibling.before(block);else sibling.after(block);wySync(ed);handle.focus({preventScroll:true})});
+}
 function wyMount(t){try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}const ed=document.createElement('div');ed.className='wy prose';ed.contentEditable='true';ed.spellcheck=false;ed._ta=t;ed.innerHTML=wyFromMd(t.value);ed.dataset.ph=t.placeholder||'';
- const rows=+t.getAttribute('rows')||4;ed.style.minHeight=Math.max(3,rows)*1.75+'em';t.hidden=true;t.style.display='none';t.after(ed);wyTail(ed);
+ const rows=+t.getAttribute('rows')||4;ed.style.minHeight=Math.max(3,rows)*1.75+'em';t.hidden=true;t.style.display='none';t.after(ed);wyTail(ed);wyMoveMount(ed);
  ed.addEventListener('input',()=>wySync(ed));
  ed.addEventListener('paste',e=>{if(e.target.tagName==='INPUT')return;e.preventDefault();const cd=e.clipboardData||window.clipboardData;const fs=[...(cd.files||[])].filter(f=>/^image\//.test(f.type));if(!fs.length&&cd.items)[...cd.items].forEach(it=>{if(it.kind==='file'&&/^image\//.test(it.type)){const f=it.getAsFile();if(f)fs.push(f)}});if(fs.length){wyAddFiles(ed,fs);return}const s=cd.getData('text/plain');document.execCommand('insertText',false,s)});
  ed.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();e.stopPropagation()}});
@@ -972,7 +1085,7 @@ function wyMount(t){try{document.execCommand('defaultParagraphSeparator',false,'
 function wyCaret(el,start){const r=document.createRange();r.selectNodeContents(el);r.collapse(!!start);const s=getSelection();s.removeAllRanges();s.addRange(r);(el.closest('[contenteditable=true]')||el).focus?.()}
 function wyBlockAt(ed){const s=getSelection();let n=s.rangeCount?s.getRangeAt(0).startContainer:null;if(!n||!ed.contains(n))return {box:ed,blk:null};
  while(n&&n!==ed){const p=n.parentNode;if(p===ed||(p.classList&&(p.classList.contains('wf-b')||p.classList.contains('wt-p'))))return {box:p,blk:n};n=p}return {box:ed,blk:null}}
-function wyInsertBlock(ed,node){const {box,blk}=wyBlockAt(ed);const empty=blk&&blk.nodeType===1&&/^(P|DIV)$/.test(blk.tagName)&&!blk.textContent.trim()&&!blk.querySelector('img');
+function wyInsertBlock(ed,node){const {box,blk}=wyBlockAt(ed);const empty=blk&&blk.nodeType===1&&/^(P|DIV)$/.test(blk.tagName)&&!blk.classList.length&&!blk.textContent.trim()&&!blk.querySelector('img,hr');
  if(blk&&empty)blk.replaceWith(node);else if(blk)blk.after(node);else box.appendChild(node);
  if(!node.nextSibling){const p=document.createElement('p');p.innerHTML='<br>';node.after(p)}
  const first=node.querySelector('.wf-t,.wt-n');if(first)first.focus();wySync(ed)}
@@ -982,13 +1095,14 @@ function wyApply(ed,op){ed.focus();const sel=getSelection();if(!sel.rangeCount||
  else if(op==='q'){const q=cur()&&cur().closest('blockquote');document.execCommand('formatBlock',false,q&&ed.contains(q)?'p':'blockquote')}
  else if(op==='h'){const q=cur()&&cur().closest('h3');document.execCommand('formatBlock',false,q&&ed.contains(q)?'p':'h3')}
  else if(op==='l')document.execCommand('insertUnorderedList');
- else if(op==='hr'){const hr=document.createElement('hr');wyInsertBlock(ed,hr);const n=hr.nextElementSibling;if(n)wyCaret(n,true)}
+ else if(op==='hr'){const hr=wyHr();wyInsertBlock(ed,hr);const n=hr.nextElementSibling;if(n)wyCaret(n,true)}
  else if(op==='a'){const u=prompt('連結網址（https:// 開頭）','https://');if(u&&/^https?:\/\/\S+$/.test(u.trim())){if(getSelection().isCollapsed)document.execCommand('insertHTML',false,`<a href="${esc(u.trim())}">${esc(u.trim())}</a>`);else document.execCommand('createLink',false,u.trim())}}
  else if(op==='img'){const sv=getSelection().rangeCount?getSelection().getRangeAt(0).cloneRange():null;pickFiles(true,fs=>{if(sv){const s=getSelection();s.removeAllRanges();s.addRange(sv)}wyAddFiles(ed,fs)});return}
  else if(op==='fold')wyInsertBlock(ed,wyFold('',''));
  else if(op==='tabs')wyInsertBlock(ed,wyTabs([['',''],['','']]));
  wySync(ed)}
 document.addEventListener('click',e=>{const ed=e.target.closest&&e.target.closest('.wy');if(!ed)return;
+ if(e.target.closest('.wy-move'))return;
  const tri=e.target.closest('.wf-tri');if(tri){tri.closest('.wf').classList.toggle('closed');return}
  const x=e.target.closest('.wy-x');if(x&&x.closest('.wimg')){x.closest('.wimg').remove();wySync(ed);return}
  if(x){const blk=x.closest('.wf,.wt');const frag=document.createDocumentFragment();if(blk.classList.contains('wf')){const ti=blk.querySelector('.wf-t');if(ti&&ti.value.trim()){const p=document.createElement('p');p.textContent=ti.value;frag.appendChild(p)}frag.append(...blk.querySelector('.wf-b').childNodes)}else{blk.querySelectorAll(':scope>.wt-p').forEach((p,i)=>{const n=blk.querySelectorAll('.wt-n')[i];if(n&&n.value.trim()){const h=document.createElement('h3');h.textContent=n.value;frag.appendChild(h)}frag.append(...p.childNodes)})}blk.replaceWith(frag);wySync(ed);return}
@@ -1105,14 +1219,19 @@ function genericDel(kind,d){const a=LIST[kind](d),x=a.find(y=>y.id===d.id);if(!x
  confirmBox(`刪除${NAMES[kind]}？`,kind==='Paro'?'它的子分支會接到上一層，角色在這個分支的版本會一併刪除。':'刪除後無法復原。',run)}
 function removeChars(ids){S.chars=S.chars.filter(c=>!ids.has(c.id));S.chars.forEach(c=>{if(ids.has(c.paroOf)){c.paroOf='';c.paroUnder=''}c.paros.forEach(v=>{if(ids.has(v.paroOf)){v.paroOf='';v.paroUnder=''}})});S.chars.forEach(c=>c.tabs.forEach(t=>{if(t.type==='gallery'||t.type==='articles')t.items.forEach(g=>{g.with=(g.with||[]).filter(x=>!ids.has(x))})}));S.chars.forEach(c=>c.relations=c.relations.filter(r=>!ids.has(r.to)));S.worlds.forEach(w=>w.events.forEach(e=>e.chars=e.chars.filter(x=>!ids.has(x))))}
 const A={
+ toggleGraphNonOriginal(d){if(!W(d.w))return;setHideNonOriginal(d.w,!hideNonOriginal(d.w));render();app.querySelector('[data-act="toggleGraphNonOriginal"]')?.focus({preventScroll:true})},
  toggleEdit(){EDIT=!EDIT;try{localStorage.setItem('oc-edit',EDIT?'1':'0')}catch(e){}render()},
+ homeWorldType(d){homeWorldType=d.type;render()},worldTabMgr(d){if(EDIT&&W(d.w))worldTabManager(W(d.w))},
+ homeWorldCat(d){homeWorldCat=d.cat;render()},worldCatMgr(){if(EDIT)worldCategoryManager()},
  addWorld(){worldForm()},editWorld(d){worldForm(W(d.id))},
  delWorld(d){const w=W(d.id),cs=charsOf(w.id);confirmBox(`刪除「${w.name}」？`,`會一併刪除其中 ${cs.length} 位角色、時間線與 Paro 分支，無法復原。建議先到設定匯出備份。`,()=>{removeChars(new Set(cs.map(c=>c.id)));removeExternal(new Set(externalOf(w.id).map(c=>c.id)));S.worlds=S.worlds.filter(x=>x!==w);save();go('')})},
  addChar(d){if(!S.worlds.length){toast('請先建立世界觀');return}charForm(null,d.w)},editChar(d){charForm(C(d.id))},
  delChar(d){const c=C(d.id);confirmBox(`刪除「${c.name}」？`,'角色的介紹、圖片、文章和關係都會刪除，無法復原。',()=>{const wid=c.worldId;removeChars(new Set([c.id]));save();go(W(wid)?'w-'+wid:'')})},
- addSec(d){secForm(d.w)},edSec(d){secForm(d.p,d.id)},
- addEv(d){evForm(d.p,null,d.c)},edEv(d){evForm(d.p,d.id)},extMgr(d){if(EDIT)extManager(d.w)},
+ addSec(d){secForm(d.w,null,d.tab)},edSec(d){secForm(d.p,d.id)},
+ addEv(d){evForm(d.p,null,d.c)},edEv(d){evForm(d.p,d.id)},extMgr(d){if(EDIT)extManager(d.w)},editRefProfile(d){const c=X(d.id);if(EDIT&&c)refProfileForm(c)},editRefBasic(d){const c=X(d.id);if(EDIT&&c)extForm(c.worldId,c,true)},
  evF(d){evF=d.id;render()},
+ evTagF(d){const w=W(d.w);if(!w)return;tagFilters.set(tagScope(w,d.c),eventTagsOf(w).includes(d.tag)?d.tag:'');render()},
+ evTagMgr(d){const w=W(d.w);if(EDIT&&w)eventTagManager(w)},
  addParo(d){paroForm(d.p,null,d.parent)},edParo(d){paroForm(d.p,d.id)},
  addPv(d){pvForm({cid:d.id})},edPv(d){pvForm({cid:d.p,vid:d.id})},addPvP(d){pvForm({wid:d.p,pid:d.id})},
  gateOk(d,b){const box=b.closest('[data-gid]');if(!box)return;const id=box.dataset.gid,r=box.dataset.gr,all=!!b.closest('.gate').querySelector('input')?.checked;RK.add(id);if(all){try{const q=new Set((sessionStorage.getItem('oc-ok')||'').split(',').filter(Boolean));q.add(r);sessionStorage.setItem('oc-ok',[...q].join(','))}catch(e){}}$$('.nsf',app).forEach(el=>{if(el.dataset.gid===id||(all&&el.dataset.gr===r)){el.classList.remove('nsf');const g=el.querySelector(':scope>.gate');if(g)g.remove();const g2=el.querySelector('.gate');if(g2&&el.classList.contains('rw'))g2.remove()}})},
