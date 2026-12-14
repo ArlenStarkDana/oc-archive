@@ -540,8 +540,14 @@ a.crc:hover{background:rgba(0,0,0,.8)}
 .image-view-mode main img:not(.nsf img),.image-view-mode main svg .nd image{cursor:crosshair!important}
 .image-view-mode .whead::after{pointer-events:none}.image-view-mode .home-banner-strip.has-main .home-banner-side{pointer-events:auto}
 .image-view-mode .whead .in{pointer-events:none}.image-view-mode .whead .in a,.image-view-mode .whead .in button,.image-view-mode .whead .in .ced{pointer-events:auto}
-.image-view-stage{width:min(100%,420px);max-height:48vh;position:relative;overflow:hidden;margin:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:grab}
-.image-view-stage img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* Size the preview by width so its aspect ratio never exceeds the available height.
+   Keep modal grid rows at their natural height; only the body scrolls. */
+.image-view-dialog .md>header,.image-view-dialog .md>footer{flex-shrink:0}
+.image-view-dialog .mb{min-height:0;align-content:start;grid-auto-rows:max-content;overscroll-behavior:contain}
+.image-view-dialog .mb>.note{margin:0}
+.image-view-stage{width:min(100%,420px,var(--iv-cap-vh,420px),var(--iv-cap-px,420px));position:relative;overflow:hidden;margin:0 auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:grab;isolation:isolate}
+.image-view-stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.image-view-controls{position:relative;min-width:0}
 .image-view-controls{display:grid;gap:10px}.image-view-controls label{display:grid;gap:4px;font-size:13px}.image-view-controls input[type=range]{width:100%}.image-view-controls output{float:right;color:var(--mut)}
 .wimg .image-view-inline{margin-top:6px;font-size:12px}.image-view-mode .ccard:hover .pic img{transition:none}
 </style>
@@ -1128,7 +1134,8 @@ function syncImageViewMode(){if(!EDIT||PUB)imageViewMode=false;app.classList.tog
 function commitImageViewDraft(el){if(!el._imageViewsDraft?.size||PUB)return false;for(const [src,v] of el._imageViewsDraft)imageViewPut(src,v);save();return true}
 function imageViewDialog(src,im,parent){if(!src||PUB)return;const init=imageViewGet(src,parent?._imageViewsDraft),v={...init};const w=im?.clientWidth||im?.getBoundingClientRect().width||1,h=im?.clientHeight||im?.getBoundingClientRect().height||1,ratio=Math.max(.4,Math.min(6,w/h));
  const range=(k,l,min,max)=>`<label><span>${l}<output data-iv-output="${k}">${v[k]}%</output></span><input type="range" min="${min}" max="${max}" step="1" value="${v[k]}" data-iv-range="${k}" aria-label="${l}"></label>`;
- const el=modal({title:'調整圖片位置',body:`<p class="note">拖曳預覽或使用滑桿移動圖片；放大後可調整原本沒有裁切的圖片。相同圖片來源會共用取景設定，點開大圖仍可看原圖。</p><div class="image-view-stage" data-iv-stage style="aspect-ratio:${ratio}"><img src="${esc(U(src))}" alt="圖片取景預覽"></div><div class="image-view-controls">${range('x','左右位置',0,100)}${range('y','上下位置',0,100)}${range('z','圖片縮放',100,300)}<div><button type="button" class="btn sm" data-iv-reset>恢復預設</button></div></div>`,onOk:()=>{if(parent){(parent._imageViewsDraft||(parent._imageViewsDraft=new Map())).set(src,{...v});applyImageViews(parent,parent._imageViewsDraft)}else{imageViewPut(src,v);save();render()} }});
+ const el=modal({title:'調整圖片位置',body:`<p class="note">拖曳預覽或使用滑桿移動圖片；放大後可調整原本沒有裁切的圖片。相同圖片來源會共用取景設定，點開大圖仍可看原圖。</p><div class="image-view-stage" data-iv-stage style="aspect-ratio:${ratio};--iv-cap-vh:${ratio*38}dvh;--iv-cap-px:${ratio*340}px"><img src="${esc(U(src))}" alt="圖片取景預覽"></div><div class="image-view-controls">${range('x','左右位置',0,100)}${range('y','上下位置',0,100)}${range('z','圖片縮放',100,300)}<div><button type="button" class="btn sm" data-iv-reset>恢復預設</button></div></div>`,onOk:()=>{if(parent){(parent._imageViewsDraft||(parent._imageViewsDraft=new Map())).set(src,{...v});applyImageViews(parent,parent._imageViewsDraft)}else{imageViewPut(src,v);save();render()} }});
+ el.classList.add('image-view-dialog');
  const stage=el.querySelector('[data-iv-stage]'),pic=stage.querySelector('img');let drag=null;
  function refresh(){for(const k of ['x','y','z']){el.querySelector(`[data-iv-range="${k}"]`).value=v[k];el.querySelector(`[data-iv-output="${k}"]`).textContent=v[k]+'%'}imageViewStyle(pic,v)}
  el.addEventListener('input',e=>{const k=e.target.dataset.ivRange;if(k){v[k]=Number(e.target.value);refresh()}});el.querySelector('[data-iv-reset]').addEventListener('click',()=>{Object.assign(v,imageViewClean(null));refresh()});
@@ -1156,7 +1163,7 @@ function modal({title,body,ok='儲存',danger=false,onOk,wide}){const el=documen
  el.addEventListener('click',e=>{if(e.target.closest('[data-x]')||(e.target===el&&!onOk))return close();const c=e.target.closest('[data-clr]');if(c){f.elements[c.dataset.clr].value='';el.querySelector(`[data-pv="${c.dataset.clr}"]`).innerHTML='<span>尚未選擇</span>'}});
  el.addEventListener('change',async e=>{const t=e.target;if(t.type!=='file'||!t.dataset.img||!t.files[0])return;const pv=el.querySelector(`[data-pv="${t.dataset.img}"]`);pv.innerHTML='<span>處理中…</span>';try{const u=await readImg(t.files[0],+t.dataset.max||1600);f.elements[t.dataset.img].value=u;pv.innerHTML=`<img src="${u}" alt="">`;applyImageViews(pv,el._imageViewsDraft)}catch(_){pv.innerHTML='<span>無法讀取</span>'}});
  f.addEventListener('submit',e=>{e.preventDefault();if(onOk&&onOk(f,el)===false)return;const changed=commitImageViewDraft(el);close();if(changed)render()});
- el.close=close;document.body.appendChild(el);mdBars(el);applyImageViews(el);setTimeout(()=>{const x=f.querySelector('.mb input:not([type=hidden]):not([type=file]):not([type=checkbox]),.mb textarea');if(x&&matchMedia('(pointer:fine)').matches)x.focus()},40);return el}
+ el.close=close;document.body.appendChild(el);mdBars(el);applyImageViews(el);setTimeout(()=>{const x=f.querySelector('.mb input:not([type=hidden]):not([type=file]):not([type=checkbox]),.mb textarea');if(x&&matchMedia('(pointer:fine)').matches)x.focus(el.classList.contains('image-view-dialog')?{preventScroll:true}:undefined)},40);return el}
 function confirmBox(title,text,fn,ok='刪除'){const recyclable=ok==='刪除'||ok==='清空';if(recyclable)text=text.replace(/，無法復原/g,'').replace(/刪除後無法復原。/g,'')+' 刪除項目會移入本機資源回收桶。';modal({title,body:`<p>${esc(text)}</p>`,ok,danger:true,onOk:()=>{if(recyclable)rbRun(title,fn);else fn()}})}
 function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 const need=(v,msg)=>{if(!String(v||'').trim()){toast(msg);return false}return true};
