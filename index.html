@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
 <meta name="description" content="微笑天使（？）亞倫與他的孩子們快樂開趴。">
 <link id="oc-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap">
@@ -58,7 +59,7 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:999px;cursor:
 /* audio/video blocks */
 .m-media,.wy-media{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);max-width:100%}
 .m-media audio,.wy-media audio,.m-media video,.wy-media video{display:block;width:100%;max-width:100%;margin:0 auto}.m-media video,.wy-media video{max-height:65vh;background:#000;border-radius:6px}
-.media-embed{width:100%;min-width:0}.media-embed iframe{display:block;width:100%;border:0;border-radius:8px;background:var(--soft)}.media-embed-video iframe{aspect-ratio:16/9;min-height:200px}.media-embed-compact iframe{height:152px}.media-embed-sound iframe{height:166px}.media-embed-list iframe{height:352px}.media-embed-link{display:block;font-size:12px;color:var(--mut);margin-top:8px;text-align:right;overflow-wrap:anywhere}.wy-media .media-embed{user-select:none}.media-embed-hint{font-size:13px;color:var(--mut);margin:0 0 12px;overflow-wrap:anywhere}
+.yt-player-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;color:var(--mut)}.yt-player-tools button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}.media-embed{width:100%;min-width:0}.media-embed iframe{display:block;width:100%;border:0;border-radius:8px;background:var(--soft)}.media-embed-video iframe{aspect-ratio:16/9;min-height:200px}.media-embed-compact iframe{height:152px}.media-embed-sound iframe{height:166px}.media-embed-list iframe{height:352px}.media-embed-link{display:block;font-size:12px;color:var(--mut);margin-top:8px;text-align:right;overflow-wrap:anywhere}.wy-media .media-embed{user-select:none}.media-embed-hint{font-size:13px;color:var(--mut);margin:0 0 12px;overflow-wrap:anywhere}
 .m-media figcaption{margin-top:8px;text-align:left;color:var(--mut);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.wy-media .wy-media-tools{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.wy-media .wm-cap{display:block;width:100%;margin-top:6px;min-width:0}.wy-media button{cursor:pointer}
 /* layout */
 main{min-height:60vh}
@@ -83,8 +84,13 @@ main{min-height:60vh}
 .home-banner-wrap{max-width:1320px;margin:0 auto;padding:clamp(12px,2.5vw,32px) max(5vw,16px) 0}
 .home-banner-strip{position:relative;display:flex;align-items:center;gap:clamp(6px,1.8vw,24px);width:100%;isolation:isolate}
 .home-banner-strip img{display:block;max-width:100%;height:auto;object-fit:contain;min-width:0}
-.home-banner-main{width:100%;min-width:0;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:var(--r)}
-.home-banner-main img{width:100%}
+.home-banner-main{position:relative;flex:1 1 100%;width:100%;min-width:0;aspect-ratio:1200/300;overflow:hidden;border-radius:var(--r)}
+.home-banner-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.banner-crop-tools{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r)}
+.banner-crop-tools label{display:grid;gap:5px;min-width:0}
+.banner-crop-tools input[type=range]{width:100%;padding:0;accent-color:var(--ac)}
+.banner-crop-tools output{font-variant-numeric:tabular-nums;font-weight:600}
+.banner-crop-tools .row{flex-wrap:wrap}
 .home-banner-side{flex:0 0 min(18%,220px);min-width:0;display:flex;justify-content:center;align-items:center}
 .home-banner-side img{width:100%;max-height:230px}
 .home-banner-right{margin-inline-start:auto}
@@ -581,9 +587,9 @@ function mediaEmbed(src){
  if(yt.includes(h)){
   const id=h.endsWith('youtu.be')?p[0]:p[0]==='watch'?q.get('v'):['shorts','live','embed','v'].includes(p[0])?p[1]:null;
   const pl=q.get('list');let path=vid(id)?id:((p[0]==='playlist'||(p[0]==='embed'&&p[1]==='videoseries')||p[0]==='watch')&&list(pl)?'videoseries':'');if(!path)return null;
-  const x=new URL('https://www.youtube-nocookie.com/embed/'+path);x.searchParams.set('playsinline','1');if(list(pl))x.searchParams.set('list',pl);
+  const x=new URL('https://www.youtube.com/embed/'+path);x.searchParams.set('playsinline','1');if(/^https?:$/.test(location.protocol))x.searchParams.set('origin',location.origin);if(list(pl))x.searchParams.set('list',pl);
   const raw=q.get('start')||q.get('t')||u.hash.match(/^#t=(.+)$/)?.[1]||'';let sec=0;if(/^\d+$/.test(raw))sec=Number(raw);else{const m=/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(raw);if(m)sec=Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0)}if(Number.isSafeInteger(sec)&&sec>0)x.searchParams.set('start',String(sec));
-  return {name:h==='music.youtube.com'?'YouTube Music':'YouTube',url:x.href,style:'video'};
+  return {name:h==='music.youtube.com'?'YouTube Music':'YouTube',url:x.href,style:'video',youtube:true};
  }
  if(h==='open.spotify.com'){
   const a=p.filter((v,i)=>!(i===0&&/^intl-[a-z-]+$/i.test(v)));if(a[0]==='embed')a.shift();const [type,id]=a;if(!['track','album','playlist','artist','show','episode'].includes(type)||! /^[A-Za-z0-9]{22}$/.test(id||''))return null;
@@ -595,7 +601,9 @@ function mediaEmbed(src){
  }
  return null;
 }
-function mediaPlayer(kind,src){const e=mediaEmbed(src);if(e)return `<div class="media-embed media-embed-${e.style}"><iframe src="${esc(e.url)}" title="${esc(e.name)} 播放器" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><a class="media-embed-link" href="${esc(src)}" target="_blank" rel="noopener noreferrer">若無法播放，前往 ${esc(e.name)} 原頁面</a></div>`;return `<${kind} controls preload="none"${kind==='video'?' playsinline':''} src="${esc(mediaURL(src))}">瀏覽器不支援此媒體播放器。</${kind}>`}
+function mediaPlayer(kind,src){const e=mediaEmbed(src);if(e)return `<div class="media-embed media-embed-${e.style}"><iframe src="${esc(e.url)}" title="${esc(e.name)} 播放器" ${e.youtube?'loading="eager"':'loading="lazy"'} referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>${e.youtube?`<div class="yt-player-tools"><button type="button" data-yt-retry>切換備用播放器</button><span data-yt-status aria-live="polite"></span></div>`:''}<a class="media-embed-link" href="${esc(src)}" target="_blank" rel="noopener noreferrer">若無法播放，前往 ${esc(e.name)} 原頁面</a></div>`;return `<${kind} controls preload="none"${kind==='video'?' playsinline':''} src="${esc(mediaURL(src))}">瀏覽器不支援此媒體播放器。</${kind}>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-yt-retry]');if(!b)return;ev.preventDefault();ev.stopPropagation();const box=b.closest('.media-embed'),frame=box?.querySelector('iframe');if(!frame)return;const u=new URL(frame.src);if(!['www.youtube.com','www.youtube-nocookie.com'].includes(u.hostname))return;const privacy=u.hostname==='www.youtube.com';u.hostname=privacy?'www.youtube-nocookie.com':'www.youtube.com';frame.src=u.href;b.textContent=privacy?'切回一般播放器':'切換備用播放器';box.querySelector('[data-yt-status]').textContent=privacy?'已切換至隱私加強模式，請重新點播放。':'已切回一般模式，請重新點播放。'},true);
+
 
 const md=s=>mdL(esc(s).split('\n'));
 function mdL(lines){const out=[];let para=[];const flush=()=>{if(para.length){out.push(`<p>${para.map(inl).join('<br>')}</p>`);para=[]}};
@@ -713,7 +721,8 @@ const cleanWorldPageNames=p=>Object.fromEntries(WORLD_FIXED_TABS.filter(k=>typeo
 const worldTabOrder=w=>{const ids=[...WORLD_FIXED_TABS,...worldTabs(w).map(t=>t.id)],valid=new Set(ids),seen=new Set();return [...(Array.isArray(w.tabOrder)?w.tabOrder:[]),...ids].filter(id=>valid.has(id)&&!seen.has(id)&&seen.add(id))};
 const cleanWorldTabs=a=>{const ids=new Set();return (Array.isArray(a)?a:[]).filter(t=>t&&typeof t.id==='string'&&/^extra[a-z0-9]+$/.test(t.id)&&typeof t.name==='string'&&t.name.trim()&&!ids.has(t.id)&&ids.add(t.id)).map(t=>({id:t.id,name:t.name.trim()}))};
 function norm(d){d=d&&typeof d==='object'?d:{};
- d.site=Object.assign({title:'OC 檔案館',subtitle:'',accent:'#d7263d',theme:'auto',homeBanner:'',homeBannerLeft:'',homeBannerRight:''},d.site||{});
+ d.site=Object.assign({title:'OC 檔案館',subtitle:'',accent:'#d7263d',theme:'auto',homeBanner:'',homeBannerLeft:'',homeBannerRight:'',homeBannerHeight:300,homeBannerX:50,homeBannerY:50},d.site||{});
+ Object.assign(d.site,bannerLayout(d.site));
  for(const k of ['homeBanner','homeBannerLeft','homeBannerRight'])d.site[k]=bannerImage(d.site[k]);
  d.labels=Object.assign({},DEF_L,d.labels||{});
  d.graphSizes=d.graphSizes&&typeof d.graphSizes==='object'&&!Array.isArray(d.graphSizes)?d.graphSizes:{};
@@ -821,9 +830,12 @@ function footer(){const f=L('footer')||`© ${new Date().getFullYear()} ${S.site.
 
 /* ---------- home ---------- */
 function bannerImage(v){return typeof v==='string'&&/^(?:data:image\/(?:png|jpeg|webp|gif|avif|bmp|svg\+xml)[;,]|img\/[a-z0-9_./-]+$|https?:\/\/)/i.test(v)?v:''}
+function bannerLayout(site){const clamp=(v,def,min,max)=>{const n=typeof v==='number'||(typeof v==='string'&&v.trim())?Number(v):NaN;return Number.isFinite(n)?Math.min(max,Math.max(min,Math.round(n))):def};return {homeBannerHeight:clamp(site?.homeBannerHeight,300,150,600),homeBannerX:clamp(site?.homeBannerX,50,0,100),homeBannerY:clamp(site?.homeBannerY,50,0,100)}}
 function homeBannerStrip(site){const main=bannerImage(site.homeBanner),left=bannerImage(site.homeBannerLeft),right=bannerImage(site.homeBannerRight);if(!main&&!left&&!right)return '';
+ const {homeBannerHeight:h,homeBannerX:x,homeBannerY:y}=bannerLayout(site);
  const part=(src,cls,alt)=>src?`<div class="${cls}"><img src="${esc(U(src))}" alt="${alt}" decoding="async"></div>`:'';
- return `<div class="home-banner-strip${main?' has-main':''}">${part(main,'home-banner-main','首頁橫幅')}${part(left,'home-banner-side home-banner-left','左側標誌或吉祥物')}${part(right,'home-banner-side home-banner-right','右側標誌或吉祥物')}</div>`}
+ const bg=main?`<div class="home-banner-main" style="aspect-ratio:1200/${h}"><img src="${esc(U(main))}" alt="首頁橫幅" decoding="async" style="object-position:${x}% ${y}%"></div>`:'';
+ return `<div class="home-banner-strip${main?' has-main':''}">${bg}${part(left,'home-banner-side home-banner-left','左側標誌或吉祥物')}${part(right,'home-banner-side home-banner-right','右側標誌或吉祥物')}</div>`}
 function homeBanner(){const strip=homeBannerStrip(S.site);if(!strip&&!EDIT)return '';return `<section class="home-banner-wrap" aria-label="首頁橫幅">${strip}${E(`<div class="home-banner-edit"><button type="button" class="btn sm" data-act="editHomeBanner">${ic('img')}${strip?'編輯首頁橫幅':'設定首頁橫幅'}</button></div>`)}</section>`}
 function vHome(){const ws=S.worlds;
  const visible=ws.filter(w=>worldMatches(w,homeWorldType)&&mediaMatches(w,homeMediaType));
@@ -1033,7 +1045,7 @@ function vSettings(){const s=S.site,presets=['#d7263d','#e2622b','#c99a06','#1f9
  const by=new Blob([JSON.stringify(S)]).size,size=by<1048576?Math.max(1,Math.round(by/1024))+' KB':(by/1048576).toFixed(1)+' MB';
  return `<section class="band"><div class="sec-h"><h2 style="font-size:clamp(30px,5vw,44px)">設定</h2></div><div class="set">
  <section><h2>網站</h2><div class="g2"><label class="fl"><span>網站名稱</span><input value="${esc(s.title)}" data-in="site" data-k="title"></label><label class="fl"><span>副標題</span><input value="${esc(s.subtitle)}" data-in="site" data-k="subtitle" placeholder="例如：我的原創角色與世界"></label></div></section>
- <section><h2>首頁橫幅</h2><p class="note" style="margin:0">可獨立設定橫幅與疊在橫幅上層的左右 LOGO／吉祥物。不放圖片的位置不會出現在訪客頁面。</p>${homeBannerStrip(s)?`<div class="home-banner-preview">${homeBannerStrip(s)}</div>`:''}<div><button type="button" class="btn" data-act="editHomeBanner">${ic('img')}編輯首頁橫幅</button></div></section>
+ <section><h2>首頁橫幅</h2><p class="note" style="margin:0">可設定橫幅高度與裁切位置，以及疊在上層的左右 LOGO／吉祥物。圖片等比例填滿橫幅，不放圖片的位置不會出現在訪客頁面。</p>${homeBannerStrip(s)?`<div class="home-banner-preview">${homeBannerStrip(s)}</div>`:''}<div><button type="button" class="btn" data-act="editHomeBanner">${ic('img')}編輯首頁橫幅</button></div></section>
  <section><h2>外觀</h2><div class="fl"><span>重點色</span><div class="sw">${presets.map(p=>`<button style="background:${p}" class="${p.toLowerCase()===String(s.accent).toLowerCase()?'on':''}" data-act="accent" data-v="${p}" aria-label="重點色 ${p}"></button>`).join('')}<label class="cpick"><input type="color" value="${esc(s.accent)}" data-in="accentPick" aria-label="自訂重點色">自訂</label></div></div>
  <div class="fl"><span>主題</span><div class="seg">${[['auto','跟隨系統'],['light','淺色'],['dark','深色']].map(([k,l])=>`<button class="${s.theme===k?'on':''}" data-act="theme" data-v="${k}">${l}</button>`).join('')}</div></div>
  <div class="demo"><span class="btn pri">主要按鈕</span><span class="tag acc">標籤</span><span class="ln">連結文字</span><span class="note" style="margin:0">預覽重點色</span></div></section>
@@ -1116,14 +1128,17 @@ function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.cla
 const need=(v,msg)=>{if(!String(v||'').trim()){toast(msg);return false}return true};
 
 function homeBannerForm(){if(PUB)return;
- const slots=[['homeBanner','橫幅（選填）',2400],['homeBannerLeft','左側 LOGO／吉祥物（選填）',1000],['homeBannerRight','右側 LOGO／吉祥物（選填）',1000]],draft=Object.fromEntries(slots.map(([k])=>[k,bannerImage(S.site[k])])),pending=new Map();
+ const slots=[['homeBanner','橫幅（選填）',2400],['homeBannerLeft','左側 LOGO／吉祥物（選填）',1000],['homeBannerRight','右側 LOGO／吉祥物（選填）',1000]],draft={...Object.fromEntries(slots.map(([k])=>[k,bannerImage(S.site[k])])),...bannerLayout(S.site)},pending=new Map();
  const field=([k,label,max])=>`<div class="fl ${k==='homeBanner'?'banner-main-field':''}" data-banner-slot="${k}"><span>${label}</span><div class="imgf"><div class="prev" data-banner-preview="${k}">${draft[k]?`<img src="${esc(U(draft[k]))}" alt="">`:'<span>尚未選擇</span>'}</div><div class="row"><label class="btn sm">${ic('img')}選擇圖片<input type="file" accept="image/*" data-banner-file="${k}" data-max="${max}" hidden></label><button type="button" class="btn sm" data-banner-clear="${k}">移除</button></div></div></div>`;
  const preview=()=>homeBannerStrip(draft)||'<p class="note" style="margin:0">目前未設定圖片，訪客不會看到橫幅區塊。</p>';
- const el=modal({title:'首頁橫幅設定',wide:true,body:`<p class="note">建議橫幅使用寬幅圖片（例如 1600 × 400），左右 LOGO 可使用透明背景 PNG。LOGO 疊在橫幅上層，不占用橫幅寬度；沒有橫幅時則獨立顯示。三個位置皆可留空，圖片保持原始比例。</p><div class="home-banner-fields">${slots.map(field).join('')}</div><div class="fl"><span>排列預覽</span><div class="home-banner-preview" data-banner-live>${preview()}</div></div>`,onOk:()=>{if(pending.size){toast('圖片仍在處理中');return false}Object.assign(S.site,draft);save();render();toast('已儲存首頁橫幅')}});
+ const range=(key,label,min,max,step,unit)=>`<label><span>${label}：<output data-banner-value="${key}">${draft[key]}${unit}</output></span><input type="range" min="${min}" max="${max}" step="${step}" value="${draft[key]}" data-banner-layout="${key}"></label>`;
+ const el=modal({title:'首頁橫幅設定',wide:true,body:`<p class="note">推薦 1600 × 400 或 2400 × 600（4:1）。任何尺寸的橫幅圖片都會等比例裁切填滿，不會拉伸；左右 LOGO 維持原比例疊在上層。裁切只影響顯示，不會修改已上傳圖片。</p><div class="home-banner-fields">${slots.map(field).join('')}</div><div class="banner-crop-tools"><b>橫幅高度與裁切位置</b>${range('homeBannerHeight','高度（以寬 1200 px 為基準）',150,600,1,' px')}<div class="row"><button type="button" class="btn sm" data-banner-height="200">窄幅 6:1</button><button type="button" class="btn sm" data-banner-height="300">推薦 4:1</button><button type="button" class="btn sm" data-banner-height="400">寬高比 3:1</button><button type="button" class="btn sm" data-banner-height="600">寬高比 2:1</button></div>${range('homeBannerX','左右裁切位置（左 → 右）',0,100,1,'%')}${range('homeBannerY','上下裁切位置（上 → 下）',0,100,1,'%')}<div class="row"><button type="button" class="btn sm" data-banner-reset>恢復預設高度與置中</button></div><small>高度會隨畫面寬度等比例調整；只有超出框外的圖片部分才能移動裁切位置。</small></div><div class="fl"><span>即時裁切與排列預覽</span><div class="home-banner-preview" data-banner-live>${preview()}</div></div>`,onOk:()=>{if(pending.size){toast('圖片仍在處理中');return false}Object.assign(S.site,draft);save();render();toast('已儲存首頁橫幅')}});
  const sync=()=>{el.querySelector('[data-banner-live]').innerHTML=preview();el.querySelector('[type=submit]').disabled=!!pending.size};
+ const syncLayout=()=>{for(const input of el.querySelectorAll('[data-banner-layout]')){const k=input.dataset.bannerLayout;input.value=draft[k];el.querySelector(`[data-banner-value="${k}"]`).textContent=draft[k]+(k==='homeBannerHeight'?' px':'%')}const frame=el.querySelector('[data-banner-live] .home-banner-main');if(frame){frame.style.aspectRatio='1200 / '+draft.homeBannerHeight;frame.querySelector('img').style.objectPosition=draft.homeBannerX+'% '+draft.homeBannerY+'%'}};
+ el.addEventListener('input',e=>{const k=e.target.dataset.bannerLayout;if(!k||!Object.hasOwn(bannerLayout(draft),k))return;draft[k]=Number(e.target.value);Object.assign(draft,bannerLayout(draft));syncLayout()});
  const show=(k)=>{const pv=el.querySelector(`[data-banner-preview="${k}"]`);pv.innerHTML=draft[k]?`<img src="${esc(U(draft[k]))}" alt="">`:'<span>尚未選擇</span>'};
  el.addEventListener('change',async e=>{const t=e.target,k=t.dataset.bannerFile;if(!k||!t.files?.[0])return;const file=t.files[0],id=Symbol();t.value='';pending.set(k,id);el.querySelector(`[data-banner-preview="${k}"]`).innerHTML='<span>處理中…</span>';sync();try{const u=await readImg(file,+t.dataset.max);if(pending.get(k)!==id)return;draft[k]=bannerImage(u)}catch(e){if(pending.get(k)===id)toast('無法讀取圖片，請重新選擇')}finally{if(pending.get(k)===id){pending.delete(k);show(k);sync()}}});
- el.addEventListener('click',e=>{const b=e.target.closest('[data-banner-clear]');if(!b)return;const k=b.dataset.bannerClear;pending.delete(k);draft[k]='';show(k);sync()});
+ el.addEventListener('click',e=>{const reset=e.target.closest('[data-banner-reset]'),preset=e.target.closest('[data-banner-height]');if(reset||preset){if(reset)Object.assign(draft,bannerLayout({}));else draft.homeBannerHeight=Number(preset.dataset.bannerHeight);syncLayout();return}const b=e.target.closest('[data-banner-clear]');if(!b)return;const k=b.dataset.bannerClear;pending.delete(k);draft[k]='';show(k);sync()});
 }
 function worldCategoryManager(){
  const orderList=(title,kind,types)=>`<section><h3>${title}</h3><div class="type-order-list" data-sort="TypeOrderDraft" data-type-order="${kind}">${types.filter(([id])=>id).map(([id,name])=>`<div class="type-order-row" data-sid="${id}">${grip()}<span>${name}</span><button type="button" class="btn sm" data-type-up aria-label="${name}向上移動">↑</button><button type="button" class="btn sm" data-type-down aria-label="${name}向下移動">↓</button></div>`).join('')}</div></section>`;
