@@ -1660,7 +1660,7 @@ const A={
  delChar(d){const c=C(d.id);confirmBox(`刪除「${c.name}」？`,'角色的介紹、圖片、文章和關係都會刪除，無法復原。',()=>{const wid=c.worldId;removeChars(new Set([c.id]));save();go(W(wid)?'w-'+wid:'')})},
  addSec(d){secForm(d.w,null,d.tab)},edSec(d){secForm(d.p,d.id)},
  addEv(d){evForm(d.p,null,d.c)},edEv(d){evForm(d.p,d.id)},extMgr(d){if(EDIT)extManager(d.w)},editRefProfile(d){const c=X(d.id);if(EDIT&&c)refProfileForm(c)},editRefBasic(d){const c=X(d.id);if(EDIT&&c)extForm(c.worldId,c,true)},
- evF(d){evF=d.id;render()},
+ evF(d){evF=evF===d.id?'all':d.id;render()},
  evTagF(d){const w=W(d.w);if(!w)return;tagFilters.set(tagScope(w,d.c),eventTagsOf(w).includes(d.tag)?d.tag:'');render()},
  evTagMgr(d){const w=W(d.w);if(EDIT&&w)eventTagManager(w)},
  addParo(d){paroForm(d.p,null,d.parent)},edParo(d){paroForm(d.p,d.id)},
