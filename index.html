@@ -59,7 +59,7 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:999px;cursor:
 /* audio/video blocks */
 .m-media,.wy-media{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);max-width:100%}
 .m-media audio,.wy-media audio,.m-media video,.wy-media video{display:block;width:100%;max-width:100%;margin:0 auto}.m-media video,.wy-media video{max-height:65vh;background:#000;border-radius:6px}
-.yt-player-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;color:var(--mut)}.yt-player-tools button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}.media-embed{width:100%;min-width:0}.media-embed iframe{display:block;width:100%;border:0;border-radius:8px;background:var(--soft)}.media-embed-video iframe{aspect-ratio:16/9;min-height:200px}.media-embed-compact iframe{height:152px}.media-embed-sound iframe{height:166px}.media-embed-list iframe{height:352px}.media-embed-link{display:block;font-size:12px;color:var(--mut);margin-top:8px;text-align:right;overflow-wrap:anywhere}.wy-media .media-embed{user-select:none}.media-embed-hint{font-size:13px;color:var(--mut);margin:0 0 12px;overflow-wrap:anywhere}
+.yt-player-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;color:var(--mut)}.yt-player-tools button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}.media-embed{width:100%;min-width:0}.media-embed iframe{display:block;width:100%;border:0;border-radius:8px;background:var(--soft)}.media-embed-video iframe{aspect-ratio:16/9;min-height:200px}.yt-embed iframe{min-width:200px}.yt-embed{overflow-x:auto}.yt-player-tools [data-yt-status]{flex-basis:100%;overflow-wrap:anywhere}.yt-player-tools [data-yt-status]:empty{display:none}.yt-player-tools [data-error]{color:var(--ink);font-weight:600}.yt-diagnostic-help{font-size:14px;line-height:1.65}.media-embed-compact iframe{height:152px}.media-embed-sound iframe{height:166px}.media-embed-list iframe{height:352px}.media-embed-link{display:block;font-size:12px;color:var(--mut);margin-top:8px;text-align:right;overflow-wrap:anywhere}.wy-media .media-embed{user-select:none}.media-embed-hint{font-size:13px;color:var(--mut);margin:0 0 12px;overflow-wrap:anywhere}
 .m-media figcaption{margin-top:8px;text-align:left;color:var(--mut);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.wy-media .wy-media-tools{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.wy-media .wm-cap{display:block;width:100%;margin-top:6px;min-width:0}.wy-media button{cursor:pointer}
 /* layout */
 main{min-height:60vh}
@@ -540,15 +540,22 @@ a.crc:hover{background:rgba(0,0,0,.8)}
 .image-view-mode main img:not(.nsf img),.image-view-mode main svg .nd image{cursor:crosshair!important}
 .image-view-mode .whead::after{pointer-events:none}.image-view-mode .home-banner-strip.has-main .home-banner-side{pointer-events:auto}
 .image-view-mode .whead .in{pointer-events:none}.image-view-mode .whead .in a,.image-view-mode .whead .in button,.image-view-mode .whead .in .ced{pointer-events:auto}
-/* Size the preview by width so its aspect ratio never exceeds the available height.
-   Keep modal grid rows at their natural height; only the body scrolls. */
+/* Both previews have explicit, measured heights; only the modal body scrolls. */
 .image-view-dialog .md>header,.image-view-dialog .md>footer{flex-shrink:0}
-.image-view-dialog .mb{min-height:0;align-content:start;grid-auto-rows:max-content;overscroll-behavior:contain}
+.image-view-dialog .mb{min-height:0;align-content:start;grid-auto-rows:max-content;overscroll-behavior:contain;gap:14px}
 .image-view-dialog .mb>.note{margin:0}
-.image-view-stage{width:min(100%,420px,var(--iv-cap-vh,420px),var(--iv-cap-px,420px));position:relative;overflow:hidden;margin:0 auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:grab;isolation:isolate}
-.image-view-stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.image-view-controls{position:relative;min-width:0}
-.image-view-controls{display:grid;gap:10px}.image-view-controls label{display:grid;gap:4px;font-size:13px}.image-view-controls input[type=range]{width:100%}.image-view-controls output{float:right;color:var(--mut)}
+.iv-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;min-width:0}
+.iv-panel{display:grid;justify-items:center;align-content:start;gap:7px;min-width:0}
+.iv-panel>strong{font-size:13px;text-align:center}.iv-panel>small{font-size:11px;color:var(--mut);text-align:center;line-height:1.4}
+.iv-frame{position:relative;overflow:hidden;background:var(--soft);outline:1px solid var(--line);border-radius:6px;touch-action:none;cursor:grab;isolation:isolate;flex:none}
+.iv-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;pointer-events:none;border:0;border-radius:0}
+.iv-source img{object-fit:fill}.iv-source .iv-region{position:absolute;pointer-events:none;border:2px solid #35d7ff;box-shadow:0 0 0 1000px rgba(0,0,0,.48),inset 0 0 0 1px #18212a;z-index:1}
+.iv-source .iv-region.is-circle{border-radius:50%}.iv-source .iv-region.is-circle::after{content:'';position:absolute;inset:0;border-radius:50%;border:1px dashed white}
+.iv-stage.is-circle{border-radius:50%}
+.iv-frame:active{cursor:grabbing}.iv-target-info{font-size:12px;color:var(--mut);text-align:center}
+.image-view-controls{position:relative;min-width:0;display:grid;gap:10px}.image-view-controls label{display:grid;gap:4px;font-size:13px}.image-view-controls input[type=range]{width:100%}.image-view-controls output{float:right;color:var(--mut)}
+.image-view-controls .iv-hint{font-size:12px;color:var(--mut);margin:0}
+@media(max-width:420px){.iv-pair{gap:8px}.iv-panel>strong{font-size:12px}}
 .wimg .image-view-inline{margin-top:6px;font-size:12px}.image-view-mode .ccard:hover .pic img{transition:none}
 </style>
 </head>
@@ -603,7 +610,7 @@ function mediaEmbed(src){
  if(yt.includes(h)){
   const id=h.endsWith('youtu.be')?p[0]:p[0]==='watch'?q.get('v'):['shorts','live','embed','v'].includes(p[0])?p[1]:null;
   const pl=q.get('list');let path=vid(id)?id:((p[0]==='playlist'||(p[0]==='embed'&&p[1]==='videoseries')||p[0]==='watch')&&list(pl)?'videoseries':'');if(!path)return null;
-  const x=new URL('https://www.youtube.com/embed/'+path);x.searchParams.set('playsinline','1');if(/^https?:$/.test(location.protocol))x.searchParams.set('origin',location.origin);if(list(pl))x.searchParams.set('list',pl);
+  const x=new URL('https://www.youtube.com/embed/'+path);x.searchParams.set('playsinline','1');x.searchParams.set('enablejsapi','1');if(/^https?:$/.test(location.protocol))x.searchParams.set('origin',location.origin);if(list(pl))x.searchParams.set('list',pl);
   const raw=q.get('start')||q.get('t')||u.hash.match(/^#t=(.+)$/)?.[1]||'';let sec=0;if(/^\d+$/.test(raw))sec=Number(raw);else{const m=/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(raw);if(m)sec=Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0)}if(Number.isSafeInteger(sec)&&sec>0)x.searchParams.set('start',String(sec));
   return {name:h==='music.youtube.com'?'YouTube Music':'YouTube',url:x.href,style:'video',youtube:true};
  }
@@ -617,8 +624,19 @@ function mediaEmbed(src){
  }
  return null;
 }
-function mediaPlayer(kind,src){const e=mediaEmbed(src);if(e)return `<div class="media-embed media-embed-${e.style}"><iframe src="${esc(e.url)}" title="${esc(e.name)} 播放器" ${e.youtube?'loading="eager"':'loading="lazy"'} referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>${e.youtube?`<div class="yt-player-tools"><button type="button" data-yt-retry>切換備用播放器</button><span data-yt-status aria-live="polite"></span></div>`:''}<a class="media-embed-link" href="${esc(src)}" target="_blank" rel="noopener noreferrer">若無法播放，前往 ${esc(e.name)} 原頁面</a></div>`;return `<${kind} controls preload="none"${kind==='video'?' playsinline':''} src="${esc(mediaURL(src))}">瀏覽器不支援此媒體播放器。</${kind}>`}
-document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-yt-retry]');if(!b)return;ev.preventDefault();ev.stopPropagation();const box=b.closest('.media-embed'),frame=box?.querySelector('iframe');if(!frame)return;const u=new URL(frame.src);if(!['www.youtube.com','www.youtube-nocookie.com'].includes(u.hostname))return;const privacy=u.hostname==='www.youtube.com';u.hostname=privacy?'www.youtube-nocookie.com':'www.youtube.com';frame.src=u.href;b.textContent=privacy?'切回一般播放器':'切換備用播放器';box.querySelector('[data-yt-status]').textContent=privacy?'已切換至隱私加強模式，請重新點播放。':'已切回一般模式，請重新點播放。'},true);
+// Keep third-party code inside the cross-origin iframe. The editor stores GitHub credentials locally.
+const YT_TEST='https://www.youtube.com/watch?v=M7lc1UVf-VE';
+const YT_ORIGINS=new Set(['https://www.youtube.com','https://www.youtube-nocookie.com']);
+const ytFrames=new WeakMap();
+const ytErrorText={2:'影片網址或參數無效',5:'HTML5 播放器無法播放此內容',100:'影片已移除或設為私人',101:'影片擁有者不允許站外嵌入',150:'影片擁有者不允許站外嵌入',153:'YouTube 未收到必要的網站來源識別資訊'};
+function mediaPlayer(kind,src,diagnostic=false){const e=mediaEmbed(src);if(e)return `<div class="media-embed media-embed-${e.style}${e.youtube?' yt-embed':''}"><iframe src="${esc(e.url)}" title="${esc(e.name)} 播放器" ${e.youtube?'loading="eager" data-yt-frame':'loading="lazy"'} referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>${e.youtube?`<div class="yt-player-tools"><button type="button" data-yt-retry>切換備用播放器</button>${diagnostic?'':'<button type="button" data-yt-test>播放疑難排解</button>'}<span data-yt-status role="status" aria-live="polite"></span></div>`:''}<a class="media-embed-link" href="${esc(src)}" target="_blank" rel="noopener noreferrer">若無法播放，前往 ${esc(e.name)} 原頁面</a></div>`;return `<${kind} controls preload="none"${kind==='video'?' playsinline':''} src="${esc(mediaURL(src))}">瀏覽器不支援此媒體播放器。</${kind}>`}
+// Best-effort error reporting via messages from the actual YouTube iframe; normal playback does not depend on these messages.
+function ytListen(frame){if(!frame.isConnected)return;const origin=new URL(frame.src).origin;if(!YT_ORIGINS.has(origin))return;const old=ytFrames.get(frame);if(old?.timer)clearInterval(old.timer);const state={origin,timer:null,ready:false,attempt:0};ytFrames.set(frame,state);const send=()=>{if(!frame.isConnected||ytFrames.get(frame)!==state||state.attempt++>=12){clearInterval(state.timer);return}try{frame.contentWindow?.postMessage(JSON.stringify({event:'listening'}),origin);frame.contentWindow?.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onError']}),origin);frame.contentWindow?.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),origin)}catch(e){}};state.timer=setInterval(send,1000);send()}
+document.addEventListener('load',ev=>{const f=ev.target;if(f instanceof HTMLIFrameElement&&f.hasAttribute('data-yt-frame'))ytListen(f)},true);
+window.addEventListener('message',ev=>{if(!YT_ORIGINS.has(ev.origin))return;const f=[...document.querySelectorAll('iframe[data-yt-frame]')].find(x=>x.contentWindow===ev.source&&new URL(x.src).origin===ev.origin);if(!f)return;let m;try{m=typeof ev.data==='string'?JSON.parse(ev.data):ev.data}catch(e){return}if(!m||typeof m!=='object')return;const status=f.closest('.media-embed')?.querySelector('[data-yt-status]');if(!status)return;const state=ytFrames.get(f);if(m.event==='onError'){const n=Number(m.info??m.data);if(!Number.isInteger(n)||n<0||n>999)return;status.textContent='YouTube 錯誤 '+n+'：'+(ytErrorText[n]||'請查看播放器畫面');status.dataset.error=String(n)}else if((m.event==='onStateChange'&&Number(m.info)===1)||(m.event==='infoDelivery'&&m.info?.playerState===1)){status.textContent='影片播放中';delete status.dataset.error;if(state?.timer)clearInterval(state.timer)}});
+function ytDiagnostic(box){const error=box.querySelector('[data-yt-status]')?.dataset.error;modal({title:'YouTube 播放疑難排解',wide:true,body:`<p class="note">請點下面的 YouTube 官方 API 文件示範影片播放，再與原本的影片比較。這個測試與原影片使用同一種站內播放器，不會更改已儲存的文章或影片。</p>${error?`<p>原影片回報：錯誤 ${esc(error)}，${esc(ytErrorText[error]||'請查看播放器畫面')}</p>`:''}${!/^https?:$/.test(location.protocol)?'<p class="note">目前不是透過 HTTP／HTTPS 網站開啟，請改用正式 GitHub Pages 網址測試。</p>':''}${mediaPlayer('video',YT_TEST,true)}<div class="yt-diagnostic-help"><p><b>測試影片能播，但原影片不能播：</b>原影片可能禁止嵌入、限制地區／年齡，或已無法存取。</p><p><b>兩部都不能播：</b>請在正式網站使用無痕視窗測試，暫時停用可能阻擋 YouTube 或來源標頭的擴充功能，再試其他瀏覽器。</p><p>若仍失敗，請截圖播放器的錯誤畫面，或提供錯誤代碼與原影片連結。錯誤代碼不一定會傳回本站，請以 YouTube 播放器顯示為準。</p></div>`})}
+document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-yt-retry],[data-yt-test]');if(!b)return;ev.preventDefault();ev.stopPropagation();const box=b.closest('.media-embed'),frame=box?.querySelector('iframe');if(!frame)return;if(b.hasAttribute('data-yt-test')){ytDiagnostic(box);return}const u=new URL(frame.src);if(!YT_ORIGINS.has(u.origin))return;const privacy=u.hostname==='www.youtube.com';u.hostname=privacy?'www.youtube-nocookie.com':'www.youtube.com';const old=ytFrames.get(frame);if(old?.timer)clearInterval(old.timer);frame.src=u.href;b.textContent=privacy?'切回一般播放器':'切換備用播放器';const status=box.querySelector('[data-yt-status]');delete status.dataset.error;status.textContent=privacy?'已切換至隱私加強模式，請重新點播放。':'已切回一般模式，請重新點播放。'},true);
+
 
 
 const md=s=>mdL(esc(s).split('\n'));
@@ -1127,19 +1145,74 @@ function imageViewSource(im){let u=im.dataset?.imageOrigin||im.dataset?.src||im.
 function imageViewGet(src,draft){return imageViewClean(draft?.has(src)?draft.get(src):S?.imageViews?.find(v=>v.src===src))}
 function imageViewPut(src,v){const a=S.imageViews||(S.imageViews=[]),i=a.findIndex(x=>x.src===src),n=imageViewClean(v);if(i>=0)a.splice(i,1);if(n.x!==50||n.y!==50||n.z!==100)a.push({src,...n})}
 function imageViewStyle(im,v){const {x,y,z}=imageViewClean(v),k=z/100,d=1-1/k;im.style.objectPosition=x+'% '+y+'%';if(k>1){im.style.transform=`translate(${(50-x)*(k-1)}%,${(50-y)*(k-1)}%) scale(${k})`;im.style.transformOrigin='center';im.style.clipPath=`inset(${d*y}% ${d*(100-x)}% ${d*(100-y)}% ${d*x}%)`;im.style.transition='none'}else{im.style.removeProperty('transform');im.style.removeProperty('transform-origin');im.style.removeProperty('clip-path');im.style.removeProperty('transition')}}
-function applyImageViews(root,draft){if(!S)return;for(const im of root.querySelectorAll('img')){if(im.closest('.home-banner-main,.image-view-stage,.avatar-editor,.lb'))continue;const src=imageViewSource(im);if(!src)continue;const has=draft?.has(src)||S.imageViews?.some(v=>v.src===src);if(has||im.dataset.imageViewApplied){imageViewStyle(im,imageViewGet(src,draft));im.dataset.imageViewApplied='1'}}}
+function applyImageViews(root,draft){if(!S)return;for(const im of root.querySelectorAll('img')){if(im.closest('.home-banner-main,.iv-pair,.image-view-stage,.avatar-editor,.lb'))continue;const src=imageViewSource(im);if(!src)continue;const has=draft?.has(src)||S.imageViews?.some(v=>v.src===src);if(has||im.dataset.imageViewApplied){imageViewStyle(im,imageViewGet(src,draft));im.dataset.imageViewApplied='1'}}}
 function imageViewSvg(src,r){const {x,y,z}=imageViewGet(src),k=z/100,w=2*r*k,dx=(2*r-w)*x/100,dy=(2*r-w)*y/100,align=(p,l,m,h)=>p<34?l:p>66?h:m;return `x="${-r+dx}" y="${-r+dy}" width="${w}" height="${w}" preserveAspectRatio="x${align(x,'Min','Mid','Max')}Y${align(y,'Min','Mid','Max')} slice"`}
 function imageViewToolbar(){return `<div class="image-view-toolbar"><small data-image-view-note>${imageViewMode?'點選任一圖片調整取景；再次按按鈕退出。':'圖片可調整上下左右及縮放。'}</small><button type="button" class="btn sm${imageViewMode?' pri':''}" data-image-view-toggle aria-pressed="${imageViewMode}">${ic('img')}${imageViewMode?'結束圖片調整':'調整圖片位置'}</button></div>`}
 function syncImageViewMode(){if(!EDIT||PUB)imageViewMode=false;app.classList.toggle('image-view-mode',imageViewMode);const b=app.querySelector('[data-image-view-toggle]'),n=app.querySelector('[data-image-view-note]');if(b){b.classList.toggle('pri',imageViewMode);b.setAttribute('aria-pressed',String(imageViewMode));b.innerHTML=ic('img')+(imageViewMode?'結束圖片調整':'調整圖片位置')}if(n)n.textContent=imageViewMode?'點選任一圖片調整取景；再次按按鈕退出。':'圖片可調整上下左右及縮放。'}
 function commitImageViewDraft(el){if(!el._imageViewsDraft?.size||PUB)return false;for(const [src,v] of el._imageViewsDraft)imageViewPut(src,v);save();return true}
-function imageViewDialog(src,im,parent){if(!src||PUB)return;const init=imageViewGet(src,parent?._imageViewsDraft),v={...init};const w=im?.clientWidth||im?.getBoundingClientRect().width||1,h=im?.clientHeight||im?.getBoundingClientRect().height||1,ratio=Math.max(.4,Math.min(6,w/h));
+// Calculate the actual rendered image and the intersection with its display frame.
+function imageViewGeometry(iw,ih,w,h,fit,v,graph=false){
+ const {x,y,z}=imageViewClean(v),k=z/100;
+ let bw=w,bh=h;
+ if(fit!=='fill'){
+  const q=fit==='cover'?Math.max(w/iw,h/ih):fit==='none'?1:fit==='scale-down'?Math.min(1,w/iw,h/ih):Math.min(w/iw,h/ih);
+  bw=iw*q;bh=ih*q;
+ }
+ const align=p=>p<34?0:p>66?1:.5;
+ const dw=bw*k,dh=bh*k;
+ const left=graph?(w-w*k)*x/100+(w-bw)*k*align(x):(w-dw)*x/100;
+ const top=graph?(h-h*k)*y/100+(h-bh)*k*align(y):(h-dh)*y/100;
+ const x0=Math.max(0,Math.min(1,-left/dw)),y0=Math.max(0,Math.min(1,-top/dh));
+ const x1=Math.max(x0,Math.min(1,(w-left)/dw)),y1=Math.max(y0,Math.min(1,(h-top)/dh));
+ return {dw,dh,left,top,x0,y0,x1,y1};
+}
+function imageViewTarget(src,im,parent){
+ let target=im;
+ // A form's small square thumbnail is not necessarily the actual website frame.
+ if(im?.closest('.prev')){
+  const field=im.closest('.imgf')?.querySelector('input[type=hidden]')?.name;
+  const title=parent?.querySelector('h2')?.textContent||'';
+  if(field==='avatar')return {ratio:3/4,fit:'cover',circle:false,label:'角色主圖（3:4）'};
+  if(field==='cover'&&/文章/.test(title))return {ratio:4/3,fit:'cover',circle:false,label:'文章列表封面（4:3）'};
+  if(field==='cover'&&/世界觀/.test(title))return {ratio:16/10,fit:'cover',circle:false,label:'世界觀列表封面（16:10）'};
+  if(field==='img'&&/Paro/.test(title))return {ratio:4/3,fit:'cover',circle:false,label:'Paro 版本圖片（4:3）'};
+  const matches=[...app.querySelectorAll('main img')].filter(n=>imageViewSource(n)===src&&n.clientWidth>0&&n.clientHeight>0);
+  if(matches.length)target=matches.sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];
+  else return {ratio:0,fit:'contain',circle:false,label:'原圖比例（此圖片尚未顯示於頁面）'};
+ }
+ const graph=target?.namespaceURI==='http://www.w3.org/2000/svg';
+ if(graph)return {ratio:1,fit:'cover',circle:true,graph:true,label:'關係圖頭像（圓形）'};
+ const w=target?.clientWidth||target?.getBoundingClientRect().width||1,h=target?.clientHeight||target?.getBoundingClientRect().height||1;
+ const cs=target?getComputedStyle(target):null;
+ const circle=!!target?.closest('.ra,.chip .a,.avs>span,.pv .who>span');
+ return {ratio:w/h,fit:cs?.objectFit||'fill',circle,label:circle?'圓形頭像':'目前頁面圖片比例'};
+}
+function imageViewDialog(src,im,parent){if(!src||PUB)return;const init=imageViewGet(src,parent?._imageViewsDraft),v={...init};const target=imageViewTarget(src,im,parent);
  const range=(k,l,min,max)=>`<label><span>${l}<output data-iv-output="${k}">${v[k]}%</output></span><input type="range" min="${min}" max="${max}" step="1" value="${v[k]}" data-iv-range="${k}" aria-label="${l}"></label>`;
- const el=modal({title:'調整圖片位置',body:`<p class="note">拖曳預覽或使用滑桿移動圖片；放大後可調整原本沒有裁切的圖片。相同圖片來源會共用取景設定，點開大圖仍可看原圖。</p><div class="image-view-stage" data-iv-stage style="aspect-ratio:${ratio};--iv-cap-vh:${ratio*38}dvh;--iv-cap-px:${ratio*340}px"><img src="${esc(U(src))}" alt="圖片取景預覽"></div><div class="image-view-controls">${range('x','左右位置',0,100)}${range('y','上下位置',0,100)}${range('z','圖片縮放',100,300)}<div><button type="button" class="btn sm" data-iv-reset>恢復預設</button></div></div>`,onOk:()=>{if(parent){(parent._imageViewsDraft||(parent._imageViewsDraft=new Map())).set(src,{...v});applyImageViews(parent,parent._imageViewsDraft)}else{imageViewPut(src,v);save();render()} }});
+ const el=modal({title:'調整圖片位置',wide:true,body:`<p class="note">左邊藍框是原圖中會保留的範圍；右邊是實際取景效果。拖曳任一預覽或調整滑桿，兩邊會同步更新。</p><div class="iv-pair"><div class="iv-panel" data-iv-panel="source"><strong>完整原圖・取景範圍</strong><div class="iv-frame iv-source" data-iv-source><img src="${esc(U(src))}" alt="完整原圖"><div class="iv-region${target.circle?' is-circle':''}" data-iv-region></div></div><small>藍框外的暗色部分不會顯示</small></div><div class="iv-panel" data-iv-panel="result"><strong>實際顯示預覽</strong><div class="iv-frame iv-stage${target.circle?' is-circle':''}" data-iv-stage><img src="${esc(U(src))}" alt="圖片取景預覽"></div><small data-iv-target>${esc(target.label)}</small></div></div><div class="image-view-controls">${range('x','左右位置',0,100)}${range('y','上下位置',0,100)}${range('z','圖片縮放',100,300)}<p class="iv-hint" data-iv-hint></p><div><button type="button" class="btn sm" data-iv-reset>恢復預設</button></div></div><p class="note" style="font-size:12px">相同圖片來源共用取景設定；不同位置的顯示比例可能不同。點開大圖仍可查看原圖。</p>`,onOk:()=>{if(parent){(parent._imageViewsDraft||(parent._imageViewsDraft=new Map())).set(src,{...v});applyImageViews(parent,parent._imageViewsDraft)}else{imageViewPut(src,v);save();render()} }});
  el.classList.add('image-view-dialog');
- const stage=el.querySelector('[data-iv-stage]'),pic=stage.querySelector('img');let drag=null;
- function refresh(){for(const k of ['x','y','z']){el.querySelector(`[data-iv-range="${k}"]`).value=v[k];el.querySelector(`[data-iv-output="${k}"]`).textContent=v[k]+'%'}imageViewStyle(pic,v)}
+ const stage=el.querySelector('[data-iv-stage]'),pic=stage.querySelector('img'),source=el.querySelector('[data-iv-source]'),original=source.querySelector('img'),region=el.querySelector('[data-iv-region]'),hint=el.querySelector('[data-iv-hint]');let drag=null,iw=0,ih=0,g=null;
+ function sizeFrame(frame,ratio){const avail=frame.parentElement.clientWidth||140,maxH=Math.min(290,Math.max(100,window.innerHeight*.32));const w=Math.max(1,Math.min(avail,ratio*maxH));frame.style.width=w+'px';frame.style.height=w/ratio+'px'}
+ function layout(){if(!el.isConnected||!iw||!ih)return;sizeFrame(source,iw/ih);sizeFrame(stage,target.ratio||iw/ih);refresh()}
+ function refresh(){for(const k of ['x','y','z']){el.querySelector(`[data-iv-range="${k}"]`).value=v[k];el.querySelector(`[data-iv-output="${k}"]`).textContent=v[k]+'%'}if(!iw||!ih)return;
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  g=imageViewGeometry(iw,ih,w,h,target.fit,v,target.graph);
+  Object.assign(region.style,{left:g.x0*100+'%',top:g.y0*100+'%',width:(g.x1-g.x0)*100+'%',height:(g.y1-g.y0)*100+'%'});
+  if(target.graph){Object.assign(pic.style,{objectFit:'fill',left:g.left+'px',top:g.top+'px',width:g.dw+'px',height:g.dh+'px',right:'auto',bottom:'auto'})}
+  else{pic.style.objectFit=target.fit;imageViewStyle(pic,v)}
+  const canX=g.dw>w+.5,canY=g.dh>h+.5;
+  hint.textContent=!canX&&!canY?'目前整張原圖都在取景框內；請先放大，才會有可移動的裁切範圍。':!canX?'目前只有上下方向有可裁切範圍；放大後可左右移動。':!canY?'目前只有左右方向有可裁切範圍；放大後可上下移動。':'藍框與右側預覽會隨取景同步移動。';
+ }
+ function loaded(){if(!original.naturalWidth)return;iw=original.naturalWidth;ih=original.naturalHeight;layout()}
+ original.addEventListener('load',loaded);original.addEventListener('error',()=>{hint.textContent='無法載入原圖，請確認圖片來源。'});if(original.complete)loaded();
+ const ro=new ResizeObserver(()=>{if(!el.isConnected){ro.disconnect();return}layout()});ro.observe(el.querySelector('.iv-pair'));
+ const mo=new MutationObserver(()=>{if(!el.isConnected){ro.disconnect();mo.disconnect()}});mo.observe(document.body,{childList:true});
  el.addEventListener('input',e=>{const k=e.target.dataset.ivRange;if(k){v[k]=Number(e.target.value);refresh()}});el.querySelector('[data-iv-reset]').addEventListener('click',()=>{Object.assign(v,imageViewClean(null));refresh()});
- stage.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,a:v.x,b:v.y};stage.setPointerCapture(e.pointerId);e.preventDefault()});stage.addEventListener('pointermove',e=>{if(!drag)return;const d=stage.getBoundingClientRect(),k=v.z/100,scale=Math.max(.4,k-1);v.x=Math.max(0,Math.min(100,Math.round(drag.a-(e.clientX-drag.x)*100/(d.width*scale))));v.y=Math.max(0,Math.min(100,Math.round(drag.b-(e.clientY-drag.y)*100/(d.height*scale))));refresh()});for(const type of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(type,()=>drag=null);refresh();return el}
+ for(const frame of [source,stage]){
+  frame.addEventListener('pointerdown',e=>{if(e.button!==0||!g)return;const w=stage.clientWidth,h=stage.clientHeight;const sx=Math.max(0,g.dw-w),sy=Math.max(0,g.dh-h);drag={pid:e.pointerId,x:e.clientX,y:e.clientY,a:v.x,b:v.y,sx,sy,dx:frame===source?source.clientWidth*sx/g.dw:sx,dy:frame===source?source.clientHeight*sy/g.dh:sy,dir:frame===source?1:-1};try{frame.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  frame.addEventListener('pointermove',e=>{if(!drag||drag.pid!==e.pointerId)return;const n=(a,d,span)=>Math.max(0,Math.min(100,Math.round(a+drag.dir*d*100/span)));if(drag.dx>.5)v.x=n(drag.a,e.clientX-drag.x,drag.dx);if(drag.dy>.5)v.y=n(drag.b,e.clientY-drag.y,drag.dy);refresh()});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])frame.addEventListener(type,()=>drag=null);
+ }refresh();return el}
 function handleImageViewClick(e){const t=e.target;if(!t.closest||PUB||!S)return false;const b=t.closest('[data-image-view-toggle],[data-image-tune-field],[data-image-tune-inline]');if(b){e.preventDefault();e.stopImmediatePropagation();if(b.hasAttribute('data-image-view-toggle')){imageViewMode=!imageViewMode;syncImageViewMode();return true}const parent=b.closest('.ov');let im;if(b.hasAttribute('data-image-tune-field'))im=b.closest('.imgf')?.querySelector('img');else im=b.closest('.wimg')?.querySelector('img');if(!im){toast('請先選擇圖片');return true}imageViewDialog(imageViewSource(im),im,parent);return true}
  if(!EDIT||!imageViewMode||!app.contains(t))return false;let im=t.closest('img,svg image');if(!im){const nd=t.closest('.nd');if(nd)im=nd.querySelector('image');else if(t.closest('.whead')&&!t.closest('button,a,.ced'))im=t.closest('.whead').querySelector('.bg img')}if(!im||im.closest('.nsf,.avatar-editor'))return false;const src=imageViewSource(im);if(!src)return false;e.preventDefault();e.stopImmediatePropagation();if(im.closest('.home-banner-main'))homeBannerForm();else imageViewDialog(src,im,null);return true}
 
@@ -1525,7 +1598,7 @@ function exportBox(name,text,mime,label){const mb=(new Blob([text]).size/1048576
  el.querySelector('[data-dl]').addEventListener('click',()=>download(name,text,mime));
  el.querySelector('[data-cp]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);toast('已複製')}catch(e){toast('無法複製，請改用下載')}})}
 function buildHTML(shell){const g=id=>{const e=document.getElementById(id);return e?e.outerHTML:''};const data=shell?'':JSON.stringify(S).replace(/</g,'\\u003c');
- return '<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(S.site.title)+'</title>\n<meta name="description" content="'+esc(S.site.subtitle)+'">\n'+g('oc-fonts')+'\n'+g('oc-style')+'\n</head>\n<body>\n<div id="app"><p class="boot">載入中…</p></div>\n<script id="oc-data" type="application/json">'+data+'<\/script>\n'+g('oc-script')+'\n</body>\n</html>\n'}
+ return '<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n<title>'+esc(S.site.title)+'</title>\n<meta name="description" content="'+esc(S.site.subtitle)+'">\n'+g('oc-fonts')+'\n'+g('oc-style')+'\n</head>\n<body>\n<div id="app"><p class="boot">載入中…</p></div>\n<script id="oc-data" type="application/json">'+data+'<\/script>\n'+g('oc-script')+'\n</body>\n</html>\n'}
 function applyTpl(cid,tid){const c=C(cid),t=tplOf(tid);if(!c||!t)return;const result=mergeTplFields(c.fields,t,true);save();render();toast(tplResult(result))}
 function tplLayoutForm(tid,fid){const t=tplOf(tid),f=t?.fields.find(x=>x.id===fid);if(!f)return;modal({title:'編輯模板排版 · '+(f.label||'未命名欄位'),wide:true,body:'<p class="note">在此預先排好文字、圖片、表格等內容。儲存後此欄位將使用長文格式；每次套用模板都會複製這份內容，不會改動已填寫的角色。</p>'+fld('預設內容與排版',ta('layout',tplValue(f),9,'在此建立可重複使用的版型…')),onOk:form=>{f.value=vals(form).layout;f.long=true;save();render();toast('模板排版已儲存')}})}
 
