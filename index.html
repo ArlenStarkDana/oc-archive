@@ -681,7 +681,7 @@ a.crc:hover{background:rgba(0,0,0,.8)}
 .section-jump-links .btn:focus-visible{outline-offset:2px}
 @media(max-width:600px){.section-jump{padding:10px;margin-bottom:18px}.section-jump-links .btn{font-size:12px;min-height:36px;padding:6px 10px}}
 /* Floating page return control; follows the viewport, not the document. */
-.page-return-top{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));z-index:45;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 3px 14px #0002;cursor:pointer;transition:opacity .15s,background .15s}.page-return-top:hover{background:var(--soft);color:var(--ac)}.page-return-top[hidden],body:has(.ov,.lb) .page-return-top{display:none!important}.page-return-top svg{width:23px;height:23px}.page-return-top:focus-visible{outline-offset:3px}
+.page-return-top{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));z-index:45;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 3px 14px #0002;cursor:pointer;transition:opacity .15s,background .15s}.page-return-top:hover{background:var(--soft);color:var(--ac)}.page-return-top[hidden],body:has(.ov,.lb) .page-return-top{display:none!important}.page-return-top svg{width:23px;height:23px}.page-return-top[data-direction="down"] svg{transform:rotate(180deg)}.page-return-top:focus-visible{outline-offset:3px}
 </style>
 </head>
 <body>
@@ -1198,9 +1198,12 @@ function refreshSectionJump(){
 const pageReturnTop=document.createElement('button');
 pageReturnTop.type='button';pageReturnTop.className='page-return-top';pageReturnTop.hidden=true;pageReturnTop.title='返回頁面頂端';pageReturnTop.setAttribute('aria-label','返回頁面頂端');pageReturnTop.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg>';
 document.body.append(pageReturnTop);
-function updatePageReturnTop(){pageReturnTop.hidden=window.scrollY<280||!app.querySelector('main')||!gateAccess()}
-pageReturnTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+function pageScrollLimit(){const root=document.scrollingElement||document.documentElement;return Math.max(0,root.scrollHeight-root.clientHeight)}
+function pageScrollDirection(y,max){return y<max/2?'down':'up'}
+function updatePageReturnTop(){const max=pageScrollLimit(),y=Math.max(0,Math.min(max,window.scrollY));pageReturnTop.hidden=max<32||!app.querySelector('main')||!gateAccess();if(pageReturnTop.hidden)return;const direction=pageScrollDirection(y,max),label=direction==='down'?'前往頁面底端':'返回頁面頂端';if(pageReturnTop.dataset.direction!==direction){pageReturnTop.dataset.direction=direction;pageReturnTop.title=label;pageReturnTop.setAttribute('aria-label',label)}}
+pageReturnTop.addEventListener('click',()=>{const max=pageScrollLimit(),direction=pageScrollDirection(Math.max(0,Math.min(max,window.scrollY)),max);window.scrollTo({top:direction==='down'?max:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 window.addEventListener('scroll',updatePageReturnTop,{passive:true});window.addEventListener('resize',updatePageReturnTop,{passive:true});
+if(typeof ResizeObserver!=='undefined'){const pageScrollObserver=new ResizeObserver(updatePageReturnTop);pageScrollObserver.observe(document.body);pageScrollObserver.observe(app)}
 function mountSectionJump(){
  updatePageReturnTop();
  clearTimeout(sectionJumpTimer);sectionJumpRoot=null;sectionJumpNav=null;
