@@ -732,6 +732,61 @@ body{background:var(--bg);font-size:16px;line-height:1.85} .top{background:var(-
 
 /* Extended archive layouts; no external images. */
 .op-block{margin:1.25em 0;display:flow-root}.op-caption{font-weight:700;color:var(--gold,var(--ac));margin-bottom:.6em}.op-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5em}.op-columns>div{min-width:0}.op-note,.op-footnote{padding:1em 1.2em;border:1px solid var(--line);border-left:3px solid var(--gold,var(--ac));background:var(--soft)}.op-tone-warning{border-left-color:#c48742}.op-footnote{font-size:.88em}.op-layout p{line-height:var(--op-line);text-indent:var(--op-indent)}.op-wrap .op-float{float:left;width:var(--op-width);margin:0 1em .6em 0}.op-wrap.right .op-float{float:right;margin:0 0 .6em 1em}.op-numbered{counter-reset:opchapter}.op-numbered h2.content-major-heading:before{counter-increment:opchapter;content:counter(opchapter,decimal-leading-zero) '　';color:var(--gold,var(--ac))}.op-edit{border:1px solid var(--line);margin:12px 0;padding:10px}.op-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.op-preview{pointer-events:none;max-height:360px;overflow:auto}.op-preview .op-block{margin:8px 0}.op-history-list details pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}.op-order .oc-v2-row{gap:8px}.wy-table-tools,.mdbar,.archive-controls,.tpl-actions,.oc-rotation-controls,.sec-h>.row{gap:8px;row-gap:8px}.stats-home{margin-top:36px;margin-bottom:36px}@media(max-width:650px){.op-columns{grid-template-columns:1fr}.op-wrap .op-float{float:none!important;width:100%;margin:0 0 .8em}.op-tools button{min-height:34px}}
+
+/* Layout audit: keep card text inside borders and give controls room to wrap. */
+:root{--oc-top-height:60px;--oc-tabs-height:52px}
+.top{height:auto;min-height:60px;padding-block:10px;column-gap:16px;row-gap:10px;flex-wrap:wrap}
+.top .brand{flex:0 1 auto;min-width:0;max-width:46%;white-space:normal;overflow-wrap:anywhere;line-height:1.45;padding:3px 2px}
+.top .crumbs{min-width:0;flex:1 1 100px;align-items:center}
+.top .tools{flex:0 1 auto;min-width:0;max-width:100%;flex-wrap:wrap;gap:8px 10px;justify-content:flex-end}
+.top .tools>button,.top .tools>select,.top .tools>a,.top .tools>details{flex-shrink:0;max-width:100%}
+.top .tools [data-save-status]{max-width:100%;line-height:1.4;overflow-wrap:anywhere}
+main>.tabs{top:var(--oc-top-height);gap:5px;align-items:center}
+.tabs a{padding:13px 14px 11px;line-height:1.5;align-self:stretch;max-width:min(85vw,480px);white-space:normal;overflow-wrap:anywhere}
+.tabs .tadd,.tabs .world-tab-manage{margin:6px 8px;flex:none}
+.archive-settings-menu{top:calc(var(--oc-top-height) + 6px);gap:8px;padding:12px}
+.archive-side-jump main>.band>.section-jump{top:calc(var(--oc-top-height) + var(--oc-tabs-height) + 12px);max-height:calc(100dvh - var(--oc-top-height) - var(--oc-tabs-height) - 32px)}
+/* Do not widen the fixed-coordinate genealogy nodes or change their routes. */
+.ccard{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:7px;padding:10px 10px 13px;border:1px solid var(--line);background:var(--card);overflow:hidden;overflow-wrap:anywhere}
+.ccard .pic{width:100%;min-width:0;flex:none;margin:0;box-sizing:border-box}
+.ccard .pic img{display:block}
+.ccard h3{margin:4px 0 0;line-height:1.5;overflow-wrap:anywhere;word-break:normal;min-width:0;font-size:clamp(15px,1.4vw,19px)}
+.ccard p,.ccard .source-credit{display:block;margin:0;line-height:1.55;min-width:0;overflow-wrap:anywhere;word-break:normal}
+.ccard .cgrip{top:16px;right:16px}
+.ccard:has(.pic>.ph){padding:18px 14px;gap:8px}
+.ccard:has(.pic>.ph)::before{margin-right:32px;overflow-wrap:anywhere}
+.cgrid,.wgrid{align-items:stretch;row-gap:22px}
+.wcard,.wcard .wb,.wcard .wb>*{min-width:0;overflow-wrap:anywhere}
+.wcard .wb{gap:9px;padding:18px 20px}
+.wcard .cnt{flex-wrap:wrap;gap:8px;line-height:1.5}
+.whead .in,.chead .info{min-width:0;overflow-wrap:anywhere}
+.whead h1,.chead h1,.hero h1{overflow-wrap:anywhere;word-break:normal;max-width:100%;line-height:1.35}
+.whead .in{padding-bottom:clamp(32px,5vw,58px)}
+.whead .in>p,.chead .info>.sub{margin-block:12px}
+.ced{max-width:100%;white-space:normal;overflow-wrap:anywhere;outline-offset:1px;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.whead .in>.row,.chead .info>.row,.oc-heading-actions{margin-top:12px;gap:10px;display:flex;flex-wrap:wrap;align-items:center;min-width:0}
+.whead .in>.row+.row,.chead .info>.row+.row{margin-top:10px}
+.sec-h{gap:14px 18px;align-items:center;margin-bottom:22px;min-width:0}
+.sec-h>h2,.sec-h>div:not(.row),.sec-h>h3{min-width:0;overflow-wrap:anywhere;max-width:100%}
+.sec-h>.row{gap:10px;min-width:0;max-width:100%;flex-wrap:wrap}
+.row,.archive-controls,.mdbar,.wy-table-tools,.doc-table-tools,.tpl-actions,.graph-toolbar,.section-jump-links,.oc-rotation-actions,.oc-section-tools,.evo-row,.oc-v2-menu-body,.md>footer,.source-credit-row{gap:9px 10px;min-width:0}
+.row>*,.archive-controls>*,.tpl-actions>*{max-width:100%;min-width:0}
+.btn:not(.ft-actions .btn),.mdbar button,.wy-table-tools button,.doc-table-tools button{box-sizing:border-box;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.45;padding-block:7px;text-align:center}
+.btn svg,.ib svg,.mdbar button svg{flex-shrink:0}
+.btn.sm:not(.ft-actions .btn){min-height:36px;padding-block:6px}
+.chips,.fchips{gap:8px}
+.chip{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.source-credit,.note,.ref-section h3,.long>section>h3,.prose h2,.prose h3,.tpl-head,.md>header h2,.md>header h3{overflow-wrap:anywhere;min-width:0}
+.md>header{gap:12px;padding-block:16px 10px;align-items:flex-start}
+.md>header h2,.md>header h3{line-height:1.4;margin-block:0}
+.md>footer{padding-block:14px 18px}
+.mdbar{margin-bottom:12px}
+.stats-home{margin-block:38px 36px!important;padding-block:16px!important}
+@media(max-width:1100px){.top .tools{flex:1 1 100%;justify-content:flex-start}.top .brand{max-width:75%}.top .crumbs{flex:1 1 0}}
+@media(max-width:640px){.top{padding:9px 12px;gap:8px}.top .brand{max-width:100%;font-size:15px}.top .tools{gap:7px 8px}.top .tools .btn.sm{font-size:12px;padding-inline:8px}.top .tools [data-save-status]{max-width:80px}.tabs a{padding:10px 11px;font-size:13px}.ccard{padding:8px 8px 12px;gap:6px}.ccard .cgrip{top:12px;right:12px}.cgrid{gap:14px}.wcard .wb{padding:14px}.sec-h{gap:12px}.sec-h>.row{width:100%;justify-content:flex-start}.md>footer{gap:9px}.mdbar{gap:7px}.whead h1,.chead h1{letter-spacing:.025em}.oc-v2-menu-body{max-width:calc(100vw - 24px)}}
+@media(max-height:520px){.top{position:relative}main>.tabs,.archive-settings-menu{top:0}.archive-side-jump main>.band>.section-jump{top:55px;max-height:calc(100dvh - 70px)}}
+.archive-focus main>.tabs{position:static}
+
 </style>
 </head>
 <body>
@@ -1202,6 +1257,7 @@ function render(){if(!gateAccess()){renderGate();updatePageReturnTop();return;}r
  if(R.v==='ability'&&!abilityById(R.id))R={v:'abilities'};
  const body=R.v==='world'?vWorld(W(R.id),R.tab):R.v==='paro'?vParo(W(R.id),W(R.id).paros.find(p=>p.id===R.pid)):R.v==='char'?vChar(C(R.id),R.tab,R.item):R.v==='ref'?vRef(X(R.id)):R.v==='settings'?vSettings():R.v==='abilities'?vAbilities():R.v==='characterstats'?vCharacterStats():R.v==='ability'?vAbility(abilityById(R.id)):vHome();
  app.innerHTML=topbar()+'<main>'+body+'</main>'+footer();
+ const layoutTop=app.querySelector('.top'),layoutTabs=app.querySelector('main>.tabs');const updateLayoutOffsets=()=>{document.documentElement.style.setProperty('--oc-top-height',`${Math.ceil(layoutTop?.getBoundingClientRect().height||0)}px`);document.documentElement.style.setProperty('--oc-tabs-height',`${Math.ceil(layoutTabs?.getBoundingClientRect().height||0)}px`)};updateLayoutOffsets();if(typeof ResizeObserver==='function'){const layoutObserver=new ResizeObserver(updateLayoutOffsets);if(layoutTop)layoutObserver.observe(layoutTop);if(layoutTabs)layoutObserver.observe(layoutTabs);ROs.push(layoutObserver)}
  restoreHomeFilterOffsets();restoreFamilyViewOffsets();
  const key=R.v+(R.id||'')+(R.pid||'')+(R.item||'');if(key!==lastKey){lastKey=key;window.scrollTo(0,0)}
  mountGraphs();if(EDIT)mdBars(app);applyImageViews(app);syncImageViewMode();mountPageCredits();mountSectionJump();try{archiveMount()}catch(e){console.error("Archive enhancements",e)}}
@@ -2816,7 +2872,7 @@ function archiveArtApply(){const r=document.documentElement,m=archiveArtMode();r
 function archiveArtMount(){archiveArtApply();const tools=app.querySelector('.top .tools');if(!tools)return;const opts=[['black','黑金典藏'],['paper','古紙典藏'],['mono','墨白典藏']];const choose=v=>{archivePrefs.art=v;archiveSave();archiveArtApply();tools.querySelectorAll('.archive-art-choice').forEach(x=>x.value=v);const b=tools.querySelector('.archive-art-mobile');if(b)b.title=opts.find(x=>x[0]===v)[1]};const sel=archiveSelect(opts,archiveArtMode(),choose,'主題');sel.className='archive-art-choice';tools.prepend(sel);const b=archiveButton('主題',()=>{const i=opts.findIndex(x=>x[0]===archiveArtMode());choose(opts[(i+1)%opts.length][0])});b.classList.add('archive-art-mobile');b.title=opts.find(x=>x[0]===archiveArtMode())[1];tools.prepend(b);if(R.v==='settings'){const sec=[...app.querySelectorAll('.set section')].find(x=>x.querySelector('[data-in=accentPick]'));if(sec){sec.querySelector('[data-act=theme]')?.closest('.fl')?.remove();const row=document.createElement('div');row.className='fl';const label=document.createElement('span');label.textContent='典藏主題（本機）';row.append(label,archiveSelect(opts,archiveArtMode(),choose,'主題'));sec.prepend(row)}}}
 
 function archiveMount(){archiveArtMount();const main=app.querySelector('main');if(!main)return;archiveReading();archiveRemember();const tools=app.querySelector('.top .tools');if(tools){const b=archiveButton('搜尋',archiveSearch);b.className='ib archive-search-trigger';b.title='全站搜尋 (Ctrl+K)';b.setAttribute('aria-label','全站搜尋');b.innerHTML='<svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>';tools.prepend(b)}
- const name=archiveLabel();if(name){const h=archiveRoute(),b=archiveButton((archivePrefs.favs||[]).some(x=>x.href===h)?'★ 已收藏':'☆ 收藏',()=>{const a=archivePrefs.favs||[];archivePrefs.favs=a.some(x=>x.href===h)?a.filter(x=>x.href!==h):[...a,{name,href:h}];archiveSave();b.textContent=archivePrefs.favs.some(x=>x.href===h)?'★ 已收藏':'☆ 收藏'});const head=main.querySelector('.chead .info,.whead .in,.band .sec-h');head?.append(b)}
+ const name=archiveLabel();if(name){const h=archiveRoute(),b=archiveButton((archivePrefs.favs||[]).some(x=>x.href===h)?'★ 已收藏':'☆ 收藏',()=>{const a=archivePrefs.favs||[];archivePrefs.favs=a.some(x=>x.href===h)?a.filter(x=>x.href!==h):[...a,{name,href:h}];archiveSave();b.textContent=archivePrefs.favs.some(x=>x.href===h)?'★ 已收藏':'☆ 收藏'});const head=main.querySelector('.chead .info,.whead .in,.band .sec-h');if(head){let row=head.querySelector(':scope > .row,:scope > .oc-heading-actions');if(!row){row=document.createElement('div');row.className='row oc-heading-actions';head.append(row)}row.append(b)}}
  if(R.v==='home'){const host=main.querySelector('.home-world-list'),bar=document.createElement('div');bar.className='archive-controls';const update=()=>{const k=archiveFold(query.value);for(const a of host.querySelectorAll('.wcard'))a.classList.toggle('archive-hidden',!!k&&!archiveFold(a.textContent).includes(k));for(const g of host.querySelectorAll('.world-type-group'))g.classList.toggle('archive-hidden',![...g.querySelectorAll('.wcard')].some(a=>!a.classList.contains('archive-hidden')))};const query=archiveSearchInput('搜尋世界觀…',update);const mode=archiveSelect([['cover','封面模式'],['compact','精簡模式'],['list','文字模式']],archivePrefs.homeMode||'cover',v=>{archivePrefs.homeMode=v;archiveSave();main.classList.toggle('archive-home-compact',v==='compact');main.classList.toggle('archive-home-list',v==='list')},'首頁顯示方式');bar.append(query,mode);host?.querySelector('.sec-h')?.after(bar);main.classList.toggle('archive-home-compact',mode.value==='compact');main.classList.toggle('archive-home-list',mode.value==='list');const sec=document.createElement('section');sec.className='band archive-saved';for(const [key,label] of [['favs','我的收藏'],['recent','最近瀏覽']]){const a=archivePrefs[key]||[];if(!a.length)continue;const d=document.createElement('details');d.open=key==='favs';const sum=document.createElement('summary');sum.textContent=label+' · '+a.length;const row=document.createElement('div');row.className='archive-controls';for(const x of a){const link=document.createElement('a');link.href=x.href;link.className='btn sm';link.textContent=x.name;row.append(link)}d.append(sum,row);sec.append(d)}if(sec.children.length)host?.before(sec)}
  if(sectionJumpRoot&&sectionJumpNav){const bar=document.createElement('div');bar.className='archive-controls archive-reading-controls';bar.append(archiveSelect([['normal','標準寬度'],['narrow','窄版'],['wide','寬版']],archivePrefs.width||'normal',v=>{archivePrefs.width=v;archiveSave();archiveReading()},'閱讀寬度'),archiveSelect([['normal','標準字級'],['small','小字'],['large','大字']],archivePrefs.font||'normal',v=>{archivePrefs.font=v;archiveSave();archiveReading()},'閱讀字級'),archiveButton(archivePrefs.side?'上方目錄':'側邊目錄',e=>{archivePrefs.side=!archivePrefs.side;archiveSave();archiveReading();e.currentTarget.textContent=archivePrefs.side?'上方目錄':'側邊目錄'}),archiveButton(archivePrefs.focus?'結束專注':'專注閱讀',e=>{archivePrefs.focus=!archivePrefs.focus;archiveSave();archiveReading();e.currentTarget.textContent=archivePrefs.focus?'結束專注':'專注閱讀'}));sectionJumpNav.before(bar)}
  const tl=main.querySelector('.tl');if(tl){const bar=document.createElement('div');bar.className='archive-controls';const rows=[...tl.querySelectorAll(':scope > .ev')];const yr=e=>Number((e.querySelector('.dt')?.textContent||'').match(/\d{3,4}/)?.[0]||0);const years=[...new Set(rows.map(e=>yr(e)).filter(Boolean).map(y=>Math.floor(y/100)*100))].sort((a,b)=>a-b);const filter=()=>{const k=archiveFold(i.value);for(const e of rows)e.classList.toggle('archive-hidden',!!k&&!archiveFold(e.textContent).includes(k)||!!era.value&&Math.floor(yr(e)/100)*100!==Number(era.value))};const i=archiveSearchInput('搜尋時間線事件…',filter),era=archiveSelect([['','全部年代'],...years.map(y=>[String(y),`${y}－${y+99} 年`])],'',filter,'年代');bar.append(i,era,archiveButton('精簡／詳細',()=>tl.classList.toggle('archive-compact-timeline')));if(!EDIT)bar.append(archiveSelect([['original','原本順序'],['asc','年代正序'],['desc','年代倒序']],'original',v=>{const sorted=v==='original'?rows:[...rows].sort((a,b)=>(v==='asc'?1:-1)*(yr(a)-yr(b)));for(const e of sorted)tl.append(e)},'事件排序'));tl.before(bar)}
