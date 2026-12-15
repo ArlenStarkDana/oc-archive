@@ -2197,7 +2197,7 @@ function familyRankPlan(members,group,anchors){
  const ranks=new Map();for(const k of order){let n=Number.isFinite(upper.get(k))?upper.get(k):low.get(k);for(const p of inc.get(k))n=Math.max(n,ranks.get(p)+1);ranks.set(k,n)}return {order,ranks};
 }
 // Reserve descendant space before laying out generations. A spouse unit stays
-// together; siblings share a branch envelope and unrelated families have a gutter.
+// together; siblings stay visually close, while descendants expand in later rows.
 function familyBranchPositions(orderedRows,group,rowStep){
  const STEP=184,CARD=152,GAP=32,BRANCH_GAP=88,unitById=new Map(),levels=[];
  for(const [i,[rank,row]] of orderedRows.entries()){
@@ -2212,8 +2212,9 @@ function familyBranchPositions(orderedRows,group,rowStep){
   const c=candidates[0];u.parents=c?Array.from(new Set(c.ids)).sort():[];u.family=u.parents.length?'p:'+u.parents.join('|'):'u:'+u.key;
   if(u.parents.length){const owners=[...new Set(u.parents.map(id=>unitById.get(id)))];owners.sort((a,b)=>b.row-a.row||u.parents.filter(id=>unitById.get(id)===b).length-u.parents.filter(id=>unitById.get(id)===a).length);const owner=owners[0];if(!owner.children.has(u.row))owner.children.set(u.row,[]);owner.children.get(u.row).push(u)}
  }
- const branchWidth=units=>{let n=0;const groups=new Map();for(const u of units){if(!groups.has(u.family))groups.set(u.family,[]);groups.get(u.family).push(u)}for(const list of groups.values())n+=list.reduce((a,u)=>a+u.width,0)+GAP*(list.length-1);return n+BRANCH_GAP*Math.max(0,groups.size-1)};
- for(let i=levels.length-1;i>=0;i--)for(const u of levels[i])for(const list of u.children.values())u.width=Math.max(u.width,branchWidth(list));
+ // Do not inflate a sibling card's horizontal footprint just because another
+ // sibling has many descendants. Current-row spacing should reflect the cards in
+ // that row; descendant space is resolved when those later generations are laid out.
  const pos=new Map();let left=Infinity,right=-Infinity;
  for(const units of levels){
   const map=new Map();for(const u of units){if(!map.has(u.family))map.set(u.family,{units:[],target:NaN,width:0});map.get(u.family).units.push(u)}
@@ -2223,8 +2224,8 @@ function familyBranchPositions(orderedRows,group,rowStep){
   bundles.sort((a,b)=>(Number.isFinite(a.target)?a.target:Infinity)-(Number.isFinite(b.target)?b.target:Infinity));
   const total=bundles.reduce((n,b)=>n+b.width,0)+BRANCH_GAP*Math.max(0,bundles.length-1);let tail=-total/2;
   for(const b of bundles){if(!Number.isFinite(b.target))b.target=tail+b.width/2;tail=Math.max(tail,b.target+b.width/2+BRANCH_GAP)}
-  // Isotonic packing of branch envelopes, with no fixed canvas-width clamp.
-  // A family may expand left or right as needed instead of collapsing into the center.
+  // Isotonic packing keeps branch envelopes from overlapping while preserving
+  // the parent-centered order. Families may expand left or right as needed.
   let offset=0;const blocks=[];for(const b of bundles){b.offset=offset;const v=b.target-b.width/2-offset;blocks.push({n:1,value:v});while(blocks.length>1&&blocks.at(-2).value>blocks.at(-1).value){const r=blocks.pop(),l=blocks.pop();blocks.push({n:l.n+r.n,value:(l.value*l.n+r.value*r.n)/(l.n+r.n)})}offset+=b.width+BRANCH_GAP}
   let cursor=0;for(const block of blocks)for(let j=0;j<block.n;j++){const b=bundles[cursor++];let x=block.value+b.offset;for(const u of b.units){const center=x+u.width/2;u.members.forEach((m,k)=>{const px=Math.round(center+(k-(u.members.length-1)/2)*STEP);pos.set(m.id,{x:px,y:24+u.row*rowStep,r:u.rank-1,row:u.row});left=Math.min(left,px-CARD/2);right=Math.max(right,px+CARD/2)});x+=u.width+GAP}}
  }
