@@ -865,13 +865,18 @@ main>.tabs{top:var(--oc-top-height);gap:5px;align-items:center}
 <style id="oc-security-style">.sec-lock-screen{max-width:460px;margin:10vh auto;padding:28px;border:1px solid var(--line);background:var(--card);border-radius:8px}.sec-lock-screen form,.sec-lock-screen label{display:grid;gap:12px}.sec-lock-screen form{margin:20px 0}.sec-protect-row{display:flex;align-items:center;gap:10px;padding:8px 0;overflow-wrap:anywhere}.sec-protect-row input{width:auto;flex:none}.sec-readonly [data-act=toggleEdit],.sec-readonly [data-act=push]{opacity:.45;pointer-events:none}.ov [data-sec-actions]{gap:10px;flex-wrap:wrap;margin:14px 0}.ov [data-sec-log]{max-height:200px;overflow:auto}.ov [data-sec-error]{white-space:pre-wrap;overflow-wrap:anywhere}.ov label:has([name=secpass]),.ov label:has([name=secpass2]){display:grid;gap:8px;margin:12px 0}</style>
 
 <style id="oc-profile-field-unified">
-.long:has(>section[data-jump-field]){box-sizing:border-box;width:100%;max-width:none!important;margin:0;gap:0;background:var(--card);padding:4px 20px;border-top:1px solid var(--gold-line,var(--line));letter-spacing:normal}
+.long:has(>section[data-jump-field]){box-sizing:border-box;width:auto;min-width:0;max-width:none!important;margin:0;gap:0;background:var(--card);padding:4px 20px;border-top:1px solid var(--gold-line,var(--line));letter-spacing:normal}
 .long>section[data-jump-field]{box-sizing:border-box;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;align-items:start;min-width:0;padding:13px 0;border-top:0;border-bottom:1px solid var(--line);scroll-margin-top:120px}
 .long>section[data-jump-field]>h3{font:inherit;font-size:14px;color:var(--gold,var(--mut));line-height:1.9;letter-spacing:normal;margin:0;padding:1px 0 0;min-width:0;overflow-wrap:anywhere}
 .long>section[data-jump-field]>h3::before{content:none!important}
 .long>section[data-jump-field]>.prose{min-width:0;max-width:100%;margin:0;overflow-wrap:anywhere}
 .dl:has(>div[data-jump-field])+.long:has(>section[data-jump-field]),.long:has(>section[data-jump-field])+.dl:has(>div[data-jump-field]),.long:has(>section[data-jump-field])+.long:has(>section[data-jump-field]){border-top:0}
 @media(max-width:600px){.long:has(>section[data-jump-field]){padding-inline:10px}.long>section[data-jump-field]{grid-template-columns:minmax(0,1fr);gap:6px}.long>section[data-jump-field]>h3{font-weight:600}}
+/* Profile field blocks share the available content width, excluding the sticky TOC. */
+.dl:has(>div[data-jump-field]),.long:has(>section[data-jump-field]){box-sizing:border-box;width:auto;min-width:0;max-width:none!important}
+.dl:has(>div[data-jump-field])>div{min-width:0}
+.dl:has(>div[data-jump-field]) dd{min-width:0;overflow-wrap:anywhere}
+@media(min-width:1100px){.archive-side-jump main>.band:has(>.section-jump)>.long:has(>section[data-jump-field]),.archive-side-jump main>.band:has(>.section-jump)>.dl:has(>div[data-jump-field]){width:auto;max-width:none!important;margin-left:214px;margin-right:0}}
 </style>
 </head>
 <body>
