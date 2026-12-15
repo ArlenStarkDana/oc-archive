@@ -787,6 +787,23 @@ main>.tabs{top:var(--oc-top-height);gap:5px;align-items:center}
 @media(max-height:520px){.top{position:relative}main>.tabs,.archive-settings-menu{top:0}.archive-side-jump main>.band>.section-jump{top:55px;max-height:calc(100dvh - 70px)}}
 .archive-focus main>.tabs{position:static}
 
+
+/* Character card names: natural line breaking, not balanced headlines. */
+.ccard h3{
+  text-wrap:wrap;
+  text-wrap-style:auto;
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:anywhere;
+  line-break:strict;
+  text-align:left;
+  letter-spacing:normal;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  flex:none;
+}
+.ccard p,.ccard .source-credit{white-space:normal;text-wrap:wrap;text-wrap-style:auto;text-align:left;}
 </style>
 </head>
 <body>
