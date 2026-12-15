@@ -680,6 +680,8 @@ a.crc:hover{background:rgba(0,0,0,.8)}
 .section-jump-links .btn{white-space:normal;text-align:left;height:auto;min-height:32px;padding:5px 12px;line-height:1.45;overflow-wrap:anywhere;max-width:100%}
 .section-jump-links .btn:focus-visible{outline-offset:2px}
 @media(max-width:600px){.section-jump{padding:10px;margin-bottom:18px}.section-jump-links .btn{font-size:12px;min-height:36px;padding:6px 10px}}
+/* Floating page return control; follows the viewport, not the document. */
+.page-return-top{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));z-index:45;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 3px 14px #0002;cursor:pointer;transition:opacity .15s,background .15s}.page-return-top:hover{background:var(--soft);color:var(--ac)}.page-return-top[hidden],body:has(.ov,.lb) .page-return-top{display:none!important}.page-return-top svg{width:23px;height:23px}.page-return-top:focus-visible{outline-offset:3px}
 </style>
 </head>
 <body>
@@ -1138,7 +1140,7 @@ const charLink=(c,type)=>{const t=type&&charTab(c,type);return '#c-'+c.id+(t?'-'
 const homeFilterOffsets=new Map();
 function rememberHomeFilterOffsets(){app.querySelectorAll('.home-type-filters .fchips').forEach(el=>{if(el.scrollWidth>el.clientWidth)homeFilterOffsets.set(el.getAttribute('aria-label'),el.scrollLeft)})}
 function restoreHomeFilterOffsets(){if(!matchMedia('(max-width:640px)').matches)return;app.querySelectorAll('.home-type-filters .fchips:not([data-sort])').forEach(el=>{el.scrollLeft=homeFilterOffsets.get(el.getAttribute('aria-label'))||0;const active=el.querySelector('button.on');if(active){const a=active.getBoundingClientRect(),b=el.getBoundingClientRect();if(a.left<b.left)el.scrollLeft+=a.left-b.left-2;else if(a.right>b.right)el.scrollLeft+=a.right-b.right+2}})}
-function render(){if(!gateAccess()){renderGate();return;}rememberHomeFilterOffsets();rememberFamilyViewOffsets();ROs.splice(0).forEach(o=>o.disconnect());GR=[];
+function render(){if(!gateAccess()){renderGate();updatePageReturnTop();return;}rememberHomeFilterOffsets();rememberFamilyViewOffsets();ROs.splice(0).forEach(o=>o.disconnect());GR=[];
  if(R.v==='world'&&!W(R.id))R={v:'home'};
  if(R.v==='paro'&&!(W(R.id)&&W(R.id).paros.some(p=>p.id===R.pid)))R=W(R.id)?{v:'world',id:R.id,tab:'paro'}:{v:'home'};
  if(R.v==='char'&&!C(R.id))R={v:'home'};
@@ -1192,7 +1194,15 @@ function refreshSectionJump(){
  const links=sectionJumpNav.querySelector('.section-jump-links');const buttons=entries.map(({target,label})=>{const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=label;b.onclick=()=>sectionJumpScroll(target);return b});if(!buttons.length&&!PUB){const hint=document.createElement('span');hint.className='note';hint.textContent='尚未選擇可顯示的跳轉項目。';buttons.push(hint)}links.replaceChildren(...buttons);
  let back=root.querySelector(':scope > .section-jump-back');if(entries.length){if(!back){back=document.createElement('button');back.className='btn sm section-jump-back';back.type='button';back.textContent='↑ 返回快速跳轉';back.style.marginTop='24px';back.onclick=()=>sectionJumpScroll(sectionJumpNav);root.append(back)}}else back?.remove();
 }
+// One viewport-fixed button, independent of page rerenders and saved settings.
+const pageReturnTop=document.createElement('button');
+pageReturnTop.type='button';pageReturnTop.className='page-return-top';pageReturnTop.hidden=true;pageReturnTop.title='返回頁面頂端';pageReturnTop.setAttribute('aria-label','返回頁面頂端');pageReturnTop.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg>';
+document.body.append(pageReturnTop);
+function updatePageReturnTop(){pageReturnTop.hidden=window.scrollY<280||!app.querySelector('main')||!gateAccess()}
+pageReturnTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+window.addEventListener('scroll',updatePageReturnTop,{passive:true});window.addEventListener('resize',updatePageReturnTop,{passive:true});
 function mountSectionJump(){
+ updatePageReturnTop();
  clearTimeout(sectionJumpTimer);sectionJumpRoot=null;sectionJumpNav=null;
  const main=app.querySelector('main');if(!main)return;
  const c=R.v==='char'?C(R.id):null,t=c&&(c.tabs.find(x=>x.id===R.tab)||c.tabs[0]);
