@@ -672,6 +672,14 @@ a.crc:hover{background:rgba(0,0,0,.8)}
 .ability-person-title{font-size:13px;line-height:1.55;min-width:0;overflow-wrap:anywhere;margin:4px 0 10px}.ability-person-title .note{margin:0}.ability-lineage-member .ability-person-title{margin:0}.ability-role-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0 12px;line-height:1.55}.ability-role{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mut);white-space:nowrap}.ability-role.creator,.ability-role.successor{color:var(--ac);border-color:var(--ac)}.ability-source{font-size:13px;overflow-wrap:anywhere;min-width:0}.ability-lineage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:14px 0 22px}.ability-lineage-group{min-width:0;display:grid;align-content:start;gap:10px}.ability-lineage-group h4{font-size:14px;margin:0 0 2px;color:var(--mut)}.ability-lineage-member{display:grid;gap:7px;border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:var(--r);padding:13px 15px;background:var(--card);overflow-wrap:anywhere;min-width:0}.ability-lineage-member>a{font-weight:600}.ability-lineage-member .note{margin:0}.ability-lineage-member .ability-source{margin-top:3px}.ability-lineage-member.successor{border-left-color:var(--mut)}[data-ability-source][hidden]{display:none!important}
 
 .ability-detail-list{display:grid;gap:10px;min-width:0}.ability-detail-record,.ability-style-group{min-width:0;border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--card);overflow-wrap:anywhere}.ability-style-group{margin-inline-start:calc(var(--style-depth,0)*18px)}.ability-style-group>.ability-detail-list:not(:empty){margin-top:10px}.ability-detail-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0}.ability-detail-head>div:first-child{min-width:0}.ability-detail-head h4,.ability-style-group>h4{margin:0 0 7px;overflow-wrap:anywhere}.ability-detail-controls{flex-wrap:wrap;gap:6px;min-width:0}.ability-detail-controls .btn{white-space:normal;overflow-wrap:anywhere;max-width:100%}.ability-detail-text{margin-top:9px;min-width:0}.ability-detail-text h5{font-size:inherit;margin:0 0 5px}.ability-detail-text .prose{overflow-wrap:anywhere}.ability-detail-text .prose img{max-width:100%;height:auto}.ability-style-members{margin:10px 0}.ability-style-members .row{flex-wrap:wrap;gap:8px}.ability-style-checks{display:grid;gap:6px}.ability-style-checks label{display:flex;align-items:flex-start;gap:8px;min-width:0;overflow-wrap:anywhere}.ability-style-checks input{flex:none;width:auto;margin:3px 0 0}.ability-style-checks span{min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.ability-style-group{margin-inline-start:calc(var(--style-depth,0)*7px);padding:9px}.ability-detail-record{padding:10px}.ability-detail-head{flex-direction:column;align-items:stretch}.ability-detail-controls .btn{font-size:12px}}
+
+/* In-page section navigation: separate from the editable content and route tabs. */
+.section-jump{margin:0 0 24px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);max-width:100%}
+.section-jump-label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:8px}
+.section-jump-links{display:flex;flex-wrap:wrap;gap:6px}
+.section-jump-links .btn{white-space:normal;text-align:left;height:auto;min-height:32px;padding:5px 12px;line-height:1.45;overflow-wrap:anywhere;max-width:100%}
+.section-jump-links .btn:focus-visible{outline-offset:2px}
+@media(max-width:600px){.section-jump{padding:10px;margin-bottom:18px}.section-jump-links .btn{font-size:12px;min-height:36px;padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -1141,7 +1149,48 @@ function render(){if(!gateAccess()){renderGate();return;}rememberHomeFilterOffse
  app.innerHTML=topbar()+'<main>'+body+'</main>'+footer();
  restoreHomeFilterOffsets();restoreFamilyViewOffsets();
  const key=R.v+(R.id||'')+(R.pid||'')+(R.item||'');if(key!==lastKey){lastKey=key;window.scrollTo(0,0)}
- mountGraphs();if(EDIT)mdBars(app);applyImageViews(app);syncImageViewMode();mountPageCredits()}
+ mountGraphs();if(EDIT)mdBars(app);applyImageViews(app);syncImageViewMode();mountPageCredits();mountSectionJump()}
+
+
+// Build a separate navigation from the currently rendered page, never from
+// character names in other tabs or from edit/drag controls. No hash changes.
+let sectionJumpTimer=null,sectionJumpRoot=null,sectionJumpNav=null;
+function sectionJumpEntries(root){
+ const entries=[],seen=new Set();
+ const add=(target,label,source=target)=>{if(!target||!source||seen.has(target)||target.closest('[hidden],.mtp[hidden],.wt-p[hidden],.nsf,.m-mask:not(.revealed),.wf.closed>.wf-b,details:not([open]) > :not(summary)'))return;const text=String(label??source.textContent??'').replace(/\s+/g,' ').trim();if(!text)return;seen.add(target);entries.push({target,label:text})};
+ if(R.v==='settings'){
+  for(const sec of root.querySelectorAll('.set > section')){const h=sec.querySelector(':scope > h2,:scope > .sec-h > h2,:scope > details > summary');if(h)add(sec,h.textContent,h)}
+ }else{
+  // These are real content sections, not headings of cards in galleries/lists.
+  for(const h of root.querySelectorAll('[data-sort="Sec"] > article > .sec-h > h2,.long > section > h3,.ref-section > h3,.ref-sheet > section > h3,.ref-sheet > section > .sec-h > h2,.ability-detail-record > .ability-detail-head h4,.ability-style-group > .ability-detail-head h4,.ability-style-group > h4,.prose > h3')){
+   if(h.closest('.wy-table,.ability-card,.ref-cards,.section-jump'))continue;
+   add(h,h.textContent);
+  }
+  if(R.v==='char'){
+   for(const row of root.querySelectorAll('[data-sort="Fld"] > .erow')){const input=row.querySelector('input.k');if(input)add(row,input.value,input)}
+   for(const dt of root.querySelectorAll(':scope > .dl > div > dt'))add(dt,dt.textContent);
+   for(const h of root.querySelectorAll(':scope > section > .sec-h > h2'))add(h,h.textContent);
+  }
+ }
+ entries.sort((a,b)=>a.target===b.target?0:a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);return entries;
+}
+function refreshSectionJump(){
+ const root=sectionJumpRoot;if(!root?.isConnected)return;
+ const entries=sectionJumpEntries(root);
+ if(entries.length<2){sectionJumpNav?.remove();sectionJumpNav=null;return}
+ if(!sectionJumpNav?.isConnected){const nav=document.createElement('nav');nav.className='section-jump';nav.setAttribute('aria-label','頁內章節導覽');const heading=document.createElement('span');heading.className='section-jump-label';heading.textContent='快速跳轉';const links=document.createElement('div');links.className='section-jump-links';nav.append(heading,links);const top=root.querySelector(':scope > .sec-h');if(top)top.after(nav);else root.prepend(nav);sectionJumpNav=nav}
+ const links=sectionJumpNav.querySelector('.section-jump-links'),old=[...links.children];
+ if(old.length===entries.length&&old.every((b,i)=>b._sectionJumpTarget===entries[i].target&&b.textContent===entries[i].label))return;
+ const buttons=entries.map(({target,label})=>{const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=label;b._sectionJumpTarget=target;b.addEventListener('click',()=>{if(!target.isConnected)return;const top=app.querySelector('.top'),tabs=app.querySelector('main > .tabs'),offset=(top?.getBoundingClientRect().height||0)+(tabs?.getBoundingClientRect().height||0)+14;window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});return b});links.replaceChildren(...buttons);
+}
+function mountSectionJump(){
+ clearTimeout(sectionJumpTimer);sectionJumpRoot=null;sectionJumpNav=null;
+ const main=app.querySelector('main');if(!main)return;
+ const c=R.v==='char'?C(R.id):null,t=c&&(c.tabs.find(x=>x.id===R.tab)||c.tabs[0]);
+ const allowed=R.v==='settings'||R.v==='ability'||R.v==='ref'||(R.v==='world'&&(R.tab==='about'||worldTabs(W(R.id)).some(x=>x.id===R.tab)))||(R.v==='char'&&R.tab!=='sharedabilities'&&(t?.type==='intro'||t?.type==='text'||(t?.type==='articles'&&R.item)));
+ if(!allowed)return;sectionJumpRoot=[...main.querySelectorAll(':scope > .band')].at(-1);refreshSectionJump();
+}
+app.addEventListener('input',e=>{if(!sectionJumpRoot?.contains(e.target))return;if(!e.target.closest('.wy,.ced,input.k'))return;clearTimeout(sectionJumpTimer);sectionJumpTimer=setTimeout(refreshSectionJump,350)});
 
 function topbar(){let cr='';const sep='<span>/</span>';
  if(R.v==='world'||R.v==='paro'){const w=W(R.id);cr=`${sep}<a href="#w-${w.id}">${lbl('world:'+w.id+':name',w.name)}</a>`;if(R.v==='paro'){const p=w.paros.find(x=>x.id===R.pid);cr+=`${sep}<a href="#w-${w.id}-paro">${lbl(worldPageKey(w,'paro'),worldPageName(w,'paro'))}</a>${sep}<a href="#p-${w.id}-${p.id}">${lbl('paro:'+w.id+':'+p.id+':name',p.name)}</a>`}}
