@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TE76S8lDzblRuwQUH2RfP8PEmWLG7rkoDs0C3WAoHQ4=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-txssFAmnUqC5h3IZQLnw4rns4H6jZYGPdbuG9sk8LV4=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -1299,7 +1299,27 @@ main.archive-home-list .wcard .wb>:is(p,.world-media-tags,small,div:not(.cnt)){g
  .finder-scopes{display:flex;overflow-x:auto;scrollbar-width:thin}
 }
 </style>
-</head>
+<style>.setting-desk .desk-out{display:none!important}
+.setting-desk .md.wide{width:min(1120px,96vw);max-width:96vw}
+.setting-desk .desk-nav{display:grid;gap:9px;margin:8px 0}
+.setting-desk .desk-tabs,.setting-desk .mdbar,.setting-desk .oc-editor-controls{display:flex;gap:6px;flex-wrap:wrap;overflow:visible}
+.setting-desk .desk-tabs{border-bottom:1px solid var(--line);gap:4px}
+.desk-tabs button,.desk-find button{font:inherit;font-size:14px;padding:7px 12px;background:none;color:inherit;border:1px solid transparent;cursor:pointer;border-radius:5px}
+.desk-tabs button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.desk-find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px 36px;gap:6px}
+.desk-find input,.desk-find select{min-width:0;width:100%;font-size:14px;padding:6px 9px}
+.desk-find button{border-color:var(--line);padding:4px}.desk-find button:disabled{opacity:.45}
+.setting-desk .wy{height:clamp(270px,44dvh,650px);overflow:auto;scrollbar-gutter:stable}
+.setting-desk .oc-editor-full .wy{height:62dvh}
+.setting-desk .oc-editor-wrap{min-width:0}
+.setting-desk .mdbar button{min-height:33px}
+.wf-h .wf-copy{flex:none;white-space:nowrap;padding:4px 8px;font-size:12px}
+.wf-h .wf-t{min-width:0}
+.ref-brief{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.ref-brief.excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:620px){.setting-desk .desk-tabs button{font-size:13px;padding:6px 8px}.setting-desk .desk-tabs{gap:2px}.desk-find{grid-template-columns:minmax(0,1fr) 36px 36px}.desk-find input{grid-column:1/-1}.setting-desk .mdbar .wy-color-tools{flex-wrap:wrap}.setting-desk .mdbar{white-space:normal}}
+
+</style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
 <script id="oc-data" type="application/json"></script>
@@ -1840,24 +1860,52 @@ function csLatestHeight(raw){const rows=[];let seq=0;for(const v of raw){const s
  if(candidates.every(r=>r.stage&&r.stage.kind===candidates[0].stage.kind)){const n=Math.max(...candidates.map(r=>r.stage.n)),last=candidates.filter(r=>r.stage.n===n);return equal(last)?result(last[0],'依時期順序'):null;}
  if(candidates.every(r=>r.group===candidates[0].group&&r.arrow)){const last=candidates[candidates.length-1];return result(last,'依成長箭頭順序');}
  return null;}
-function csMeasure(c,kind,period){const raw=csValues(c,kind);if(!raw.length)return {status:'missing',raw:[]};if(kind==='height'&&period==='latest'){const v=csLatestHeight(raw);return v?{status:'known',value:v.value,raw,approx:v.approx,multi:v.multi,reason:v.reason}:{status:'ambiguous',raw};}const parsed=raw.map(v=>csParseNumber(v,kind,period));if(parsed.some(v=>!v)||new Set(parsed.filter(Boolean).map(v=>v.value)).size!==1)return {status:'ambiguous',raw};return {status:'known',value:parsed[0].value,raw,approx:parsed.some(v=>v.approx),multi:parsed.some(v=>v.multi)};}
+function csMeasure(c,kind,period){if(kind==='height'&&+c?.statCm>0&&+c.statCm<=10000)return {status:'known',value:+c.statCm,raw:[c.statCm+' cm'],reason:'預設身高'};let raw=csValues(c,kind);if(kind==='height'){const values=[...new Set(readStatures(c).map(x=>x.val))];if(!raw.length||values.length===1&&raw.length===1&&!csLatestHeight(raw))raw=values.map(x=>x+' cm');if(values.length>1&&genderCanonical(c.gender)==='男女都有')return {status:'ambiguous',raw:values.map(x=>x+' cm')};}if(!raw.length)return {status:'missing',raw:[]};if(kind==='height'&&period==='latest'){const v=csLatestHeight(raw);return v?{status:'known',value:v.value,raw,approx:v.approx,multi:v.multi,reason:v.reason}:{status:'ambiguous',raw};}const parsed=raw.map(v=>csParseNumber(v,kind,period));if(parsed.some(v=>!v)||new Set(parsed.filter(Boolean).map(v=>v.value)).size!==1)return {status:'ambiguous',raw};return {status:'known',value:parsed[0].value,raw,approx:parsed.some(v=>v.approx),multi:parsed.some(v=>v.multi)};}
 function csScope(c){return c.paroOf&&c.paroOf!==c.id&&S.chars.some(p=>p.id===c.paroOf)?'paro':'main';}
 const CS_SCOPES=[['formal','全部角色（本篇＋Paro）'],['main','僅本篇角色'],['paro','僅 Paro 角色']];
 const CS_AGES=[[0,13,'兒童・0–12 歲'],[13,18,'青少年・13–17 歲'],[18,40,'青年・18–39 歲'],[40,65,'中年・40–64 歲'],[65,100,'老年・65–99 歲'],[100,1000,'百歲以上・100–999 歲'],[1000,Infinity,'千歲以上・1000 歲以上']];
 const CS_HEIGHTS=[[0,140,'未滿 140 cm'],...Array.from({length:11},(_,i)=>[140+i*10,150+i*10,`${140+i*10}–未滿 ${150+i*10} cm`]),[250,Infinity,'250 cm 以上']];
 const CS_COLORS=['#5b8fca','#d878a4','#9b80cc','#48a99b','#c49a45','#77899e','#d18456','#66a26b'];
 const csPct=(n,t)=>t?(n/t*100).toFixed(1)+'%':'0.0%';
+function csVersions(row){
+ if(row.gender!=='男女都有')return [row];
+ const side=s=>{const m=String(s||'').match(/男|女/g)||[];return new Set(m).size===1?m[0]:''};
+ const heights=readStatures(row.c);
+ return ['男','女'].map(sex=>{
+ const c=row.c,other=s=>side(s)&&side(s)!==sex;
+ function trim(v){
+ if(typeof v!=='string')return v;
+ const stack=[];
+ return v.split('\n').filter(line=>{
+ const t=line.trim();
+ if(t.startsWith('[分頁]'))stack.push(other(t.slice(4)));
+ const keep=!stack.some(Boolean);
+ if(t==='[/分頁]')stack.pop();
+ return keep
+ }).join('\n')
+ }
+ const fields=fs=>(fs||[]).filter(f=>!other(f.label||f.name)).map(f=>({...f,value:trim(f.value),v:trim(f.v)}));
+ const view={...c,name:c.name+'（'+sex+'版）',gender:sex+'性',fields:fields(c.fields),profile:{...c.profile,fields:fields(c.profile?.fields),canon:trim(c.profile?.canon),setting:trim(c.profile?.setting)},tabs:(c.tabs||[]).filter(t=>!other(t.name||t.title)).map(t=>({...t,body:trim(t.body)}))};
+ const specific=[...new Set(heights.filter(h=>side(h.name)===sex).map(h=>h.val))];
+ if(specific.length)view.statCm=null;
+ let height=csMeasure(view,'height',csFilter.period);
+ if(specific.length===1)height={status:'known',value:specific[0],raw:[specific[0]+' cm']};
+ else if(!specific.length&&heights.some(h=>side(h.name))&&!c.statCm&&!heights.some(h=>!side(h.name)))height={status:'missing',raw:[]};
+ else if(!specific.length&&row.height.status==='ambiguous'&&!heights.some(h=>side(h.name)))height=row.height;
+ return {...row,c:view,gender:view.gender,age:csMeasure(view,'age',csFilter.period),height}
+ })
+}
 function csData(){const entries=S.chars.filter(c=>!isExternal(c)).map(c=>({c,scope:csScope(c),link:profileLink(c),detail:W(c.worldId)?.name||'未指定世界觀'}));
  if(csFilter.simple==='yes')for(const base of S.chars.filter(c=>!isExternal(c))){const w=W(base.worldId);for(const v of base.paros||[]){if(!w||!w.paros.some(p=>p.id===v.paroId))continue;const c={name:v.title||base.name,worldId:base.worldId,fields:v.fields||[],tabs:[{type:'text',body:v.summary||''}]};entries.push({c,scope:'paro',link:'#p-'+w.id+'-'+v.paroId,detail:w.name+' · '+paroPath(w,v.paroId)+'（簡易 Paro）'});}}
- return entries.filter(r=>(!csFilter.world||r.c.worldId===csFilter.world)&&(csFilter.scope==='formal'?['main','paro'].includes(r.scope):r.scope===csFilter.scope)).map(r=>{const c=r.c,explicit=genderCanonical(c.gender),ev=genderEvidence(c);return {...r,gender:explicit||(ev.length===1?ev[0]:ev.length>1?'資料不一致':'未填寫'),age:csMeasure(c,'age',csFilter.period),height:csMeasure(c,'height',csFilter.period)}})}
+ return entries.filter(r=>(!csFilter.world||r.c.worldId===csFilter.world)&&(csFilter.scope==='formal'?['main','paro'].includes(r.scope):r.scope===csFilter.scope)).map(r=>{const c=r.c,explicit=genderCanonical(c.gender),ev=genderEvidence(c);return {...r,gender:explicit||(ev.length===1?ev[0]:ev.length>1?'資料不一致':'未填寫'),age:csMeasure(c,'age',csFilter.period),height:csMeasure(c,'height',csFilter.period)}}).flatMap(csVersions)}
 function csNumericBins(rows,key,defs){return [...defs.map(([lo,hi,label])=>({label,rows:rows.filter(r=>r[key].status==='known'&&r[key].value>=lo&&r[key].value<hi)})),{label:'未填寫',rows:rows.filter(r=>r[key].status==='missing')},{label:'無法判定／多個數值',rows:rows.filter(r=>r[key].status==='ambiguous')}];}
 function csBin(bin,total,color,key){return `<details class="cs-bin"><summary><span>${esc(bin.label)}</span><b>${bin.rows.length} 人 · ${csPct(bin.rows.length,total)}</b><span class="cs-track"><i style="width:${total?bin.rows.length/total*100:0}%;background:${color}"></i></span></summary><div class="cs-people">${bin.rows.length?bin.rows.map(r=>{const m=r[key];return `<a href="${esc(r.link)}">${esc(r.c.name)} <small>${esc(r.detail)}${key!=='gender'?' · '+esc(m.status==='known'?(m.approx?'約 ':'')+m.value+(key==='age'?' 歲':' cm')+(key==='height'&&csFilter.period==='latest'?'':m.multi?'（最後列值）':''):m.raw.join(' ／ ').slice(0,180)||'未填寫'):''}</small></a>`}).join(''):'<span class="cs-empty">沒有角色</span>'}</div></details>`;}
 function csCard(title,note,bins,total,key){return `<section class="cs-card"><h3>${title}</h3><p class="note">${note}</p>${bins.map((b,i)=>csBin(b,total,/未填寫|無法判定|資料不一致/.test(b.label)?'#929292':CS_COLORS[i%CS_COLORS.length],key)).join('')}</section>`;}
-function vCharacterStats(){const rows=csData(),n=rows.length,known=k=>rows.filter(r=>r[k].status==='known'),ages=known('age'),heights=known('height'),gender=rows.filter(r=>GENDER_VALUES.includes(r.gender)),old=ages.filter(r=>r.age.value>=65).length,avg=(a,k)=>a.length?(a.reduce((sum,r)=>sum+r[k].value,0)/a.length).toFixed(1):'—',gBins=[...GENDER_VALUES,'未填寫','資料不一致'].map(g=>({label:g==='未知'?'未知／不詳':g,rows:rows.filter(r=>r.gender===g)}));
+function vCharacterStats(){const rows=csData(),n=rows.length,known=k=>rows.filter(r=>r[k].status==='known'),ages=known('age'),heights=known('height'),gender=rows.filter(r=>GENDER_VALUES.includes(r.gender)),old=ages.filter(r=>r.age.value>=65).length,avg=(a,k)=>a.length?(a.reduce((sum,r)=>sum+r[k].value,0)/a.length).toFixed(1):'—',gBins=[...GENDER_VALUES.filter(g=>g!=='男女都有'),'未填寫','資料不一致'].map(g=>({label:g==='未知'?'未知／不詳':g,rows:rows.filter(r=>r.gender===g)}));
  const opt=(value,label,active)=>`<option value="${esc(value)}"${active===value?' selected':''}>${esc(label)}</option>`;
  return `<section class="band cs-page"><a class="back" href="#">${ic('back')}返回首頁</a><div class="sec-h"><h2>角色統計</h2></div><p class="note">看看你的角色們如何分布！只讀取既有資料，不修改角色設定。點開各統計項目可查看角色名單。</p><div class="cs-filters"><label class="fl"><span>世界觀</span><select data-cs-filter="world">${opt('','全部世界觀',csFilter.world)}${S.worlds.map(w=>opt(w.id,w.name,csFilter.world)).join('')}</select></label><label class="fl"><span>角色範圍</span><select data-cs-filter="scope">${CS_SCOPES.map(([k,v])=>opt(k,v,csFilter.scope)).join('')}</select></label><label class="fl"><span>多時期數值</span><select data-cs-filter="period">${opt('latest','身高依最新時期',csFilter.period)}${opt('strict','不同數值列為待確認',csFilter.period)}${opt('last','採同一欄最後列出的數值',csFilter.period)}</select></label><label class="fl"><span>簡易 Paro</span><select data-cs-filter="simple">${opt('yes','一併統計',csFilter.simple)}${opt('no','只計完整角色單',csFilter.simple)}</select></label></div>
  <div class="cs-summary">${[[n,'統計角色'],[gender.length,'性別有設定'],[ages.length,'年齡可判定'],[heights.length,'身高可判定']].map(([v,l])=>`<div class="cs-kpi"><b>${v}</b><small>${l}</small></div>`).join('')}</div>
- <div class="cs-insights"><span>平均年齡：${avg(ages,'age')}${ages.length?' 歲':''}</span><span>平均身高：${avg(heights,'height')}${heights.length?' cm':''}</span><span>65 歲以上：${old} 人（${csPct(old,n)}）</span></div><p class="note">百分比以目前篩選的 ${n} 位角色為分母，包含未填寫與無法判定者；平均值僅計入可判定數值。各年齡層採本站自訂分組，身高區間不重疊。每份本篇或 Paro 角色資料各計一次；簡易 Paro 可排除，計入時只讀其自身設定，不沿用本篇性別、年齡或身高。非原創、未建檔原創及僅族譜／師徒姓名均不計入。</p><div class="cs-grid">${csCard('性別分布','優先採用手動性別設定；其次讀取介紹資料。',gBins,n,'gender')}${csCard('年齡分布','分出兒童、青年、中年、老年與長壽角色。',csNumericBins(rows,'age',CS_AGES),n,'age')}${csCard('身高分布','以 10 cm 為一組；預設辨識身高的最新時期、分部與成長箭頭，不取最高值。順序不明列為待確認；年齡仍保守判定。',csNumericBins(rows,'height',CS_HEIGHTS),n,'height')}</div></section>`;}
+ <div class="cs-insights"><span>平均年齡：${avg(ages,'age')}${ages.length?' 歲':''}</span><span>平均身高：${avg(heights,'height')}${heights.length?' cm':''}</span><span>65 歲以上：${old} 人（${csPct(old,n)}）</span></div><p class="note">百分比以目前篩選的 ${n} 位角色為分母，包含未填寫與無法判定者；平均值僅計入可判定數值。各年齡層採本站自訂分組，身高區間不重疊。「男女都有」按男版、女版各計一人，其他角色每份資料計一人。簡易 Paro 可排除，計入時只讀其自身設定，不沿用本篇性別、年齡或身高。非原創、未建檔原創及僅族譜／師徒姓名均不計入。</p><div class="cs-grid">${csCard('性別分布','優先採用手動性別設定；其次讀取介紹資料。',gBins,n,'gender')}${csCard('年齡分布','分出兒童、青年、中年、老年與長壽角色。',csNumericBins(rows,'age',CS_AGES),n,'age')}${csCard('身高分布','以 10 cm 為一組；預設辨識身高的最新時期、分部與成長箭頭，不取最高值。順序不明列為待確認；年齡仍保守判定。',csNumericBins(rows,'height',CS_HEIGHTS),n,'height')}</div></section>`;}
 document.addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-cs-filter]'))return;const k=el.dataset.csFilter;if(!Object.hasOwn(csFilter,k))return;csFilter[k]=el.value;render()});
 
 function parse(h){h=decodeURIComponent((h||'').replace(/^#/,''));let m;
@@ -2005,12 +2053,12 @@ function vWorld(w,tab){const cs=charsOf(w.id);
  ${tabsBar('w-'+w.id,tabs,tab,EDIT?w.id:null,E(`<button type="button" class="btn sm world-tab-manage" data-act="worldTabMgr" data-w="${w.id}">${ic('plus')}分類管理</button>`),'WorldTab')}<section class="band">${body}</section>`}
 function wChars(w,cs){cs=cs.filter(c=>studioLineAllowed(w,c.id));return `<div class="sec-h"><h2>${ed(worldPageKey(w,'chars'),worldPageName(w,'chars'))}</h2>${E(`<div class="row"><button class="btn" data-act="genderManager" data-w="${w.id}">性別管理</button><button class="btn" data-act="copyCharWorld" data-w="${w.id}">${ic('plus')}從既有角色複製</button><button class="btn pri" data-act="addChar" data-w="${w.id}">${ic('plus')}新增角色</button></div>`)}</div>
  ${cs.length?`<div class="cgrid" data-sort="Char" data-p="${w.id}">${cs.map(c=>`<a class="ccard" href="#c-${c.id}" data-sid="${c.id}" draggable="false">${E(grip('cgrip'))}<div class="pic">${pic(c.avatar,c.name)}</div><h3>${esc(c.name)}</h3>${c.avatar?sourceLine(c.avatarArtist||sourceCredit(c.avatar).artist,c.avatarLink||sourceCredit(c.avatar).link,'圖片作者',true):''}${c.subtitle?`<p>${esc(c.subtitle)}</p>`:''}</a>`).join('')}</div>`:empty('尚無角色。',EDIT?`<button class="btn pri" data-act="addChar" data-w="${w.id}">${ic('plus')}新增角色</button>`:'')}`}
-function wRefs(w){const xs=externalOf(w.id).filter(c=>studioLineAllowed(w,c.id));return `<div class="sec-h"><h2>${esc(worldPageName(w,'refs'))}</h2>${E(extBtn(w.id))}</div><p class="note">收錄非原創與未建檔角色，不計入 OC 統計。</p>${['nonoriginal','original'].map(kind=>{const list=xs.filter(x=>refKind(x)===kind);return `<section style="margin-bottom:32px"><h3>${kind==='nonoriginal'?'非原創角色':'原創・未建檔'}</h3>${list.length?`<div class="cgrid ref-cards">${list.map(c=>`<a class="ccard" href="${profileLink(c)}"><div class="pic">${pic(c.avatar,c.name)}</div><h3>${esc(c.name)}</h3>${c.avatar?sourceLine(c.avatarArtist||sourceCredit(c.avatar).artist,c.avatarLink||sourceCredit(c.avatar).link,'圖片作者',true):''}${c.source?`<p>${esc(c.source)}</p>`:''}</a>`).join('')}</div>`:empty('尚未新增此類角色。')}</section>`}).join('')}`}
+function wRefs(w){const xs=externalOf(w.id).filter(c=>studioLineAllowed(w,c.id));return `<div class="sec-h"><h2>${esc(worldPageName(w,'refs'))}</h2>${E(extBtn(w.id))}</div><p class="note">收錄非原創與未建檔角色，不計入 OC 統計。</p>${['nonoriginal','original'].map(kind=>{const list=xs.filter(x=>refKind(x)===kind);return `<section style="margin-bottom:32px"><h3>${kind==='nonoriginal'?'非原創角色':'原創・未建檔'}</h3>${list.length?`<div class="cgrid ref-cards">${list.map(c=>`<a class="ccard" href="${profileLink(c)}"><div class="pic">${pic(c.avatar,c.name)}</div><h3>${esc(c.name)}</h3>${c.avatar?sourceLine(c.avatarArtist||sourceCredit(c.avatar).artist,c.avatarLink||sourceCredit(c.avatar).link,'圖片作者',true):''}${c.source?`<p>${esc(c.source)}</p>`:''}${c.brief?'<p class="ref-brief excerpt">'+esc(c.brief)+'</p>':''}</a>`).join('')}</div>`:empty('尚未新增此類角色。')}</section>`}).join('')}`}
 function vRef(c){const w=W(c.worldId),p=cleanProfile(c.profile),fields=publicGenderFields(c,p.fields).filter(f=>f.label.trim()&&(f.kind==='heading'||f.value.trim())),events=S.worlds.flatMap(w=>w.events.filter(e=>e.chars.includes(c.id)).map(e=>({w,e})));
  const section=(title,body)=>body.trim()?`<section class="ref-section"><h3>${title}</h3><div class="prose">${fmt(body)}</div></section>`:'';
  const shortFields=fields.filter(f=>!f.long),longFields=fields.filter(f=>f.long);
  const settings=fields.length||p.canon.trim()||p.setting.trim()||p.notes.trim();
- return `<section class="chead"><div class="pic">${pic(c.avatar,c.name,'refav'+c.id,c.name)}${c.avatar?credit(c.avatarArtist||sourceCredit(c.avatar).artist,c.avatarLink||sourceCredit(c.avatar).link):''}</div><div class="info">${w?`<a class="back" href="#w-${w.id}-refs">${ic('back')}${esc(w.name)} · 參考角色</a>`:''}<h1>${esc(c.name)}</h1>${c.source?`<p class="sub">${esc(c.source)}</p>`:''}<div class="ref-profile-tag"><span class="ext-tag">${refTag(c)}</span> <span class="note">參考角色・不列入 OC 統計</span></div>${E(`<div class="row" style="margin-top:20px"><button class="btn pri" data-act="editRefProfile" data-id="${esc(c.id)}">${ic('edit')}編輯角色設定</button><button class="btn" data-act="editRefBasic" data-id="${esc(c.id)}">${ic('img')}名稱、來源與頭像</button></div>`)}</div></section><section class="band ref-sheet"><section><div class="sec-h"><h2>角色設定</h2></div>${fields.some(f=>f.kind==='heading')?renderProfileFields(fields):`${shortFields.length?`<dl class="dl">${shortFields.map(f=>`<div><dt>${esc(f.label)}</dt><dd style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(f.value)}</dd></div>`).join('')}</dl>`:''}${longFields.length?`<div class="long">${longFields.map(f=>section(esc(f.label),f.value)).join('')}</div>`:''}`}${!settings?empty('尚未填寫角色設定。',E(`<button class="btn pri" data-act="editRefProfile" data-id="${esc(c.id)}">${ic('plus')}新增設定</button>`)):''}</section>${section(refKind(c)==='nonoriginal'?'原作設定':'原始角色設定',p.canon)}${section('本世界觀／AU 設定',p.setting)}${section('補充備註',p.notes)}${EDIT||c.abilityRefs?.length?`<section class="ref-section">${characterAbilities(c)}</section>`:''}<section class="ref-section">${cRel(c)}</section>${w?`<section class="ref-section">${timeline(w,c.id)}</section>`:''}${events.some(v=>v.w.id!==c.worldId)?`<section class="ref-section"><h3>其他世界觀的事件</h3>${events.filter(v=>v.w.id!==c.worldId).map(({w,e})=>`<p><a href="#w-${w.id}-timeline">${esc(w.name)} · ${esc(e.title)}</a> <span class="note">${esc(e.date)}</span></p>`).join('')}</section>`:''}${sharedArticleList(c)?`<section class="ref-section">${sharedArticleList(c)}</section>`:''}</section>`}
+ return `<section class="chead"><div class="pic">${pic(c.avatar,c.name,'refav'+c.id,c.name)}${c.avatar?credit(c.avatarArtist||sourceCredit(c.avatar).artist,c.avatarLink||sourceCredit(c.avatar).link):''}</div><div class="info">${w?`<a class="back" href="#w-${w.id}-refs">${ic('back')}${esc(w.name)} · 參考角色</a>`:''}<h1>${esc(c.name)}</h1>${c.source?`<p class="sub">${esc(c.source)}</p>`:''}${c.brief?'<p class="ref-brief">'+esc(c.brief)+'</p>':''}<div class="ref-profile-tag"><span class="ext-tag">${refTag(c)}</span> <span class="note">參考角色・不列入 OC 統計</span></div>${E(`<div class="row" style="margin-top:20px"><button class="btn pri" data-act="editRefProfile" data-id="${esc(c.id)}">${ic('edit')}編輯角色設定</button><button class="btn" data-act="editRefBasic" data-id="${esc(c.id)}">${ic('img')}名稱、來源、簡介與頭像</button></div>`)}</div></section><section class="band ref-sheet"><section><div class="sec-h"><h2>角色設定</h2></div>${fields.some(f=>f.kind==='heading')?renderProfileFields(fields):`${shortFields.length?`<dl class="dl">${shortFields.map(f=>`<div><dt>${esc(f.label)}</dt><dd style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(f.value)}</dd></div>`).join('')}</dl>`:''}${longFields.length?`<div class="long">${longFields.map(f=>section(esc(f.label),f.value)).join('')}</div>`:''}`}${!settings?empty('尚未填寫角色設定。',E(`<button class="btn pri" data-act="editRefProfile" data-id="${esc(c.id)}">${ic('plus')}新增設定</button>`)):''}</section>${section(refKind(c)==='nonoriginal'?'原作設定':'原始角色設定',p.canon)}${section('本世界觀／AU 設定',p.setting)}${section('補充備註',p.notes)}${EDIT||c.abilityRefs?.length?`<section class="ref-section">${characterAbilities(c)}</section>`:''}<section class="ref-section">${cRel(c)}</section>${w?`<section class="ref-section">${timeline(w,c.id)}</section>`:''}${events.some(v=>v.w.id!==c.worldId)?`<section class="ref-section"><h3>其他世界觀的事件</h3>${events.filter(v=>v.w.id!==c.worldId).map(({w,e})=>`<p><a href="#w-${w.id}-timeline">${esc(w.name)} · ${esc(e.title)}</a> <span class="note">${esc(e.date)}</span></p>`).join('')}</section>`:''}${sharedArticleList(c)?`<section class="ref-section">${sharedArticleList(c)}</section>`:''}</section>`}
 function worldSections(w,id=''){return w.sections.filter(s=>(s.tabId||'')===id)}
 function worldSectionList(w,id=''){return `<div data-sort="Sec" data-p="${w.id}">${worldSections(w,id).map(s=>`<article data-sid="${s.id}" style="margin-top:44px;max-width:760px"><div class="sec-h" style="margin-bottom:10px"><h2>${esc(s.title)}</h2>${E(ctl('Sec',w.id,s.id))}</div><div class="prose">${fmt(s.body)}</div></article>`).join('')}</div>`}
 function wCustom(w,t){return `<div class="sec-h"><h2>${esc(t.name)}</h2>${E(`<button class="btn pri" data-act="addSec" data-w="${w.id}" data-tab="${t.id}">${ic('plus')}新增設定段落</button>`)}</div>${worldSections(w,t.id).length?worldSectionList(w,t.id):empty('尚無內容。')}`}
@@ -2511,13 +2559,146 @@ function charForm(c,wid){const n=!c;
  const wsel=`<select name="worldId">${S.worlds.map(w=>`<option value="${w.id}" ${(c?c.worldId:wid)===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select>`;
  const tsel=n?fld('介紹模板',`<select name="tpl"><option value="">不使用模板</option>${S.templates.map((t,i)=>`<option value="${t.id}" ${i===0?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`,'建立後可以自由增刪欄位'):'';
  modal({title:n?'新增角色':'角色基本資料',
- body:fld('名字',inp('name',c?.name||''))+genderSelect(c)+fld('稱號／一句話',inp('subtitle',c?.subtitle||'','例如：霧中的偵探'))+fldD('角色主圖',imgFA('avatar',c?.avatar,1400,c),'會裁成 3:4 直式顯示')+fld('所屬世界觀',wsel)+pofFld(c)+fld('標籤',inp('tags',(c?.tags||[]).join('、'),'用頓號或逗號分隔'))+tsel,
+ body:fld('名字',inp('name',c?.name||''))+genderSelect(c)+statHeightField(c)+fld('稱號／一句話',inp('subtitle',c?.subtitle||'','例如：霧中的偵探'))+fldD('角色主圖',imgFA('avatar',c?.avatar,1400,c),'會裁成 3:4 直式顯示')+fld('所屬世界觀',wsel)+pofFld(c)+fld('標籤',inp('tags',(c?.tags||[]).join('、'),'用頓號或逗號分隔'))+tsel,
  onOk:f=>{const v=vals(f);if(!need(v.name,'請填寫名字'))return false;
-  if(n){const t=tplOf(v.tpl);const layout=S.defaultTabs&&S.defaultTabs.length?S.defaultTabs:DEF_TABS.map(type=>({type,name:TYPES[type].name}));c={id:uid(),refs:[],relations:[],paros:[],tabs:layout.map(x=>newTab(x.type,x.name)),fields:t?t.fields.map(copyTplField):[]};S.chars.push(c)}
-  Object.assign(c,artOf(v,'avatar'),{name:v.name.trim(),gender:v.gender||'',subtitle:v.subtitle.trim(),avatar:v.avatar,worldId:v.worldId,paroOf:v.isParo&&v.paroOf&&(!c||v.paroOf!==c.id)?v.paroOf:'',paroUnder:v.isParo&&v.paroOf?(v.paroUnder||''):'',tags:v.tags.split(/[,，、]/).map(s=>s.trim()).filter(Boolean)});save();n?go('c-'+c.id):render()}})}
+  if(v.statCm&&(!Number.isFinite(+v.statCm)||+v.statCm<=0||+v.statCm>10000)){toast('請輸入有效身高');return false}if(n){const t=tplOf(v.tpl);const layout=S.defaultTabs&&S.defaultTabs.length?S.defaultTabs:DEF_TABS.map(type=>({type,name:TYPES[type].name}));c={id:uid(),refs:[],relations:[],paros:[],tabs:layout.map(x=>newTab(x.type,x.name)),fields:t?t.fields.map(copyTplField):[]};S.chars.push(c)}
+  Object.assign(c,artOf(v,'avatar'),{statCm:+v.statCm||null,name:v.name.trim(),gender:v.gender||'',subtitle:v.subtitle.trim(),avatar:v.avatar,worldId:v.worldId,paroOf:v.isParo&&v.paroOf&&(!c||v.paroOf!==c.id)?v.paroOf:'',paroUnder:v.isParo&&v.paroOf?(v.paroUnder||''):'',tags:v.tags.split(/[,，、]/).map(s=>s.trim()).filter(Boolean)});save();n?go('c-'+c.id):render()}})}
+
+function sectionDesk(el){
+ const t=el.querySelector('textarea[name=body]'),bar=t?.previousElementSibling,ed=t?.nextElementSibling;
+ if(!bar?.matches('.mdbar')||!ed?.matches('.wy'))return;
+ el.classList.add('setting-desk');
+ const host=t.parentElement,ctl=host.querySelector('.oc-editor-controls'),nav=document.createElement('div');
+ nav.className='desk-nav';
+ nav.innerHTML='<div class="desk-tabs"></div><div class="desk-find"><input type="search" placeholder="搜尋內文或工具" aria-label="搜尋內文或工具"><select aria-label="段落目錄"></select><button type="button" title="上一筆" aria-label="上一筆">↑</button><button type="button" title="下一筆" aria-label="下一筆">↓</button></div>';
+ bar.before(nav);const [q,menu,prev,next]=nav.querySelector('.desk-find').children;
+ const tabs=nav.firstElementChild;
+ let group='常用',targets=[],at=-1,dirty=true;
+ const cats=['常用','排版','插入','影音','3D／HTML','遮蔽','更多'];
+ const norm=v=>String(v||'').normalize('NFKC').toLowerCase().trim();
+ const all=()=>[...bar.children,...(ctl?.children||[])].filter(x=>x.matches('button,.wy-color-tools'));
+ function category(x){
+ const a=x.dataset.mdop||'',l=x.textContent.trim();
+ if(x.parentElement===ctl)return ['全螢幕','離開全螢幕','雙欄預覽','撤銷','重做','恢復本機草稿'].includes(l)?'固定':'更多';
+ if(a.startsWith('mask-'))return '遮蔽';
+ if(/3D|HTML/.test(l))return '3D／HTML';
+ if(['img','video','audio','slide'].includes(a))return '影音';
+ if(['fold','tabs','table','a'].includes(a)||/區塊/.test(l))return '插入';
+ return '排版'
+ }
+ function tools(){
+ const key=norm(q.value);
+ for(const x of all()){
+ const c=category(x),ok=c==='固定'||(key?norm([x.title,x.textContent,x.getAttribute('aria-label'),c,x.matches('.wy-color-tools')?'文字顏色':''].join(' ')).includes(key):group===c||group==='常用'&&['b','i','s','H','h','fold','tabs','table','img','a'].includes(x.dataset.mdop));
+ x.classList.toggle('desk-out',!ok)
+ }
+ [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',String(!key&&b.textContent===group)))
+ }
+ cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onmousedown=e=>e.preventDefault();b.onclick=()=>{group=c;q.value='';refresh()};tabs.append(b)});
+ function refresh(){
+ dirty=false;at=-1;targets=[];const key=norm(q.value);tools();
+ const add=(x,label)=>targets.push({x,label:label.replace(/\s+/g,' ').trim().slice(0,62)});
+ const nodes=ed.querySelectorAll('h1,h2,h3,h4,h5,h6,.wf-t,.wt-n,.wy-table,.op-edit,.wimg,.wy-media,p,li,blockquote,td,th,div:not([class])');
+ for(const x of nodes){
+ if(x.closest('.op-preview'))continue;
+ let text=x.matches('input')?x.value:x.matches('.op-edit')?x.querySelector('.op-tools b')?.textContent:x.matches('.wy-table')?x.querySelector('table')?.textContent:x.textContent;
+ let kind=x.matches('.wf-t')?'折疊':x.matches('.wt-n')?'分頁':x.matches('.wy-table')?'表格':x.matches('.op-edit')?'區塊':x.matches('.wimg,.wy-media')?'媒體':/^H\d$/.test(x.tagName)?'標題':'';
+ if(key&&x.matches('.wy-table'))continue;
+ if(!key&&!kind)continue;
+ if(key&&!norm(kind+' '+text).includes(key))continue;
+ add(x,(kind?kind+' · ':'')+(text||'未命名'))
+ }
+ if(key){
+ const walker=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+ const x=walker.currentNode.parentElement;
+ if(!x.closest('input,button,.op-edit,.wy-table-tools,.wf-h,.wt-bar')&&norm(walker.currentNode.data).includes(key)&&!targets.some(y=>y.x.contains(x)))add(x,walker.currentNode.data)
+ }}
+ menu.replaceChildren(new Option((key?'符合段落':'段落目錄')+'（'+targets.length+'）',''),...targets.map((p,i)=>new Option((i+1)+'　'+p.label,i)));
+ prev.disabled=next.disabled=!targets.length;
+ }
+ function go(i){
+ if(!targets.length)return;
+ at=(i+targets.length)%targets.length;menu.value=String(at);
+ const x=targets[at].x;
+ for(let p=x;p&&p!==ed;p=p.parentElement){
+ if(p.matches('.wf'))p.classList.remove('closed');
+ if(p.matches('.wt-p,.wt-tab')){
+ const wt=p.closest('.wt'),a=[...wt.querySelectorAll(':scope>.wt-bar>.wt-tab')],b=[...wt.querySelectorAll(':scope>.wt-p')],idx=p.matches('.wt-p')?b.indexOf(p):a.indexOf(p);
+ a.forEach((v,j)=>v.setAttribute('aria-selected',String(idx===j)));b.forEach((v,j)=>v.hidden=j!==idx)
+ }}
+ x.scrollIntoView({block:'center',inline:'nearest'});x.animate?.([{outline:'3px solid #c6a56c',backgroundColor:'#c6a56c44'},{outline:'3px solid transparent',backgroundColor:'transparent'}],1500)
+ }
+ let timer;
+ q.oninput=e=>{e.stopPropagation();clearTimeout(timer);dirty=true;timer=setTimeout(refresh,135)};
+ for(const x of [menu,q])x.onchange=e=>e.stopPropagation();
+ menu.oninput=e=>e.stopPropagation();menu.onchange=e=>{e.stopPropagation();if(menu.value!=='')go(+menu.value)};
+ function step(d){if(dirty){clearTimeout(timer);refresh()}go(at<0?(d<0?targets.length-1:0):at+d)}
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ q.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();step(e.shiftKey?-1:1)}};
+ el.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();q.focus();q.select()}});
+ t.addEventListener('input',()=>{dirty=true;clearTimeout(timer);timer=setTimeout(refresh,420)});
+ menu.addEventListener('pointerdown',()=>{if(dirty){clearTimeout(timer);refresh()}});
+ new MutationObserver(tools).observe(bar,{childList:true});refresh()
+}
+
+
+function readStatures(c){
+ if(!c)return [];
+ const result=[],seen=new Set();
+ const plain=v=>String(v??'').normalize('NFKC').replace(/\{\{\/?color[^}]*\}\}|[*_~]/g,'').trim();
+ const isHeight=s=>/^(?:身高|身長|身长|height)(?:\s*\(?(?:cm|公分|公尺|米|m)\)?)?\s*:?$/i.test(plain(s));
+ function extract(raw,tag,explicit){
+ const text=plain(raw);
+ if(!text||text.length>10000)return;
+ const re=/(\d+(?:\.\d+)?)\s*(cm|公分|厘米|公尺|米|m\b)?/ig;
+ for(const m of text.matchAll(re)){
+ const pre=text.slice(0,m.index),after=text.slice(m.index+m[0].length);
+ if(!m[2]&&(!explicit||/^(歲|年|月|公斤|kg|磅|吋|號|階|期|章|代)/i.test(after)))continue;
+ if(!explicit&&!/(身高|身長|身长|height|高約|高達|高为|高為|長到|長至|身形高|身高約為|身高為|身高約|身高是|身高有)\s*[:：]?\s*(約|为|為|是|有|大約)?\s*$/i.test(pre))continue;
+ const val=+(Number(m[1])*(/^(?:m|米|公尺)$/i.test(m[2])?100:1)).toFixed(3);
+ if(!(val>0&&val<=10000))continue;
+ const note=(pre.match(/(男性|女性|男版|女版|男體|女體|男|女|成年|幼年|少年|青年|現在|目前|第\d+期|\d+歲)\s*[:：]?\s*$/)?.[1]||'');
+ const name=[tag,note].filter(Boolean).join(' · ')||'內文',key=name+'|'+val;
+ if(!seen.has(key)){seen.add(key);result.push({name,val})}
+ }}
+ function scan(str,title,field=false){
+ const stack=[];let pending=false;
+ for(let line of String(str??'').split(/\r?\n/)){
+ const raw=line.trim();if(!raw)continue;
+ const tab=raw.match(/^\[分頁\]\s*(.*)/);
+ if(tab){stack.push(tab[1]);continue}if(raw==='[/分頁]'){stack.pop();continue}
+ const label=[title,...stack].filter(Boolean).join(' / ');
+ const grid=tableData(raw);
+ if(grid){const cell=(r,i)=>r?.[i]==null?'':plain(tableCell(r[i]).text);
+ grid.forEach((row,j)=>row.forEach((v,i)=>{
+ if(v==null)return;const s=cell(row,i);if(!isHeight(s)){extract(s,label,false);return}
+ const beside=i+tableCell(v).cs,below=j+tableCell(v).rs;
+ if(grid[below]&&/\d/.test(cell(grid[below],i))&&!/\d/.test(cell(row,beside))){
+ for(let k=below;k<grid.length;k++)extract(cell(grid[k],i),[label,i?cell(grid[k],0):''].filter(Boolean).join(' · '),true)
+ }else{for(let k=beside;k<row.length;k++){const value=cell(row,k);if(!value)continue;if(!/\d/.test(value))break;extract(value,[label,i?cell(row,0):'',j&&/男|女/.test(cell(grid[0],k))?cell(grid[0],k):''].filter(Boolean).join(' · '),true);if(!/男|女/.test(cell(grid[0],k)))break}}
+ }));continue}
+ const s=plain(raw).replace(/^[#•>-]+\s*/,'');if(isHeight(s)){pending=true;continue}
+ if(/^\[|^!\[|^https?:/.test(s))continue;
+ const m=s.match(/^(?:身高|身長|身长|height)\s*[:：]?\s*(.*)$/i);
+ if(m||pending||field)extract((m?m[1]:s).split(/(?:體重|体重|年齡|年齢|生日|三圍|肩寬|腰圍|體長|體型|weight)/i)[0],label,true);
+ else extract(s,label,false);
+ pending=false
+ }}
+ for(const f of [...c.fields||[],...c.profile?.fields||[]])scan(f.value??f.v,f.label||f.name||'',isHeight(f.label||f.name||f.k));
+ for(const t of c.tabs||[])scan(t.body,t.name||t.title||'分頁');
+ for(const v of [c.profile?.canon,c.profile?.setting,c.brief,c.subtitle])scan(v,'介紹');
+ if(c.height)extract(c.height,'身高',true);
+ return result
+}
+function statHeightField(c){
+ const vals=readStatures(c),id='heights-'+uid();
+ return fld('預設身高（選填，cm）','<input name="statCm" type="number" min="0.01" max="10000" step="0.01" list="'+id+'" placeholder="留白自動偵測" value="'+esc(String(c?.statCm||''))+'"><datalist id="'+id+'">'+vals.map(a=>'<option value="'+a.val+'">'+esc(a.name)+'</option>').join('')+'</datalist>', '只供比較及統計使用，不會新增介紹欄位。'+(vals.length?'已找到 '+esc(vals.slice(0,5).map(x=>x.name+' '+x.val+' cm').join('、')):''))
+}
+
 function secForm(wid,sid,tid){const w=W(wid),s=sid?w.sections.find(x=>x.id===sid):null;
- modal({draftId:s?'section:'+wid+':'+s.id:'',title:s?'編輯設定段落':'新增設定段落',body:fld('標題',inp('title',s?.title||'','例如：地理、勢力、魔法體系'))+fld('所屬分類',`<select name="tabId"><option value="">${esc(worldPageName(w,'about'))}</option>${worldTabs(w).map(t=>`<option value="${t.id}" ${(s?s.tabId:tid)===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`)+fld('內容',ta('body',s?.body||'',10),'空一行會分成新段落'),
- onOk:f=>{const v=vals(f);if(!need(v.title,'請填寫標題'))return false;if(s)Object.assign(s,v);else w.sections.push({id:uid(),...v});save();render()}})}
+ const desk=modal({wide:true,draftId:s?'section:'+wid+':'+s.id:'',title:s?'編輯設定段落':'新增設定段落',body:fld('標題',inp('title',s?.title||'','例如：地理、勢力、魔法體系'))+fld('所屬分類',`<select name="tabId"><option value="">${esc(worldPageName(w,'about'))}</option>${worldTabs(w).map(t=>`<option value="${t.id}" ${(s?s.tabId:tid)===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`)+fld('內容',ta('body',s?.body||'',10),'空一行會分成新段落'),
+ onOk:f=>{const v=vals(f);if(!need(v.title,'請填寫標題'))return false;if(s)Object.assign(s,v);else w.sections.push({id:uid(),...v});save();render()}});sectionDesk(desk)}
 const eventChecks=(list,sel)=>`<div class="checks">${list.map(c=>`<label><input type="checkbox" name="chars" value="${esc(c.id)}" ${sel.includes(c.id)?'checked':''}>${esc(isExternal(c)?extLabel(c):c.name)}</label>`).join('')}</div>`;
 function evForm(wid,eid,cid){const w=W(wid),e=eid?w.events.find(x=>x.id===eid):null,cs=charsOf(wid),xs=externalOf(wid),sel=e?e.chars:(cid?[cid]:evF!=='all'&&[...cs,...xs].some(c=>c.id===evF)?[evF]:[]);
  const selectedTags=e?e.tags||[]:[currentEventTag(w,cid)].filter(Boolean);
@@ -2562,13 +2743,13 @@ const KIN_GRAND=new Set(['祖父','祖母','外祖父','外祖母','祖輩','祖
 const KIN_TARGET_PARENT={'父親':'m','爸爸':'m','生父':'m','母親':'f','媽媽':'f','生母':'f','父母':'','親生父母':''};
 const KIN_TARGET_CHILD={'兒子':'m','女兒':'f','孩子':'','子女':'','親生兒子':'m','親生女兒':'f'};
 const kinHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-function kinGenderValue(v){const t=kinLabel(String(v??'').replace(/<[^>]*>/g,'')).toLowerCase();return ['男','男性','男生','男人','男孩','male','m','♂'].includes(t)?'m':['女','女性','女生','女人','女孩','female','f','♀'].includes(t)?'f':['雌雄同體','雌雄同体','hermaphrodite','hermaphroditic'].includes(t)?'h':['無性別','无性别','無性別者','agender','genderless','nogender'].includes(t)?'n':['不詳','不详','未知','不明','未知／不詳','未知/不詳','unknown','unspecified'].includes(t)?'u':''}
-const GENDER_VALUES=['男性','女性','雌雄同體','無性別','未知'];
-function genderCanonical(v){const g=kinGenderValue(v);return ({m:'男性',f:'女性',h:'雌雄同體',n:'無性別',u:'未知'})[g]||''}
+function kinGenderValue(v){const t=kinLabel(String(v??'').replace(/<[^>]*>/g,'')).toLowerCase();return ['男','男性','男生','男人','男孩','male','m','♂'].includes(t)?'m':['女','女性','女生','女人','女孩','female','f','♀'].includes(t)?'f':t==='男女都有'?'both':['雌雄同體','雌雄同体','hermaphrodite','hermaphroditic'].includes(t)?'h':['無性別','无性别','無性別者','agender','genderless','nogender'].includes(t)?'n':['不詳','不详','未知','不明','未知／不詳','未知/不詳','unknown','unspecified'].includes(t)?'u':''}
+const GENDER_VALUES=['男性','女性','男女都有','雌雄同體','無性別','未知'];
+function genderCanonical(v){const g=kinGenderValue(v);return ({m:'男性',f:'女性',both:'男女都有',h:'雌雄同體',n:'無性別',u:'未知'})[g]||''}
 function genderEvidence(c){if(!c)return [];const islabel=v=>['性別','生理性別','sex','gender'].includes(kinLabel(String(v??'')).toLowerCase()),fields=[...(c.fields||[]),...(c.profile?.fields||[])],vals=[c.sex,...fields.filter(f=>islabel(f.label)).map(f=>f.value)];const text=[...fields.map(f=>f.value),...(c.tabs||[]).map(t=>t.body),c.profile?.canon,c.profile?.setting,c.profile?.notes];for(const t of text)for(const l of String(t||'').split('\n')){const grid=tableData(l);if(!grid)continue;for(const row of grid)for(let i=0;i<row.length-1;i++){if(row[i]!=null&&row[i+1]!=null&&islabel(tableCell(row[i]).text))vals.push(tableCell(row[i+1]).text)}}return [...new Set(vals.map(genderCanonical).filter(Boolean))]}
 function kinSex(c){if(!c)return '';const explicit=kinGenderValue(c.gender);if(explicit)return explicit;const genders=new Set(genderEvidence(c).map(kinGenderValue));return genders.size===1?[...genders][0]:''}
 function genderDetected(c){const g=genderEvidence(c);return g.length===1?g[0]:''}
-function genderStatus(c){const v=genderCanonical(c?.gender),g=genderEvidence(c);if(v)return '手動指定：'+v+(g.some(x=>kinGenderValue(x)!==kinGenderValue(v))?'（與介紹資料不同，以手動設定為準）':'');return g.length===1?'自動讀取：'+g[0]:g.length>1?'介紹資料有多種性別值，請手動確認':'尚未設定，請選擇性別'}
+function genderStatus(c){const v=genderCanonical(c?.gender),g=genderEvidence(c);if(v==='男女都有')return '男女版本共用這份檔案，角色統計各算一人';if(v)return '手動指定：'+v+(g.some(x=>kinGenderValue(x)!==kinGenderValue(v))?'（與介紹資料不同，以手動設定為準）':'');return g.length===1?'自動讀取：'+g[0]:g.length>1?'介紹資料有多種性別值，請手動確認':'尚未設定，請選擇性別'}
 function genderOptions(c){const v=genderCanonical(c?.gender);return `<option value="">自動讀取介紹中的性別</option>${GENDER_VALUES.map(g=>`<option value="${g}" ${v===g?'selected':''}>${g==='未知'?'未知／不詳':g}</option>`).join('')}`}
 function genderSelect(c){return fld('性別（親屬推導）',`<select name="gender">${genderOptions(c)}</select>`,esc(genderStatus(c))+'；獨立於模板，手動指定時以此為準。')}
 // The public gender row is a projection of the canonical gender, not another conflicting data source.
@@ -2674,7 +2855,7 @@ function mountAvatarCrop(root,existing){const q=s=>root.querySelector(s),cv=q('[
  cv.addEventListener('keydown',e=>{const step=e.shiftKey?20:5,dirs={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};if(im&&dirs[e.key]){e.preventDefault();move(...dirs[e.key])}});
  root.readAvatar=()=>{if(loading){toast('圖片仍在處理中');return null}if(!changed)return {avatar:original,avatarOriginal:existing?.avatarOriginal||'',avatarCrop:existing?.avatarCrop||null};if(removed)return {avatar:'',avatarOriginal:'',avatarCrop:null};if(!im)return null;if(animatedSource(src))return {avatar:src,avatarOriginal:src,avatarCrop:null};try{const out=document.createElement('canvas');out.width=out.height=800;paint(out);let avatar=out.toDataURL('image/webp',.9);if(!avatar.startsWith('data:image/webp'))avatar=out.toDataURL('image/png');return {avatar,avatarOriginal:src,avatarCrop:{...frame}}}catch(e){toast('無法儲存裁切結果，請重新上傳原圖');return null}};
  initial();return root}
-function extForm(wid,x,fromProfile=false){const el=modal({title:x?'編輯未建檔角色':'新增未建檔角色',body:fld('角色類型',`<select name="kind"><option value="original" ${!x||refKind(x)==='original'?'selected':''}>原創・未建檔</option><option value="nonoriginal" ${x&&refKind(x)==='nonoriginal'?'selected':''}>非原創</option></select>`)+fld('名稱',inp('name',x?.name||''))+genderSelect(x)+fld('作品／角色來源（選填）',inp('source',x?.source||''))+fldD('頭像（選填）',avatarCropField())+creditFields('avatar',{artist:x?.avatarArtist,link:x?.avatarLink}),onOk:f=>{const v=vals(f),name=v.name.trim();if(!need(name,'請填寫角色名稱'))return false;const kind=v.kind==='original'?'original':'nonoriginal';if(externalOf(wid).some(o=>o!==x&&o.name===name&&refKind(o)===kind)){toast('這個世界觀已有同類型、相同名稱的角色');return false}const avatar=f.querySelector('[data-avatar-editor]').readAvatar();if(!avatar)return false;const avCredit=creditRead(f,'avatar');if(!avCredit)return false;const d=x||newExternal(wid,name,kind);Object.assign(d,{name,kind,gender:v.gender||'',source:v.source.trim(),avatarArtist:avCredit.artist,avatarLink:avCredit.link},avatar);save();render();if(!fromProfile)extManager(wid)}});mountAvatarCrop(el.querySelector('[data-avatar-editor]'),x);if(!fromProfile)el.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>extManager(wid)))}
+function extForm(wid,x,fromProfile=false){const el=modal({title:x?'編輯未建檔角色':'新增未建檔角色',body:fld('角色類型',`<select name="kind"><option value="original" ${!x||refKind(x)==='original'?'selected':''}>原創・未建檔</option><option value="nonoriginal" ${x&&refKind(x)==='nonoriginal'?'selected':''}>非原創</option></select>`)+fld('名稱',inp('name',x?.name||''))+genderSelect(x)+fld('作品／角色來源（選填）',inp('source',x?.source||''))+fld('簡單介紹（選填）','<textarea name="brief" rows="4" placeholder="角色身分、個性、與其他人的關係…">'+esc(x?.brief||'')+'</textarea>')+fldD('頭像（選填）',avatarCropField())+creditFields('avatar',{artist:x?.avatarArtist,link:x?.avatarLink}),onOk:f=>{const v=vals(f),name=v.name.trim();if(!need(name,'請填寫角色名稱'))return false;const kind=v.kind==='original'?'original':'nonoriginal';if(externalOf(wid).some(o=>o!==x&&o.name===name&&refKind(o)===kind)){toast('這個世界觀已有同類型、相同名稱的角色');return false}const avatar=f.querySelector('[data-avatar-editor]').readAvatar();if(!avatar)return false;const avCredit=creditRead(f,'avatar');if(!avCredit)return false;const d=x||newExternal(wid,name,kind);Object.assign(d,{name,kind,gender:v.gender||'',source:v.source.trim(),brief:(v.brief||'').trim(),avatarArtist:avCredit.artist,avatarLink:avCredit.link},avatar);save();render();if(!fromProfile)extManager(wid)}});mountAvatarCrop(el.querySelector('[data-avatar-editor]'),x);if(!fromProfile)el.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>extManager(wid)))}
 // Reference profiles share the existing introduction templates but keep independent field values.
 function refProfileForm(c){const p=cleanProfile(c.profile),presets=['別名','性別','年齡','生日','身高','體重','種族','身分／職業','所屬勢力','性格','能力'];
  const move=`<span class="ref-field-moves"><button type="button" class="ib sm" data-ref-move="-1" title="上移欄位" aria-label="上移欄位">↑</button><button type="button" class="ib sm" data-ref-move="1" title="下移欄位" aria-label="下移欄位">↓</button></span>`;
@@ -2755,7 +2936,7 @@ function mediaDialog(kind,onInsert){let uploaded='',reading=false;const label=ki
  el.querySelector('[data-media-file]').addEventListener('change',async e=>{const file=e.target.files[0];uploaded='';if(!file){status.textContent='尚未選擇檔案';return}const ext=file.name.split('.').pop().toLowerCase(),mime=MEDIA_MIME[kind][ext];if(typeof mime!=='string'||!file.size||file.size>MEDIA_LIMIT){status.textContent='檔案格式不支援、檔案為空或超過 20 MB';return}reading=true;submit.disabled=true;status.textContent='讀取檔案中…';try{const b=new Blob([file],{type:mime});uploaded=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});f.elements.url.value='';updateHint();status.textContent=file.name+'（'+(file.size/1048576).toFixed(1)+' MB）'}catch(e){uploaded='';status.textContent='無法讀取檔案'}finally{reading=false;submit.disabled=false}});
 }
 async function wyAddFiles(ed,files){const fs=[...files].filter(f=>/^image\//.test(f.type));if(!fs.length)return false;for(const f of fs){try{const u=await readImg(f,1800);wyInsertBlock(ed,wyImg(u,'',u))}catch(e){toast('有一張圖片讀不出來')}}return true}
-function wyFold(title,body){const d=document.createElement('div');d.className='wf';d.innerHTML=`<div class="wf-h" contenteditable="false">${wyGrip()}<span class="wf-tri" title="收合／展開"></span><input class="wf-t" value="${esc(title||'')}" placeholder="折疊標題（點這裡輸入）"><span class="wy-x" title="移除這個折疊（保留內容）">✕</span></div><div class="wf-b">${body||WY_EMPTY}</div>`;return d}
+function wyFold(title,body){const d=document.createElement('div');d.className='wf';d.innerHTML=`<div class="wf-h" contenteditable="false">${wyGrip()}<span class="wf-tri" title="收合／展開"></span><input class="wf-t" value="${esc(title||'')}" placeholder="折疊標題（點這裡輸入）"><button type="button" class="btn sm wf-copy" title="在下方建立完整副本">複製</button><span class="wy-x" title="移除這個折疊（保留內容）">✕</span></div><div class="wf-b">${body||WY_EMPTY}</div>`;return d}
 const wyTabIn=n=>`<input class="wt-n" value="${esc(n||'')}" placeholder="分頁名稱" size="${wySz(n)}">`;
 const wySz=n=>Math.max(5,[...String(n||'')].reduce((a,ch)=>a+(/[\x00-\xff]/.test(ch)?1:2),0)+1);
 function wyTabs(list){const d=document.createElement('div');d.className='wt';
@@ -2877,6 +3058,10 @@ function wyApply(ed,op){if(op.startsWith('mask-')){wyApplyMask(ed,op.slice(5),wy
 document.addEventListener('click',e=>{const ed=e.target.closest&&e.target.closest('.wy');if(!ed)return;
  if(e.target.closest('.wy-move'))return;
  const wm=e.target.closest('[data-wm-remove]');if(wm){wm.closest('.wy-media').remove();wySync(ed);return}
+ if(e.target.closest('.wf-copy')){e.preventDefault();const orig=e.target.closest('.wf'),dup=orig.cloneNode(true);
+const inputs=orig.querySelectorAll('input,textarea,select');dup.querySelectorAll('input,textarea,select').forEach((v,i)=>{if(v.type!=='file'){v.value=inputs[i].value;v.checked=inputs[i].checked}});
+const title=dup.querySelector('.wf-t');title.defaultValue=title.value=(title.value||'折疊')+'（副本）';dup.querySelectorAll('iframe').forEach(x=>x.remove());
+dup.querySelectorAll('[data-table-active],[data-table-range]').forEach(x=>{x.removeAttribute('data-table-active');x.removeAttribute('data-table-range')});orig.after(dup);wyTail(ed);wySync(ed);dup.scrollIntoView({block:'nearest'});toast('已在下方複製折疊與內容');return}
  const tri=e.target.closest('.wf-tri');if(tri){tri.closest('.wf').classList.toggle('closed');return}
  const x=e.target.closest('.wy-x');if(x&&x.closest('.wimg')){x.closest('.wimg').remove();wySync(ed);return}
  if(x){const blk=x.closest('.wf,.wt');const frag=document.createDocumentFragment();if(blk.classList.contains('wf')){const ti=blk.querySelector('.wf-t');if(ti&&ti.value.trim()){const p=document.createElement('p');p.textContent=ti.value;frag.appendChild(p)}frag.append(...blk.querySelector('.wf-b').childNodes)}else{blk.querySelectorAll(':scope>.wt-p').forEach((p,i)=>{const n=blk.querySelectorAll('.wt-n')[i];if(n&&n.value.trim()){const h=document.createElement('h3');h.textContent=n.value;frag.appendChild(h)}frag.append(...p.childNodes)})}blk.replaceWith(frag);wySync(ed);return}
@@ -4067,16 +4252,19 @@ const ocMore=(()=>{
  const [e,h]=panel('角色身高比較'),people=allPeople(),opts=[['','自訂角色'],...people.map(c=>[c.id,c.name])],items=[],colors=['#b49a67','#8aa9c2','#c394ad','#91b59a','#c99877','#a49ac9','#80b8b6','#c4bb8b'];
  const controls=n('div','','hc-controls'),tools=n('div','','hc-tools'),viewport=n('div','','hc-viewport'),summary=n('div','','hc-summary'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('role','img');svg.setAttribute('aria-label','等比例人體身高比較圖');viewport.append(svg);viewport.setAttribute('tabindex','0');viewport.setAttribute('aria-label','身高比較圖，多人比較可左右捲動');h.classList.add('hc-panel');e.classList.add('oc-hc-dialog');
  const check=n('input');check.type='checkbox';check.checked=true;const checkLabel=n('label','顯示人體部位輔助線');checkLabel.prepend(check);check.onchange=draw;
- const reference=archiveSelect([['auto','最高角色'],['first','第一位角色']],'auto',draw,'輔助線基準');tools.append(b('＋ 新增比較角色',()=>add()),checkLabel,reference);const unit=archiveSelect([['cm','公分'],['m','公尺']],'cm',draw,'顯示單位'),zoom=archiveSelect([['1','全圖'],['2','放大 2 倍'],['4','放大 4 倍']],'1',draw,'縮放');const style=archiveSelect([['detail','穿搭剪影'],['solid','純色剪影']],'detail',draw,'剪影樣式');tools.append(style,unit,zoom,b('儲存比較組合',storeGroup),b('載入組合',loadGroup),b('匯出 SVG',exportSVG));const hint=n('p','多人比較或放大時可在圖內滑動。','hc-scroll-hint note');hint.hidden=true;h.append(viewport,hint,summary,tools,n('p','所有剪影共用地面與公分刻度。可選擇角色、時期、體型及頭身比例；身體部位位置為示意估算。','note'),controls);
+ const reference=archiveSelect([['auto','最高角色'],['first','第一位角色']],'auto',draw,'輔助線基準');tools.append(b('＋ 新增比較角色',()=>add()),checkLabel,reference);const unit=archiveSelect([['cm','公分'],['m','公尺']],'cm',draw,'顯示單位'),zoom=archiveSelect([['1','全圖'],['2','放大 2 倍'],['4','放大 4 倍']],'1',draw,'縮放');const style=archiveSelect([['detail','穿搭剪影'],['solid','純色剪影']],'detail',draw,'剪影樣式');tools.append(style,unit,zoom,b('儲存比較組合',storeGroup),b('載入組合',loadGroup),b('匯出 SVG',exportSVG));const hint=n('p','多人比較或放大時可在圖內滑動。','hc-scroll-hint note');hint.hidden=true;h.append(viewport,hint,summary,tools,n('p','同一角色可加入兩次，在「身高來源／時期」分別選擇男女版本。所有剪影共用地面與公分刻度。可選擇角色、時期、體型及頭身比例；身體部位位置為示意估算。','note'),controls);
  const fmt=v=>Number(v.toFixed(2)).toString();const measure=v=>Number((unit.value==='m'?v/100:v).toFixed(unit.value==='m'?4:2))+' '+unit.value;function move(x,d){const i=items.indexOf(x),j=i+d;if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];for(const p of items)controls.append(p.wrap);draw()}async function storeGroup(){const title=prompt('比較組合名稱');if(!title?.trim())return;const gs=ocLocal('height-groups',[]);gs.unshift({title:title.trim(),rows:items.map(x=>Object.fromEntries(['sel','period','input','name','type','ratio','color','span','build'].map(k=>[k,x[k].value])))});if(await ocPut('height-groups',gs.slice(0,30)))toast('已儲存於本機')}function loadGroup(){const gs=ocLocal('height-groups',[]);if(!gs.length)return toast('尚無本機比較組合');const m=modal({title:'載入比較組合',body:''}),host=m.querySelector('.mb');gs.forEach(g=>host.append(b(g.title,()=>{items.splice(0);controls.replaceChildren();for(const r of g.rows.slice(0,8)){add(r.sel,r.input);const x=items.at(-1);for(const k of ['period','input','name','type','ratio','color','span','build'])if(r[k]!=null)x[k].value=r[k]}draw();m.close()})))}function exportSVG(){const copy=svg.cloneNode(true);copy.setAttribute('xmlns','http://www.w3.org/2000/svg');const vb=svg.viewBox.baseVal;copy.setAttribute('width',vb.width);copy.setAttribute('height',vb.height);copy.style.cssText='color:#e7dcc5';const bg=document.createElementNS(svg.namespaceURI,'rect');bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill','#191817');copy.prepend(bg);const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'})),a=n('a');a.href=url;a.download='OC-height-comparison.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  function parseHeight(value){const s=String(value??'').normalize('NFKC');const matches=[...s.matchAll(/(\d+(?:\.\d+)?)\s*(cm|公分|厘米|m\b|公尺|米)/gi)];if(matches.length){const m=matches[matches.length-1];return Number(m[1])*(/^(m|公尺|米)$/i.test(m[2])?100:1)}return /^\s*\d+(?:\.\d+)?\s*$/.test(s)?Number(s):null}
  function heightOf(c){const f=ocFields(c).find(x=>/身高|height/i.test(String(x.label||x.name||x.k||'')));return parseHeight(f?.value??f?.v??c?.height)}
  function add(id='',manual=''){if(items.length>=8){toast('最多比較 8 位角色');return}const wrap=n('div','','hc-person'),sel=archiveSelect(opts,id,choose,'選擇角色'),period=archiveSelect([['','目前設定']],'',loadPeriod,'人生時期'),input=n('input'),name=n('input'),type=archiveSelect([['neutral','中性'],['male','男性'],['female','女性'],['child','兒童'],['giant','巨人'],['winged','有翼人型'],['beast','四足獸型'],['dragon','龍型']],'neutral',()=>{ratio.value=type.value==='child'?5:7.5;draw()},'人體體型'),ratio=n('input'),color=n('input'),span=n('input'),build=n('input');span.type='number';span.min=0;span.max=30000;span.step='.01';span.placeholder='選填 cm';build.type='number';build.min=.5;build.max=1.8;build.step=.1;build.value=1;input.type='number';input.min=1;input.max=10000;input.step='.01';input.placeholder='身高 cm';name.placeholder='自訂名稱';name.maxLength=80;ratio.type='number';ratio.min=3;ratio.max=12;ratio.step='.1';ratio.value=7.5;color.type='color';color.value=colors[items.length%colors.length];const x={wrap,sel,period,input,name,type,ratio,color,span,build};items.push(x);
- function label(text,el){const l=n('label',text);l.append(el);return l}wrap.append(label('角色',sel),label('自訂顯示名稱',name),label('人生時期',period),label('身高（cm）',input),label('體型',type),label('頭身比',ratio),label('剪影顏色',color),label('翼展（cm）',span),label('體寬倍率',build),b('← 左移',()=>move(x,-1)),b('右移 →',()=>move(x,1)),b('移除',()=>{items.splice(items.indexOf(x),1);wrap.remove();draw()}));controls.append(wrap);for(const a of [input,name,ratio,color,span,build])a.addEventListener('input',draw);
- function choose(){const c=person(sel.value);name.value='';const ps=(S.ocEvolution?.periods||[]).filter(p=>p.person===sel.value);period.replaceChildren();for(const [v,t] of [['','目前設定'],...ps.map(p=>[p.id,p.name+(p.date?' · '+p.date:'')])]){const o=n('option',t);o.value=v;period.append(o)}period.disabled=!ps.length;const gender=String(c?.gender||ocFields(c).find(f=>/性別/.test(f.label||f.name||f.k||''))?.value||'');type.value=/女性|^female$|^女$/i.test(gender)?'female':/男性|^male$|^男$/i.test(gender)?'male':'neutral';ratio.value=7.5;loadPeriod()}
- function loadPeriod(){const c=person(sel.value),p=(S.ocEvolution?.periods||[]).find(p=>p.person===sel.value&&p.id===period.value);const field=p&&Object.entries(p.fields||{}).find(([k])=>/身高|height/i.test(k));const v=p?parseHeight(field?.[1]):heightOf(c);input.value=v>0?v:'';draw()}
+ function label(text,el){const l=n('label',text);l.append(el);return l}wrap.append(label('角色',sel),label('自訂顯示名稱',name),label('身高來源／時期',period),label('身高（cm）',input),label('體型',type),label('頭身比',ratio),label('剪影顏色',color),label('翼展（cm）',span),label('體寬倍率',build),b('← 左移',()=>move(x,-1)),b('右移 →',()=>move(x,1)),b('移除',()=>{items.splice(items.indexOf(x),1);wrap.remove();draw()}));controls.append(wrap);for(const a of [input,name,ratio,color,span,build])a.addEventListener('input',draw);
+ function choose(){const c=person(sel.value);name.value='';const ps=(S.ocEvolution?.periods||[]).filter(p=>p.person===sel.value);period.replaceChildren();for(const [v,t] of [['','目前設定'],...ps.map(p=>[p.id,p.name+(p.date?' · '+p.date:'')])]){const o=n('option',t);o.value=v;period.append(o)}x.heights=readStatures(c);x.heights.forEach((a,i)=>{const o=n('option',a.name+' · '+a.val+' cm');o.value='auto:'+i;period.append(o)});period.disabled=!ps.length&&!x.heights.length;period.options[0].textContent=c?.statCm?'預設身高':x.heights.length>1?'自動判斷／請選版本':'目前設定';const gender=String(c?.gender||ocFields(c).find(f=>/性別/.test(f.label||f.name||f.k||''))?.value||'');type.value=/女性|^female$|^女$/i.test(gender)?'female':/男性|^male$|^男$/i.test(gender)?'male':'neutral';ratio.value=7.5;loadPeriod()}
+ function loadPeriod(){const c=person(sel.value),p=(S.ocEvolution?.periods||[]).find(p=>p.person===sel.value&&p.id===period.value);const field=p&&Object.entries(p.fields||{}).find(([k])=>/身高|height/i.test(k));const picked=period.value.startsWith('auto:')?x.heights[+period.value.slice(5)]:null;
+const m=c?csMeasure(c,'height','latest'):null;const v=picked?.val??(p?parseHeight(field?.[1]):m?.status==='known'?m.value:!x.heights.length?heightOf(c):null);
+if(picked){if(/女/.test(picked.name)&&!/男/.test(picked.name))type.value='female';else if(/男/.test(picked.name)&&!/女/.test(picked.name))type.value='male'}
+input.value=v>0?v:'';input.placeholder=x.heights.length>1?'請選身高來源':'身高 cm';draw()}
  choose();if(manual)input.value=manual;draw()}
- function draw(){svg.replaceChildren();summary.replaceChildren();const valid=items.map((x,i)=>({x,i,h:Number(x.input.value),r:Math.min(12,Math.max(3,Number(x.ratio.value)||7.5)),name:x.name.value.trim()||person(x.sel.value)?.name||'角色 '+(i+1)})).filter(p=>Number.isFinite(p.h)&&p.h>0&&p.h<=10000);if(!valid.length){sizeChart(400,150,0);element('text',{x:200,y:75,'text-anchor':'middle',fill:'currentColor','font-size':16},'請選擇角色或輸入身高');return}const tallest=Math.max(...valid.map(p=>p.h)),step=tallest>500?Math.ceil(tallest/8/50)*50:tallest>250?50:tallest>100?25:10,top=Math.ceil(tallest/step)*step,scale=360/top,ground=405,ref=reference.value==='first'?valid[0]:valid.find(p=>p.h===tallest),slots=valid.map(p=>{const type=p.x.type.value,hh=p.h*scale,body=Math.min(1.8,Math.max(.5,+p.x.build.value||1)),span=type==='winged'?Math.max(hh*.9*body,Math.max(0,Math.min(30000,+p.x.span.value||0))*scale):0;return Math.max(126,hh*(type==='beast'||type==='dragon'?1.65:.46)*body+20,span+24)}),gap=valid.length===2?60:0,width=Math.max(340,62+slots.reduce((a,b)=>a+b,0)+gap+(check.checked?76:12));sizeChart(width,469,valid.length);
+ function draw(){svg.replaceChildren();summary.replaceChildren();const valid=items.map((x,i)=>({x,i,h:Number(x.input.value),r:Math.min(12,Math.max(3,Number(x.ratio.value)||7.5)),name:x.name.value.trim()||(person(x.sel.value)?.name||'角色 '+(i+1))+(x.period.value.startsWith('auto:')?' · '+(x.heights[+x.period.value.slice(5)]?.name.split(' / ').pop()||''):'')})).filter(p=>Number.isFinite(p.h)&&p.h>0&&p.h<=10000);if(!valid.length){sizeChart(400,150,0);element('text',{x:200,y:75,'text-anchor':'middle',fill:'currentColor','font-size':16},'請選擇角色或輸入身高');return}const tallest=Math.max(...valid.map(p=>p.h)),step=tallest>500?Math.ceil(tallest/8/50)*50:tallest>250?50:tallest>100?25:10,top=Math.ceil(tallest/step)*step,scale=360/top,ground=405,ref=reference.value==='first'?valid[0]:valid.find(p=>p.h===tallest),slots=valid.map(p=>{const type=p.x.type.value,hh=p.h*scale,body=Math.min(1.8,Math.max(.5,+p.x.build.value||1)),span=type==='winged'?Math.max(hh*.9*body,Math.max(0,Math.min(30000,+p.x.span.value||0))*scale):0;return Math.max(126,hh*(type==='beast'||type==='dragon'?1.65:.46)*body+20,span+24)}),gap=valid.length===2?60:0,width=Math.max(340,62+slots.reduce((a,b)=>a+b,0)+gap+(check.checked?76:12));sizeChart(width,469,valid.length);
  svg.setAttribute('aria-label',valid.map(p=>p.name+' '+measure(p.h)).join('、'));
  for(let i=0;i<top*5/step;i++){if(i%5)element('path',{d:'M44 '+(ground-i*step*scale/5)+' h6',stroke:'currentColor',opacity:.4})}
  for(let v=0;v<=top;v+=step){const y=ground-v*scale;element('line',{x1:48,x2:width-12,y1:y,y2:y,stroke:'currentColor',opacity:v===0?.65:.16,'stroke-dasharray':v===0?'none':'3 5'});element('text',{x:40,y:y+4,'text-anchor':'end',fill:'currentColor','font-size':11},fmt(unit.value==='m'?v/100:v))}element('text',{x:40,y:18,'text-anchor':'end',fill:'currentColor','font-size':11},unit.value);
