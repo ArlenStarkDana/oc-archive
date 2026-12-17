@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-txssFAmnUqC5h3IZQLnw4rns4H6jZYGPdbuG9sk8LV4=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1Z4+FJRZhLUuk1Spg6XfeoZlDvrZjty6/CwZKtW8DGQ=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -1319,7 +1319,7 @@ main.archive-home-list .wcard .wb>:is(p,.world-media-tags,small,div:not(.cnt)){g
 .ref-brief.excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:620px){.setting-desk .desk-tabs button{font-size:13px;padding:6px 8px}.setting-desk .desk-tabs{gap:2px}.desk-find{grid-template-columns:minmax(0,1fr) 36px 36px}.desk-find input{grid-column:1/-1}.setting-desk .mdbar .wy-color-tools{flex-wrap:wrap}.setting-desk .mdbar{white-space:normal}}
 
-</style></head>
+</style><style>.tl-age{border:1px solid #ad905755;border-radius:10px;padding:12px 16px;margin:14px 0}.tl-age summary{cursor:pointer;font-weight:600;letter-spacing:.05em}.tl-age>div:not(.checks){display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.tl-age select,.tl-age input:not([type=checkbox]){flex:1 1 170px;min-width:0;max-width:100%;padding:9px;border:1px solid #ac935677;border-radius:6px;background:#191816;color:#f3e5cc}.tl-age output{font-weight:600;flex:1 1 140px}.tl-age .checks{max-height:240px;overflow:auto}.tl-age p{margin:9px 0 3px}</style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
 <script id="oc-data" type="application/json"></script>
@@ -1613,6 +1613,9 @@ function saveStatusView(){
  if(ocAux.errors.size)return {text:savedRaw!==null?'本機已存・備份未存':'備份未存',kind:'error',title:'有草稿或輔助資料未寫入。可下載備份或重試。'};
  if(historyWriteDeferred)return {text:'本機已存・歷史待存',kind:'dirty',title:'歷史版本尚未完整寫入。請下載歷史備份。'};
  if(savedRaw===null||saveStatus==='尚未儲存')return {text:'尚未儲存',kind:'dirty',title:'尚無已確認的本機儲存紀錄'};
+ if(GH.cfg&&BUSY)return {text:'上傳核對中…',kind:'pending',title:'請保持頁面開啟'};
+ if(GH.cfg&&syncNote)return {text:'上傳未確認',kind:'error',title:syncNote};
+ if(syncReady())return {text:'GitHub 已核對',kind:'success',title:syncProof.time+' · '+syncProof.sha.slice(0,8)+' · 公開網站可能尚在部署'};
  if(GH.cfg&&DIRTY)return {text:'本機已存・待上傳',kind:'dirty',title:'本機資料已保存，請使用「上傳變更」更新 GitHub。'};
  return {text:'本機已存',kind:'success',title:'正式資料已保存在此瀏覽器。'};
 }
@@ -1698,7 +1701,7 @@ if(storageChannel)storageChannel.onmessage=e=>{if(e.data?.tab!==tabId)checkOther
 function blockSave(raw){saveBlocked=true;stashConflict(raw);statusSave('儲存衝突／失敗・請匯出');toast('正式資料未保存：'+(stateWriteError||'版本衝突或本機寫入失敗')+'。請先匯出本頁備份，勿重新載入。')}
 function queueState(raw,{dirty=DIRTY,base=baseSha,label='編輯資料',history=true,custom=null}={}){savePending++;statusSave('儲存中…');const task=saveQueue.then(async()=>{if(saveBlocked){stashConflict(raw);return false}const h=custom||((history&&savedRaw!==raw)?archiveHistory(savedRaw,label):historyState);const rev=tabId+uid();const ok=await atomicState(savedRaw,raw,dirty,base,h,savedRevision,rev);if(!ok){blockSave(raw);return false}savedRaw=raw;savedRevision=rev;baseSha=base;historyState=h;notifyOtherTabs();return true}).catch(()=>{blockSave(raw);return false});saveQueue=task.finally(()=>{savePending--;if(!savePending&&!saveBlocked)statusSave('已儲存')});return task}
 function save(){optIndexCache=null;if(PUB)return Promise.resolve(false);syncTreeSnapshots();if(GH.cfg){DIRTY=true;const b=$('[data-act=push]',app);if(b){b.classList.add('pri');b.setAttribute('aria-label','上傳變更');b.lastElementChild.textContent='上傳變更'}}return queueState(JSON.stringify(S))}
-window.addEventListener('beforeunload',e=>{if(inlineSavePending||savePending||saveBlocked||ocAux.outstanding()||document.querySelector('.ov[data-unsaved]')){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(BUSY||inlineSavePending||savePending||saveBlocked||ocAux.outstanding()||document.querySelector('.ov[data-unsaved]')){e.preventDefault();e.returnValue=''}});
 window.addEventListener('pagehide',()=>{flushInlineSave();ocAux.flush();if(savePending||saveBlocked){try{const raw=JSON.stringify(S);sessionStorage.setItem('oc-conflict-draft',raw)}catch(e){}}});
 async function historyAction(dir){if(PUB||BUSY||saveBlocked)return;await flushInlineSave();await saveQueue;if(saveBlocked)return;historyLastAt=0;const from=dir==='undo'?'undo':'redo',to=dir==='undo'?'redo':'undo',h={undo:historyState.undo.slice(),redo:historyState.redo.slice()},entry=h[from].pop();if(!entry){toast('沒有可'+(dir==='undo'?'復原':'重做')+'的版本');return}h[to].push({raw:JSON.stringify(S),label:entry.label,at:new Date().toISOString()});const next=norm(JSON.parse(entry.raw));if(await queueState(JSON.stringify(next),{dirty:!!GH.cfg||DIRTY,custom:historyTrim(h)})){S=next;DIRTY=!!GH.cfg||DIRTY;applyLook();R=parse(location.hash);render();toast(dir==='undo'?'已復原':'已重做')}}
 function historyDialog(){if(PUB)return;modal({title:'本機歷史版本',body:`<p class="note">最近 ${HISTORY_MAX} 個版本（受儲存容量限制），依序復原或重做。還原後需重新上傳才會更新 GitHub。</p><div class="row"><button type="button" class="btn" data-hist="undo">復原 (${historyState.undo.length})</button><button type="button" class="btn" data-hist="redo">重做 (${historyState.redo.length})</button></div><div class="note">${historyState.undo.slice().reverse().map(x=>esc(new Date(x.at).toLocaleString()+' · '+x.label)).join('<br>')}</div><p class="note">若發生衝突，請先匯出目前頁面備份。</p><button type="button" class="btn" data-draft-export>匯出最近衝突／離頁草稿</button>`}).addEventListener('click',async e=>{const b=e.target.closest('[data-hist]');if(b){b.closest('.ov').close();historyAction(b.dataset.hist)}if(e.target.closest('[data-draft-export]')){let raw;try{raw=sessionStorage.getItem('oc-conflict-draft')||await DB.get('conflict:'+(await DB.get('conflict-last')||localStorage.getItem('oc-conflict-last')))}catch(e){}if(raw)exportBox('oc-recovery.json',raw,'application/json','復原草稿');else toast('沒有已保存的衝突草稿')}})}
@@ -2018,7 +2021,7 @@ function topbar(){let cr='';const sep='<span>/</span>';
  if(R.v==='settings')cr=sep+'<a href="#settings">設定</a>';
  if(R.v==='characterstats')cr=sep+'<a href="#characterstats">角色統計</a>';
  if(R.v==='abilities'||R.v==='ability')cr=sep+'<a href="#abilities">共用能力庫</a>'+(R.v==='ability'?sep+`<a href="#ability-${esc(R.id)}">${esc(abilityById(R.id).name)}</a>`:'');
- return `<header class="top"><a class="brand" href="#"><i></i>${lbl('site:title',S.site.title)}</a><nav class="crumbs" aria-label="位置">${cr}</nav><div class="tools">${PUB?'':`${saveStatusHTML()}<button class="btn sm" data-act="history" title="復原與重做">歷史版本</button>${EDIT?imageViewToolbar():''}${GH.cfg?`<button class="btn sm ${DIRTY?'pri':''}" data-act="push" aria-label="${DIRTY?'上傳變更':'已同步'}" title="${DIRTY?'把修改上傳到 GitHub，大約一分鐘後網站更新':'所有修改都已上傳'}">${ic('cloud')}<span>${DIRTY?'上傳變更':'已同步'}</span></button>`:''}<button class="btn sm ${EDIT&&!GH.cfg?'pri':''}" data-act="toggleEdit" aria-label="${EDIT?'預覽':'編輯'}" title="${EDIT?'切換成訪客看到的樣子':'開啟編輯'}">${ic(EDIT?'eye':'edit')}<span>${EDIT?'預覽':'編輯'}</span></button><button class="btn sm" data-act="recycle" aria-label="回收桶" title="資源回收桶">${ic('trash')}<span>回收桶</span></button><a class="ib" href="#settings" aria-label="設定" title="設定">${ic('gear')}</a>`}</div></header>`}
+ return `<header class="top"><a class="brand" href="#"><i></i>${lbl('site:title',S.site.title)}</a><nav class="crumbs" aria-label="位置">${cr}</nav><div class="tools">${PUB?'':`${saveStatusHTML()}<button class="btn sm" data-act="history" title="復原與重做">歷史版本</button>${EDIT?imageViewToolbar():''}${GH.cfg?`<button class="btn sm ${DIRTY?'pri':''}" data-act="push" aria-label="${DIRTY?'上傳變更':syncReady()?'已核對':'上傳變更'}" title="${DIRTY?'把修改上傳到 GitHub，大約一分鐘後網站更新':'上傳至 GitHub'}">${ic('cloud')}<span>${DIRTY?'上傳變更':syncReady()?'已核對':'上傳變更'}</span></button>`:''}<button class="btn sm ${EDIT&&!GH.cfg?'pri':''}" data-act="toggleEdit" aria-label="${EDIT?'預覽':'編輯'}" title="${EDIT?'切換成訪客看到的樣子':'開啟編輯'}">${ic(EDIT?'eye':'edit')}<span>${EDIT?'預覽':'編輯'}</span></button><button class="btn sm" data-act="recycle" aria-label="回收桶" title="資源回收桶">${ic('trash')}<span>回收桶</span></button><a class="ib" href="#settings" aria-label="設定" title="設定">${ic('gear')}</a>`}</div></header>`}
 function footer(){const f=L('footer')||`© ${new Date().getFullYear()} ${S.site.title}`;return `<footer class="foot"><span>${esc(f)}</span>${PUB?`<button class="lk" data-act="manage">網站管理</button>`:`<span>${GH.cfg?`已連線 GitHub：${esc(GH.cfg.owner)}/${esc(GH.cfg.repo)}`:storeOK?`<span data-local-footer>${esc(saveStatusView().text)}</span>`:'無法儲存至本機，請匯出備份。'}</span>`}</footer>`}
 
 /* ---------- home ---------- */
@@ -2067,15 +2070,78 @@ function wAbout(w){const has=w.desc||worldSections(w).length;
  ${w.desc?`<div class="prose lead">${fmt(w.desc)}</div>`:''}${!has?empty('尚無世界設定。'):''}
  ${worldSectionList(w)}`}
 const timelineRoleOpen=new Set();
-function timeline(w,cid,t){const line=!cid&&studioWorldLine(w);if(line)w={...w,events:w.events.filter(e=>ocContinue.eventAllowed(w,e,line))};const cs=[...charsOf(w.id),...externalOf(w.id)].filter(c=>!line||studioLineAllowed(w,c.id));let f=cid||evF;if(!cid&&f!=='all'&&!cs.some(c=>c.id===f))f='all';
+function tlDate(v){
+ const s=String(v??'').normalize('NFKC').replace(/\s/g,'').replace(/^(西元|公元)(?!前)/,'');
+ const m=/^([^\d+\-./~至到]*?(?:曆|歷|紀元|皇紀|元年|時代|前|紀|代|AD|BC))?(\d{1,7})(?:年(?:([春夏秋冬])季?|(\d{1,2})月(?:(\d{1,2})[日號]?)?)?|[./-](\d{1,2})(?:[./-](\d{1,2}))?)?$/i.exec(s);
+ if(!m)return null;
+ const era=m[1]||'',y=+m[2],mo=+(m[4]||m[6]||0),d=+(m[5]||m[7]||0);
+ if((m[4]||m[6])&&(!mo||mo>12)||(m[5]||m[7])&&(!d||d>[0,31,era||y%4===0&&(y%100!==0||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][mo]))return null;
+ const bc=/^(西元前|公元前|前|BC)$/i.test(era);
+ return {era:bc||/^AD$/i.test(era)?'':era,y:bc?1-y:y,mo,d,raw:String(v)}
+}
+function tlYears(b,a){
+ if(!b||!a||b.era!==a.era)return '';
+ let y=a.y-b.y;
+ if(y<0)return '尚未出生';
+ if(a.mo&&b.mo&&(a.mo!==b.mo||a.d&&b.d)){
+ if(a.mo<b.mo||a.mo===b.mo&&a.d<b.d)y--;
+ return y<0?'尚未出生':y+' 歲'
+ }
+ return '約 '+y+' 歲'
+}
+function tlBirths(w){
+ const map=new Map();
+ function put(id,date,rank,event){
+ const b=tlDate(date),prev=map.get(id);
+ if(!id||!b||prev&&prev.rank>rank)return;
+ if(prev&&prev.rank===rank){
+ if(prev.conflict||prev.era!==b.era||prev.y!==b.y||prev.mo&&b.mo&&prev.mo!==b.mo||prev.d&&b.d&&prev.d!==b.d){map.set(id,{rank,conflict:true});return}
+ if(prev.mo&&!b.mo||prev.d&&!b.d)return
+ }
+ map.set(id,{...b,rank,event})
+ }
+ for(const e of w.events){
+ for(const id of e.chars||[]){
+ if(Array.isArray(e.birthIds)){if(e.birthIds.includes(id))put(id,e.date,3,e.id);continue}
+ const t=String(e.title).replace(/[・·：:，,。\s]/g,''),name=String(person(id)?.name||'').replace(/[・·：:，,。\s]/g,'');
+ if(['出生','誕生'].some(k=>t===name+k||t===k+name||e.chars.length===1&&t===k))put(id,e.date,1,e.id)
+ }}
+ for(const tree of familyTrees(w))for(const m of tree.members||[]){
+ const e=w.events.find(x=>x.id===m.eventRefs?.birth);
+ put(m.personId,e?.date||m.birth,2,e?.id)
+ }
+ return map
+}
+function tlMark(map,e,c){
+ const b=map.get(c.id);if(!b||b.conflict)return '';
+ const label=b.event===e.id?'出生 · 0 歲':tlYears(b,tlDate(e.date));
+ return label?' · '+label:''
+}
+function tlQuery(cs,f,births){
+ if(!cs.length)return '';
+ const opts=cs.map(c=>{const b=births.get(c.id);return '<option value="'+esc(b?.raw||'')+'" data-conflict="'+(b?.conflict?'1':'0')+'" '+(c.id===f?'selected':'')+'>'+esc(personLabel(c))+'</option>'}).join('');
+ return '<details class="tl-age"><summary>查詢角色年齡</summary><div><select aria-label="查詢角色">'+opts+'</select><input aria-label="查詢年份或日期" placeholder="年份或日期，如 2026/08/25"><output aria-live="polite">輸入想查的年份或日期</output></div><p class="note">日期不完整時以年份差估算。自訂紀年請使用相同曆名，例如霧港曆 318 年。</p></details>'
+}
+function tlLookup(ev){
+ const box=ev.target.closest?.('.tl-age');if(!box)return;
+ const opt=box.querySelector('select').selectedOptions[0],date=box.querySelector('input').value,b=tlDate(opt.value),a=tlDate(date);
+ box.querySelector('output').textContent=opt.dataset.conflict==='1'?'出生日期不一致，請檢查出生事件':!b?'未找到可辨識的出生日期':!date?'出生於 '+b.raw:!a?'請輸入有效年份或日期':tlYears(b,a)||'請使用與出生日期相同的紀年'
+}
+document.addEventListener('input',tlLookup);
+document.addEventListener('change',tlLookup);
+function tlBirthField(w,e,cs){
+ const map=tlBirths(w);
+ return '<details class="tl-age"><summary>出生角色（選填）</summary><p class="note">只勾選在這一天出生的人，儲存時會自動加入相關角色。可複選，請在時間欄填寫出生年或完整日期。</p>'+eventChecks(cs,e?.birthIds||cs.filter(c=>e&&map.get(c.id)?.event===e.id).map(c=>c.id)).replaceAll('name="chars"','name="birthIds"')+'</details>'
+}
+function timeline(w,cid,t){const births=tlBirths(w);const line=!cid&&studioWorldLine(w);if(line)w={...w,events:w.events.filter(e=>ocContinue.eventAllowed(w,e,line))};const cs=[...charsOf(w.id),...externalOf(w.id)].filter(c=>!line||studioLineAllowed(w,c.id));let f=cid||evF;if(!cid&&f!=='all'&&!cs.some(c=>c.id===f))f='all';
  const tag=currentEventTag(w,cid),tags=eventTagsOf(w),base=f==='all'?w.events:w.events.filter(e=>e.chars.includes(f)),evs=tag?base.filter(e=>(e.tags||[]).includes(tag)):base;
  const roleOpen=timelineRoleOpen.has(w.id),roleLabel=f==='all'?'全部角色':(cs.some(c=>c.id===f)?personLabel(cs.find(c=>c.id===f)):'全部角色');
  const filt=cid||!cs.length?'':`<div class="tl-role-filter${roleOpen?' is-open':''}"><div class="tl-filter-label">依角色篩選</div><button type="button" class="tl-role-toggle" data-act="evRoleToggle" data-w="${esc(w.id)}" aria-expanded="${roleOpen}" aria-controls="tl-role-${esc(w.id)}"><b>依角色篩選</b><span class="tl-role-current">${esc(roleLabel)}</span><span class="tl-role-arrow" aria-hidden="true">⌄</span></button><div class="fchips" id="tl-role-${esc(w.id)}" role="group" aria-label="篩選角色">${[['all','全部角色'],...cs.map(c=>[c.id,personLabel(c)])].map(([k,l])=>`<button type="button" class="${k===f?'on':''}" aria-pressed="${k===f}" data-act="evF" data-id="${esc(k)}">${esc(l)}</button>`).join('')}</div></div>`;
  const tagBtn=(k,l)=>`<button type="button" class="${k===tag?'on':''}" aria-pressed="${k===tag}" data-act="evTagF" data-w="${esc(w.id)}" data-c="${esc(cid||'')}" data-tag="${esc(k)}">${esc(l)}</button>`;
  const tf=tags.length?`<div><div class="tl-filter-label">依事件標籤篩選</div><div class="fchips" role="group" aria-label="篩選事件標籤">${tagBtn('','全部標籤')}${tags.map(k=>tagBtn(k,'#'+k)).join('')}</div></div>`:'';
  const h=t?ed('tab:'+cid+':'+t.id,t.name):ed(worldPageKey(w,'timeline'),worldPageName(w,'timeline'));
- return `<div class="sec-h"><h2>${h}</h2>${E(`<div class="row">${extBtn(w.id)}<button type="button" class="btn" data-act="evTagMgr" data-w="${esc(w.id)}">標籤管理</button><button class="btn pri" data-act="addEv" data-p="${w.id}" data-c="${cid||''}">${ic('plus')}新增事件</button></div>`)}</div>${cid?`<p class="note">來自「${esc(w.name)}」的時間線，只顯示和這個角色有關的事件。</p>`:''}${filt||tf?`<div class="tl-filters">${filt}${tf}</div>`:''}
- ${evs.length?`<ol class="tl" data-sort="Ev" data-p="${w.id}">${evs.map(e=>`<li class="ev" data-sid="${e.id}"><span class="dot"></span><div class="dt">${esc(e.date)}</div><div class="bd"><div class="eh"><h3>${esc(e.title)}</h3>${E(ctl('Ev',w.id,e.id))}</div>${e.desc?`<div class="prose">${fmt(e.desc)}</div>`:''}${chipsOf(e.chars.map(person).filter(Boolean))}${familyEventBack(w,e)}${(e.tags||[]).length?`<div class="tl-tags">${tags.filter(k=>e.tags.includes(k)).map(k=>`<button type="button" class="tl-tag${k===tag?' on':''}" data-act="evTagF" data-w="${esc(w.id)}" data-c="${esc(cid||'')}" data-tag="${esc(k)}">#${esc(k)}</button>`).join('')}</div>`:''}</div></li>`).join('')}</ol>`:empty(tag||(!cid&&f!=='all')?'找不到符合條件的事件。':cid?'這個角色還沒有相關事件。':'還沒有事件。')}`}
+ return `<div class="sec-h"><h2>${h}</h2>${E(`<div class="row">${extBtn(w.id)}<button type="button" class="btn" data-act="evTagMgr" data-w="${esc(w.id)}">標籤管理</button><button class="btn pri" data-act="addEv" data-p="${w.id}" data-c="${cid||''}">${ic('plus')}新增事件</button></div>`)}</div>${cid?`<p class="note">來自「${esc(w.name)}」的時間線，只顯示和這個角色有關的事件。</p>`:''}${tlQuery(cid?cs.filter(c=>c.id===cid):cs,f,births)}${filt||tf?`<div class="tl-filters">${filt}${tf}</div>`:''}
+ ${evs.length?`<ol class="tl" data-sort="Ev" data-p="${w.id}">${evs.map(e=>`<li class="ev" data-sid="${e.id}"><span class="dot"></span><div class="dt">${esc(e.date)}</div><div class="bd"><div class="eh"><h3>${esc(e.title)}</h3>${E(ctl('Ev',w.id,e.id))}</div>${e.desc?`<div class="prose">${fmt(e.desc)}</div>`:''}${chipsOf(e.chars.map(person).filter(Boolean).map(c=>({...c,name:c.name+tlMark(births,e,c)})))}${familyEventBack(w,e)}${(e.tags||[]).length?`<div class="tl-tags">${tags.filter(k=>e.tags.includes(k)).map(k=>`<button type="button" class="tl-tag${k===tag?' on':''}" data-act="evTagF" data-w="${esc(w.id)}" data-c="${esc(cid||'')}" data-tag="${esc(k)}">#${esc(k)}</button>`).join('')}</div>`:''}</div></li>`).join('')}</ol>`:empty(tag||(!cid&&f!=='all')?'找不到符合條件的事件。':cid?'這個角色還沒有相關事件。':'還沒有事件。')}`}
 const chipsOf=list=>list.length?`<div class="chips">${list.map(c=>isExternal(c)?`<a class="chip ext-chip" href="${profileLink(c)}" title="${esc(c.source||refTag(c))}"><span class="a">${pic(c.avatar,c.name)}</span>${esc(c.name)} <small class="ext-tag">${refTag(c)}</small></a>`:`<a class="chip" href="#c-${c.id}"><span class="a">${pic(c.avatar,c.name)}</span>${esc(c.name)}</a>`).join('')}</div>`:'';
 function wGraph(w,cs){const hidden=hideNonOriginal(w.id),visible=c=>studioLineAllowed(w,c.id)&&(!hidden||!isExternal(c)||refKind(c)==='original'),nodes=[...cs.filter(c=>studioLineAllowed(w,c.id)),...externalOf(w.id).filter(visible)],ids=new Set(nodes.map(c=>c.id)),edges=[];
  const local=[...nodes],localIds=new Set(ids);const include=x=>{if(x&&visible(x)&&!ids.has(x.id)){nodes.push(x);ids.add(x.id)}};
@@ -2704,8 +2770,8 @@ function evForm(wid,eid,cid){const w=W(wid),e=eid?w.events.find(x=>x.id===eid):n
  const selectedTags=e?e.tags||[]:[currentEventTag(w,cid)].filter(Boolean);
  const tagField=fldD('事件標籤（選填）',`<div class="tl-tag-checks">${eventTagsOf(w).map(k=>`<label class="ck"><input type="checkbox" name="eventTags" value="${esc(k)}" ${selectedTags.includes(k)?'checked':''}>#${esc(k)}</label>`).join('')||'<p class="note">尚未建立標籤，可直接在下方新增。</p>'}</div>`)+fld('新增自訂標籤',`<textarea name="newTags" rows="2" placeholder="每行一個標籤，例如：家族紀事"></textarea>`,'可同時選取既有標籤及新增多個標籤。');
  const pos=e?'':fld('放在',`<select name="pos"><option value="end">最後面</option><option value="start">最前面</option>${w.events.map(x=>`<option value="${x.id}">「${esc(x.title)}」之後</option>`).join('')}</select>`,'之後也可以直接拖曳調整順序');
- modal({title:e?'編輯事件':'新增事件',body:fld('時間',inp('date',e?.date||'','例如：霧港曆 318 年冬、高中二年級'))+fld('事件',inp('title',e?.title||''))+fld('說明',ta('desc',e?.desc||'',4))+tagField+fldD('相關角色（OC）',cs.length?eventChecks(cs,sel):'<p class="note">目前沒有 OC 角色。</p>')+fldD('相關角色（原創・未建檔）',xs.some(x=>refKind(x)==='original')?eventChecks(xs.filter(x=>refKind(x)==='original'),sel):'<p class="note">目前沒有未建檔原創角色。</p>')+fldD('相關角色（非原創）',xs.some(x=>refKind(x)==='nonoriginal')?eventChecks(xs.filter(x=>refKind(x)==='nonoriginal'),sel):'<p class="note">目前沒有已建立的非原創角色。</p>')+fld('直接新增未建檔原創角色',`<textarea name="newOriginal" rows="3" placeholder="每行填寫一個角色名稱"></textarea>`,'只建立引用，不建立角色單。')+fld('直接新增非原創角色',`<textarea name="newExternal" rows="3" placeholder="每行填寫一個角色名稱"></textarea>`,'同世界觀、同類型、同名角色會自動沿用。')+pos,
- onOk:f=>{const v=vals(f);if(!need(v.title,'請填寫事件名稱'))return false;const chars=[...new Set([...$$('input[name=chars]:checked',f).map(x=>x.value),...v.newOriginal.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(n=>newExternal(wid,n,'original').id),...v.newExternal.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(n=>newExternal(wid,n).id)])];const tags=cleanEventTags([...$$('input[name=eventTags]:checked',f).map(x=>x.value),...v.newTags.split(/\r?\n/)]);w.eventTags=cleanEventTags([...eventTagsOf(w),...tags]);const d={date:v.date.trim(),title:v.title.trim(),desc:v.desc,chars,tags};
+ modal({title:e?'編輯事件':'新增事件',body:fld('時間',inp('date',e?.date||'','例如：霧港曆 318 年冬、高中二年級'))+fld('事件',inp('title',e?.title||''))+fld('說明',ta('desc',e?.desc||'',4))+tlBirthField(w,e,[...cs,...xs])+tagField+fldD('相關角色（OC）',cs.length?eventChecks(cs,sel):'<p class="note">目前沒有 OC 角色。</p>')+fldD('相關角色（原創・未建檔）',xs.some(x=>refKind(x)==='original')?eventChecks(xs.filter(x=>refKind(x)==='original'),sel):'<p class="note">目前沒有未建檔原創角色。</p>')+fldD('相關角色（非原創）',xs.some(x=>refKind(x)==='nonoriginal')?eventChecks(xs.filter(x=>refKind(x)==='nonoriginal'),sel):'<p class="note">目前沒有已建立的非原創角色。</p>')+fld('直接新增未建檔原創角色',`<textarea name="newOriginal" rows="3" placeholder="每行填寫一個角色名稱"></textarea>`,'只建立引用，不建立角色單。')+fld('直接新增非原創角色',`<textarea name="newExternal" rows="3" placeholder="每行填寫一個角色名稱"></textarea>`,'同世界觀、同類型、同名角色會自動沿用。')+pos,
+ onOk:f=>{const v=vals(f);if(!need(v.title,'請填寫事件名稱'))return false;const birthIds=$$('input[name=birthIds]:checked',f).map(x=>x.value);if(birthIds.length&&!tlDate(v.date)){toast('請填寫出生年份或日期，例如 2000/08/25');return false}const chars=[...new Set([...birthIds,...$$('input[name=chars]:checked',f).map(x=>x.value),...v.newOriginal.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(n=>newExternal(wid,n,'original').id),...v.newExternal.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(n=>newExternal(wid,n).id)])];const tags=cleanEventTags([...$$('input[name=eventTags]:checked',f).map(x=>x.value),...v.newTags.split(/\r?\n/)]);w.eventTags=cleanEventTags([...eventTagsOf(w),...tags]);const d={date:v.date.trim(),title:v.title.trim(),desc:v.desc,chars,tags};if(birthIds.length||e&&(e.birthIds||tlBirths(w).size&&[...tlBirths(w).values()].some(b=>b.event===e.id)))d.birthIds=birthIds;
   if(e)Object.assign(e,d);else{const x={id:uid(),...d};if(v.pos==='start')w.events.unshift(x);else{const i=w.events.findIndex(y=>y.id===v.pos);i<0?w.events.push(x):w.events.splice(i+1,0,x)}}save();render()}})}
 function eventTagManager(w){const row=(k='')=>`<div class="tl-tag-row" data-old-tag="${esc(k)}" data-sid="${uid()}">${grip()}<input aria-label="標籤名稱" value="${esc(k)}" placeholder="輸入標籤名稱"><div class="tag-order-ctl"><button type="button" class="btn sm" data-tag-up aria-label="向上移動" title="向上移動">↑</button><button type="button" class="btn sm" data-tag-down aria-label="向下移動" title="向下移動">↓</button><button type="button" class="btn sm" data-remove-tag>移除</button></div></div>`;
  const el=modal({title:'事件標籤管理',body:`<p class="note">${esc(w.name)}的專用標籤。拖曳左側把手或使用上下箭頭調整排列。更名會同步更新所有事件；移除只會移除標籤，不會刪除事件。按儲存才會生效。</p><div data-tag-rows data-sort="EventTagDraft">${eventTagsOf(w).map(row).join('')}</div><button type="button" class="btn" data-add-tag>${ic('plus')}新增標籤</button>`,onOk:f=>{const rows=$$('.tl-tag-row',f),pairs=rows.map(r=>[r.dataset.oldTag,r.querySelector('input').value.trim()]);if(pairs.some(p=>!p[1])){toast('請填寫標籤名稱或移除空白列');return false}const names=pairs.map(p=>p[1]);if(new Set(names).size!==names.length){toast('標籤名稱不能重複');return false}const changes=new Map(pairs.filter(p=>p[0]));const removed=eventTagsOf(w).filter(k=>!changes.has(k));const rbBefore=removed.length?rbClone(S):null;w.events.forEach(e=>{e.tags=cleanEventTags((e.tags||[]).map(k=>changes.get(k)))});w.eventTags=names;for(const [key,value] of tagFilters){if(JSON.parse(key)[0]===w.id)tagFilters.set(key,changes.get(value)||'')}if(rbBefore)rbRecord('移除事件標籤：'+removed.join('、'),rbBefore);save();render()}});
@@ -3626,19 +3692,80 @@ function ghMsg(st,m){if(st===401)return '權杖無效或已過期，請重新產
 const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\s/g,'')),ch=>ch.charCodeAt(0)));
 const b64enc=str=>{const by=new TextEncoder().encode(str);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)};
 async function hashHex(str){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(h)].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return uid()+uid()}}
-async function ghLoad(cfg){try{const j=await GH.api('/contents/data.json?ref='+encodeURIComponent((cfg||GH.cfg).branch),{cache:'no-store'},cfg);let txt;if(j.content)txt=b64dec(j.content);else{const r=await fetch(j.download_url+'?t='+Date.now());txt=await r.text()}const data=JSON.parse(txt);if(!validBackup(data))throw Error("GitHub 的 data.json 格式不符合 OC 檔案館，已停止載入");return{data,sha:j.sha}}catch(e){if(e.status===404)return{data:null,sha:null};throw e}}
+let syncNote='',syncProof=null,awaitingProof=null;
+const syncPause=ms=>new Promise(r=>setTimeout(r,ms));
+const syncTransient=e=>[0,408,502,503,504,500].includes(e.status)||e.name==='AbortError'||e.name==='TimeoutError'||e instanceof TypeError;
+const firstApi=GH.api.bind(GH);
+GH.api=async function(path,opt={},cfg){
+ const dest=cfg||this.cfg,read=!opt.method||opt.method==='GET';
+ for(let i=0;;i++){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),120000);
+ try{return await firstApi(path,{...opt,cache:'no-store',signal:controller.signal},dest)}
+ catch(e){if(!read||i>=2||!syncTransient(e))throw e}
+ finally{clearTimeout(timer)}
+ await syncPause(700*(i+1))
+ }};
+function syncStamp(c=GH.cfg){return JSON.stringify([c.owner,c.repo,c.branch])}
+function syncReadOK(sha){
+ syncProof={sha,repo:syncStamp(),time:new Date().toLocaleTimeString('zh-TW',{hour12:false})};syncNote=''
+}
+function syncReady(){return GH.cfg&&syncProof&&syncProof.repo===syncStamp()&&syncProof.sha===baseSha&&!DIRTY&&!syncNote}
+async function ghLoad(cfg,ref){
+ const c=cfg||GH.cfg;let j;
+ try{j=await GH.api('/contents/data.json?ref='+encodeURIComponent(ref||c.branch),{},c)}
+ catch(e){if(e.status===404)return {data:null,sha:null};throw e}
+ if(!j.sha)throw Error('GitHub 未回傳資料版本');
+ let txt;
+ if(j.content)txt=b64dec(j.content);
+ else{
+ const blob=await GH.api('/git/blobs/'+encodeURIComponent(j.sha),{},c);
+ if(blob.sha!==j.sha||blob.encoding!=='base64'||!blob.content)throw Error('無法確認大型資料檔的版本');
+ txt=b64dec(blob.content)
+ }
+ const data=JSON.parse(txt);
+ if(!validBackup(data))throw Error('GitHub 資料格式有誤，已停止載入');
+ return {data,sha:j.sha}
+}
+async function syncVerify(c,cm,expected,data,pg){
+ pg('正在核對 GitHub 分支與資料內容…');
+ for(let i=0;i<4;i++){
+ if(i)await syncPause(800*i);
+ const head=await GH.api('/git/ref/heads/'+encodeURIComponent(c.branch),{},c);
+ if(head.object.sha!==cm.sha)continue;
+ const file=await ghLoad(c,cm.sha);
+ if(file.sha===expected&&JSON.stringify(file.data)===JSON.stringify(data))return;
+ if(file.sha)throw Error('遠端資料與送出內容不一致，已保留本機修改')
+ }
+ throw Error('未能確認分支已更新，請稍後再試')
+}
+async function syncFinish(job){
+ const {snapshot,rep,newBase,images,media,c}=job;
+ if(GH.cfg!==c)throw Error('連線設定已變更，請核對專案');
+ await flushInlineSave();await saveQueue;
+ if(saveBlocked)throw Error('遠端已核對，本機儲存失敗，請先匯出備份');
+ const now=JSON.stringify(S),next=JSON.parse(JSON.stringify(S,rep));delete next.sample;
+ let changed=now!==snapshot;
+ if(!await queueState(JSON.stringify(next),{dirty:changed,base:newBase,history:false}))throw Error('遠端已核對，本機寫入失敗，請先匯出備份');
+ if(JSON.stringify(S)===now)S=next;
+ else{
+ changed=true;DIRTY=true;
+ if(!await queueState(JSON.stringify(S),{dirty:true,base:newBase,history:false}))throw Error('最新修改未能寫入本機，請先匯出備份')
+ }
+ DIRTY=changed;syncReadOK(newBase);awaitingProof=null;
+ return {images,media,changed}
+}
 function mkThumb(u,max){return new Promise(res=>{const im=new Image();im.onerror=()=>res(null);im.onload=()=>{try{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);const d=cv.toDataURL('image/jpeg',.72);res(d.split(',')[1]||null)}catch(e){res(null)}};im.src=u})}
 const EMB=/!\[[^\]]*\]\((data:image\/[^)\s]+)\)/g;
 function collectImgs(o,set){if(Array.isArray(o))o.forEach(v=>typeof v==='string'?(v.startsWith('data:image/')?set.add(v):v.includes('](data:image/')&&[...v.matchAll(EMB)].forEach(m=>set.add(m[1]))):(v&&typeof v==='object'&&collectImgs(v,set)));else for(const k in o){const v=o[k];if(typeof v==='string'){if(v.startsWith('data:image/'))set.add(v);else if(v.includes('](data:image/'))for(const m of v.matchAll(EMB))set.add(m[1])}else if(v&&typeof v==='object')collectImgs(v,set)}return set}
 const MEDIA_EMB=/data:((?:audio|video)\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)/g;
 function collectMedia(o,set){if(typeof o==='string'){for(const m of o.matchAll(MEDIA_EMB)){if(MEDIA_EXT[m[1]]&&mediaValid(m[1].split('/')[0],m[0]))set.add(m[0])}}else if(o&&typeof o==='object')Object.values(o).forEach(v=>collectMedia(v,set));return set}
 function progBox(){const el=modal({title:'上傳到 GitHub',body:'<p data-pg>準備中…</p><p class="note" style="margin:0">請不要關閉頁面。</p>'});el.querySelector('footer').hidden=true;el.querySelector('[data-x]').hidden=true;return{set:t=>{el.querySelector('[data-pg]').textContent=t},close:()=>el.close()}}
-async function ghPush(force,pg){const c=GH.cfg;
+async function ghPush(force,pg,checked){const c=GH.cfg;
  pg('檢查專案…');let ref;
  try{ref=await GH.api('/git/ref/heads/'+encodeURIComponent(c.branch))}catch(e){if(e.status===404||e.status===409){await GH.api('/contents/.nojekyll',{method:'PUT',body:JSON.stringify({message:'建立網站',content:'',branch:c.branch})});ref=await GH.api('/git/ref/heads/'+encodeURIComponent(c.branch))}else throw e}
  await flushInlineSave();await saveQueue;if(saveBlocked)throw Error('本機儲存有衝突，請先匯出備份');const base=baseSha;let cur=null;try{cur=await GH.api('/contents/data.json?ref='+encodeURIComponent(ref.object.sha),{cache:'no-store'})}catch(e){if(e.status!==404)throw e}
  if((cur?.sha||null)!==(base||null)){const er=new Error('conflict');er.conflict=true;throw er}
- const snapshot=JSON.stringify(S),upload=JSON.parse(snapshot),imgs=[...collectImgs(upload,new Set())],map=new Map(),tree=[];
+ if(checked!==JSON.stringify(S)||c!==GH.cfg)throw Error('資料已變動，請重新驗證並上傳');const snapshot=checked,upload=JSON.parse(snapshot),imgs=[...collectImgs(upload,new Set())],map=new Map(),tree=[];
  // 補產生舊圖的縮圖
  try{pg('檢查舊圖的縮圖…');const c0=await GH.api('/git/commits/'+ref.object.sha),tr=await GH.api('/git/trees/'+c0.tree.sha+'?recursive=1'),all=new Set((tr.tree||[]).map(x=>x.path));
   const miss=(tr.tree||[]).filter(x=>x.type==='blob'&&!/^img\/anim-/i.test(x.path)&&/^img\/[A-Za-z0-9_-]+\.(jpe?g|png|webp|avif|bmp)$/i.test(x.path)&&!all.has('img/t/'+x.path.slice(4).replace(/\.[^.]+$/,'')+'.jpg'));
@@ -3658,14 +3785,43 @@ async function ghPush(force,pg){const c=GH.cfg;
  const t=await GH.api('/git/trees',{method:'POST',body:JSON.stringify({base_tree:parent.tree.sha,tree})});
  const d=new Date(),stamp=`${today()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
  const cm=await GH.api('/git/commits',{method:'POST',body:JSON.stringify({message:'更新網站內容 '+stamp,tree:t.sha,parents:[ref.object.sha]})});
- const latest=await GH.api('/git/ref/heads/'+encodeURIComponent(c.branch),{cache:'no-store'});if(latest.object.sha!==ref.object.sha){const er=Error('遠端已更新');er.conflict=true;throw er}await GH.api('/git/refs/heads/'+encodeURIComponent(c.branch),{method:'PATCH',body:JSON.stringify({sha:cm.sha,force:false})});
- const dj=t.tree.find(x=>x.path==='data.json');
- await flushInlineSave();await saveQueue;const changed=JSON.stringify(S)!==snapshot;const next=JSON.parse(JSON.stringify(S,rep));delete next.sample;const newBase=dj?.sha||(await GH.api('/contents/data.json?ref='+encodeURIComponent(cm.sha))).sha;DIRTY=changed; if(!await queueState(JSON.stringify(next),{dirty:changed,base:newBase,history:false}))throw Error('GitHub 已提交，但本機資料有衝突；請先匯出並重新載入');S=next;return {images:imgs.length,media:mediaFiles.length}}
-async function ghPushUI(force){if(BUSY)return;if(!GH.cfg)return ghConnect();BUSY=true;const p=progBox();
- try{const n=await ghPush(force,p.set);p.close();render();toast(`已上傳${n.images||n.media?`（${n.images} 張新圖片、${n.media} 個新媒體）`:''}，網站部署後會更新`)}
- catch(e){p.close();if(e.conflict||e.status===422)modal({title:'GitHub 版本衝突，已停止上傳',body:'<p>另一台裝置或分頁已更新網站。本機內容仍保留；請先匯出備份，再重新載入 GitHub 最新版。此版本不提供強制覆蓋。</p>'});else modal({title:'上傳失敗',body:`<p>${esc(e.message)}</p><p class="note" style="margin:0">你的修改還在這個瀏覽器裡，沒有遺失。</p>`})}
- finally{BUSY=false}}
-async function ghReloadUI(){const go2=async()=>{try{await flushInlineSave();await saveQueue;if(saveBlocked){toast('請先匯出本頁資料後重新整理');return}const r=await ghLoad();if(!r.data){toast('GitHub 上還沒有網站資料');return}const next=norm(r.data);if(!await queueState(JSON.stringify(next),{dirty:false,base:r.sha,label:'重新載入前的本機版本'}))return;S=next;DIRTY=false;applyLook();render();toast('已載入 GitHub 最新內容，舊版保留在歷史版本')}catch(e){modal({title:'載入失敗',body:`<p>${esc(e.message)}</p>`})}};if(DIRTY)confirmBox('重新載入 GitHub？','目前的本機修改會保存在歷史版本，再載入遠端最新資料。',go2,'重新載入');else go2()}
+ const latest=await GH.api('/git/ref/heads/'+encodeURIComponent(c.branch),{cache:'no-store'});if(latest.object.sha!==ref.object.sha){const er=Error('遠端已更新');er.conflict=true;throw er} const dj=t.tree?.find(x=>x.path==='data.json');
+ const newBase=dj?.sha||(await GH.api('/contents/data.json?ref='+encodeURIComponent(cm.sha))).sha;
+ if(!newBase||GH.cfg!==c)throw Error('無法確認上傳目標');
+ const job={snapshot,rep,newBase,images:imgs.length,media:mediaFiles.length,c,cm,data:D};
+ awaitingProof=job;
+ let failure;
+ try{await GH.api('/git/refs/heads/'+encodeURIComponent(c.branch),{method:'PATCH',body:JSON.stringify({sha:cm.sha,force:false})})}
+ catch(e){if(!syncTransient(e)){awaitingProof=null;throw e}failure=e}
+ try{await syncVerify(c,cm,newBase,D,pg)}catch(e){throw failure||e}
+ return syncFinish(job)
+}
+async function ghPushUI(force){
+ if(BUSY)return;if(!GH.cfg)return ghConnect();
+ if(document.querySelector('.ov[data-unsaved]'))return toast('請先儲存或取消尚未完成的表單，再上傳');
+ BUSY=true;syncNote='';paintSaveStatus();const p=progBox();
+ try{
+ let n;
+ if(awaitingProof&&awaitingProof.c===GH.cfg){
+ const j=awaitingProof;
+ p.set('重新核對上次上傳…');
+ const head=await GH.api('/git/ref/heads/'+encodeURIComponent(j.c.branch));
+ if(head.object.sha===j.cm.sha){
+ await syncVerify(j.c,j.cm,j.newBase,j.data,p.set);n=await syncFinish(j)
+ }else awaitingProof=null
+ }
+ if(!n)n=await ghPush(force,p.set);
+ p.close();render();
+ toast(n.changed?'上一版已核對，仍有新修改待上傳':'GitHub 內容已核對，公開網站需等候部署')
+ }catch(e){
+ p.close();syncNote=e.message||'無法確認上傳結果';syncProof=null;
+ const conflict=e.conflict||e.status===409;
+ modal({title:conflict?'遠端版本有變更，已停止上傳':awaitingProof?'尚未確認上傳結果':'上傳未完成',
+ body:'<p>'+esc(conflict?'請先匯出本機備份，再比對 GitHub 最新版本。未強制覆蓋遠端資料。':syncNote)+'</p><p class="note">'+(saveBlocked?'本機寫入失敗，請立即匯出資料，暫勿重新整理。':awaitingProof?'請在本頁再次點選「上傳變更」，會先核對上次提交。':'請檢查儲存狀態與連線，再點選上傳。')+'</p>'})
+ }finally{BUSY=false;paintSaveStatus();
+ const b=app.querySelector('[data-act=push]');if(b&&syncNote){b.lastElementChild.textContent='重試上傳';b.title=syncNote;b.setAttribute('aria-label','重試上傳')}
+ }}
+async function ghReloadUI(){const go2=async()=>{try{await flushInlineSave();await saveQueue;if(saveBlocked){toast('請先匯出本頁資料後重新整理');return}const localBefore=JSON.stringify(S);const r=await ghLoad();if(localBefore!==JSON.stringify(S)||inlineSavePending){toast('載入期間有新修改，已停止載入');return}if(!r.data){toast('GitHub 上還沒有網站資料');return}const next=norm(r.data);if(!await queueState(JSON.stringify(next),{dirty:false,base:r.sha,label:'重新載入前的本機版本'}))return;S=next;DIRTY=false;syncReadOK(r.sha);awaitingProof=null;applyLook();render();toast('已載入 GitHub 最新內容，舊版保留在歷史版本')}catch(e){modal({title:'載入失敗',body:`<p>${esc(e.message)}</p>`})}};if(DIRTY)confirmBox('重新載入 GitHub？','目前的本機修改會保存在歷史版本，再載入遠端最新資料。',go2,'重新載入');else go2()}
 function ghGuess(){const h=location.hostname,o=h.endsWith('.github.io')?h.split('.')[0]:'';const seg=location.pathname.split('/').filter(Boolean)[0]||'';return{owner:o,repo:o?(seg&&!seg.includes('.')?seg:o+'.github.io'):''}}
 function ghConnect(compact=false){const g=GH.cfg||{},gs=ghGuess(),defaults={owner:g.owner||gs.owner||'arlenstarkdana',repo:g.repo||gs.repo||'oc-archive',branch:g.branch||'main'};
  const el=modal({title:compact?'管理員登入':'連線 GitHub',ok:compact?'登入':'連線',body:compact?`${fld('管理員密碼','<input name="token" type="password" autocomplete="current-password" spellcheck="false" required>')}<p class="note" data-err role="status" style="margin:0;color:#b3261e"></p>`:`<p class="note" style="margin:0">連線後就能在網站上直接編輯，按「上傳變更」就會更新。權杖只會存在這台裝置的瀏覽器，不會被放進網站裡。</p>
@@ -3686,7 +3842,7 @@ function ghConnect(compact=false){const g=GH.cfg||{},gs=ghGuess(),defaults={owne
    catch(e){er.textContent=compact?'登入失敗，請確認管理員密碼與連線狀態。':e.message;btn.disabled=false}})();return false}})}
 function ghPanel(){const c=GH.cfg;
  if(c){const site=c.repo.toLowerCase()===(c.owner+'.github.io').toLowerCase()?`https://${c.owner}.github.io/`:`https://${c.owner}.github.io/${c.repo}/`;
-  return `<p style="margin:0">已連線 <b>${esc(c.owner)}/${esc(c.repo)}</b>（${esc(c.branch)}）。${DIRTY?'有還沒上傳的修改。':'所有修改都已上傳。'}</p>
+  return `<p style="margin:0">已連線 <b>${esc(c.owner)}/${esc(c.repo)}</b>（${esc(c.branch)}）。${DIRTY?'有還沒上傳的修改。':syncReady()?'GitHub 已核對。':'本機沒有標記待上傳的修改。'}</p>
   <div class="row"><button class="btn ${DIRTY?'pri':''}" data-act="push">${ic('cloud')}上傳變更</button><button class="btn" data-act="ghReload">重新從 GitHub 載入</button><button class="btn" data-act="ghConnect">更換管理員密碼</button><button class="btn" data-act="ghOff">中斷連線</button></div>
   <p class="note" style="margin:0">GitHub Pages 預設網址：<a href="${esc(site)}" target="_blank" rel="noopener">${esc(site)}</a>（綁定網域後會改成你的網域）。<a href="https://github.com/${esc(c.owner)}/${esc(c.repo)}/commits" target="_blank" rel="noopener">查看版本紀錄</a></p>`}
  return `<p class="note" style="margin:0">把網站放在 GitHub，就能直接在網站上編輯、按一下上傳，不用再匯出檔案。</p>
@@ -3703,7 +3859,7 @@ function gateSettings(){if(PUB)return;modal({title:'訪客首頁密碼',body:fld
 /* ---------- boot ---------- */
 async function readPublicArchive(){
  if(!/^https?:$/.test(location.protocol))return null;
- try{const response=await fetch('data.json',{cache:'no-cache'});
+ try{const response=await fetch('data.json?v='+Date.now(),{cache:'no-store'});
   if(response.ok){const data=await response.json();if(validBackup(data))return data}
  }catch{}
  return null;
@@ -3717,7 +3873,7 @@ async function boot(){
  let d=null;try{d=local?JSON.parse(local):null}catch(e){}let pref=true;try{pref=localStorage.getItem('oc-edit')!=='0'}catch(e){}
  if(GH.cfg){IMGBASE=GH.raw();PUB=false;EDIT=pref;
   if(dirty&&d){S=norm(d);DIRTY=true;try{const repo=await GH.api('');gateAuthorized=repo.permissions?.push===true}catch(e){}}
-  else{try{const remote=await ghLoad();try{const repo=await GH.api('');gateAuthorized=repo.permissions?.push===true}catch(e){}if(remote.data){S=norm(remote.data);const raw=JSON.stringify(S);if(raw!==savedRaw||remote.sha!==baseSha||dirty)await queueState(raw,{dirty:false,base:remote.sha,history:false})}else{S=norm(d||emb||sample());DIRTY=true}}catch(e){S=norm(d||emb||sample());DIRTY=!!dirty;setTimeout(()=>toast('暫時連不到 GitHub：'+e.message),300)}}}
+  else{try{const remote=await ghLoad();try{const repo=await GH.api('');gateAuthorized=repo.permissions?.push===true}catch(e){}if(remote.data){syncReadOK(remote.sha);S=norm(remote.data);const raw=JSON.stringify(S);if(raw!==savedRaw||remote.sha!==baseSha||dirty)await queueState(raw,{dirty:false,base:remote.sha,history:false})}else{S=norm(d||emb||sample());DIRTY=true}}catch(e){S=norm(d||emb||sample());DIRTY=!!dirty;setTimeout(()=>toast('暫時連不到 GitHub：'+e.message),300)}}}
  else{const online=await publicRequest;
   if(online){S=norm(online);PUB=true;PUB_LOADED=true;EDIT=false}
   else if(emb&&!(el&&d)){S=norm(emb);PUB=true;PUB_LOADED=true;EDIT=false}
@@ -4339,7 +4495,7 @@ const ocSecurity=(()=>{
  return {startup,mount,preflight,deep,checkSave,verify,removed,counts,log,prefs};
 })();
 const secValid=validBackup;validBackup=function(d){return ocSecurity.deep(d)&&secValid(d)};
-const secPush=ghPush;ghPush=async function(force,pg){await ocSecurity.preflight();const r=await secPush(force,pg);ocSecurity.log('上傳成功');return r};
+const secPush=ghPush;ghPush=async function(force,pg){await ocSecurity.preflight();const checked=JSON.stringify(S);const r=await secPush(force,pg,checked);ocSecurity.log('上傳成功');return r};
 const secSave=save;save=function(){if(!PUB){const reason=ocSecurity.checkSave();if(reason){toast(reason);try{if(savedRaw)S=norm(JSON.parse(savedRaw));render()}catch(e){}return Promise.resolve(false)}}return secSave()};
 ocModules.register('security','安全性與權限',()=>{ocSecurity.mount()},false);
 const secRender=render;render=function(){if(!PUB&&ocSecurity.prefs().readonly)EDIT=false;return secRender()};
@@ -4446,7 +4602,7 @@ const ocIntegrated=(()=>{
  function draw(){out.replaceChildren();const rs=source();if(can())out.append(b('新增成長紀錄',()=>edit()));for(const axis of ['歲','年']){const xs=rs.filter(r=>r.axis===axis&&Number.isFinite(r.x)&&Number.isFinite(r.value)).sort((a,b)=>a.x-b.x);if(!xs.length)continue;out.append(n('h3',axis==='歲'?'依年齡':'依年份'));const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 480 260');s.classList.add('oi-chart');const el=(tag,a,t)=>{const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))x.setAttribute(k,v);if(t!=null)x.textContent=t;s.append(x)};const min=Math.min(...xs.map(r=>r.x)),max=Math.max(...xs.map(r=>r.x)),lo=Math.min(0,...xs.map(r=>r.value)),hi=Math.max(lo+1,...xs.map(r=>r.value));const px=v=>min===max?260:54+400*(v-min)/(max-min),py=v=>222-184*(v-lo)/(hi-lo);for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;el('line',{x1:54,x2:454,y1:py(v),y2:py(v),stroke:'currentColor',opacity:.15});el('text',{x:48,y:py(v)+4,'text-anchor':'end','font-size':11,fill:'currentColor'},+v.toFixed(2))}el('polyline',{points:xs.map(r=>`${px(r.x)},${py(r.value)}`).join(' '),stroke:'#b49a67','stroke-width':2,fill:'none'});for(const r of xs){el('circle',{cx:px(r.x),cy:py(r.value),r:4,fill:'#b49a67'});el('text',{x:px(r.x),y:py(r.value)-9,'text-anchor':'middle','font-size':11,fill:'currentColor'},r.value)}el('text',{x:54,y:245,fill:'currentColor','font-size':11},min+' '+axis);el('text',{x:454,y:245,fill:'currentColor','font-size':11,'text-anchor':'end'},max+' '+axis);out.append(s,table(['時期',axis,'數值','操作'],xs.map(r=>[r.label,r.x,r.value,r.custom&&can()?row(b('編輯',()=>edit(r)),b('刪除',()=>{if(can()&&confirm('刪除此成長紀錄？')){S.ocIntegratedGrowth=S.ocIntegratedGrowth.filter(a=>a.id!==r.id);save();draw()}})):'原始時期']))) }if(!rs.length)out.append(n('p','尚無可繪製的成長紀錄。','note'))}
  function edit(r){const k=kind.value;modal({title:'成長紀錄',body:fld('時期名稱',inp('label',r?.label||''))+fld('時間基準',`<select name="axis"><option${r?.axis==='年'?'':' selected'}>歲</option><option${r?.axis==='年'?' selected':''}>年</option></select>`)+fld('年齡／年份',inp('x',r?.x??''))+fld('數值',inp('value',r?.value??'')),onOk:f=>{if(!can())return false;const v=vals(f),x=Number(v.x),value=Number(v.value);if(!v.label.trim()||!v.x.trim()||!v.value.trim()||!Number.isFinite(x)||x<0||!Number.isFinite(value)||value<0){toast('請輸入有效名稱、時間及數值');return false}S.ocIntegratedGrowth=[...(S.ocIntegratedGrowth||[]).filter(a=>a.id!==r?.id),{id:r?.id||uid(),person:c.id,kind:k,axis:v.axis,label:v.label.trim(),x,value}];save();draw()}})}draw()}
  function blood(w,t){const [e,h]=panel('血脈能力傳承・'+t.name),members=t.members||[],by=new Map(members.map(m=>[m.id,m])),keys=(S.ocIntegratedBlood||[]).filter(r=>r.tree===t.id),name=n('input');name.placeholder='能力名稱（自訂）';name.setAttribute('aria-label','血脈能力名稱');const suggestions=select([['','選擇已記錄能力'],...new Set(keys.map(r=>r.ability))].map(x=>Array.isArray(x)?x:[x,x]),'',v=>{name.value=v;draw()},'血脈能力'),out=n('div');name.addEventListener('input',draw);h.append(n('p','僅顯示已確認的血緣親代。是否繼承、覺醒或變異由你指定；未填寫不等於未繼承。','note'),row(name,suggestions),out);function draw(){out.replaceChildren();const a=name.value.trim();if(!a)return;const rs=(S.ocIntegratedBlood||[]).filter(x=>x.tree===t.id&&x.ability===a);out.append(ocBloodDiagram(t,w,rs),table(['成員','血緣親代','能力狀態','說明'],members.map(m=>{const r=rs.find(x=>x.member===m.id),p=(m.parents||[]).filter(k=>by.has(k)&&familyParentType(m,k)==='bio').map(k=>familyMemberName(by.get(k))).join('、');return [familyMemberName(m),p||'—',can()?b(r?.status||'未記錄',()=>edit(m,r,a)):r?.status||'未記錄',clean(r?.note)]})))}function edit(m,r,a){modal({title:familyMemberName(m)+'・'+a,body:fld('狀態',`<select name="status">${['未記錄','繼承','覺醒','未繼承','變異','失去','潛在'].map(v=>`<option${v===r?.status?' selected':''}>${v}</option>`).join('')}</select>`)+fld('說明',ta('note',r?.note||'',4)),onOk:f=>{if(!can())return false;const v=vals(f);S.ocIntegratedBlood=[...(S.ocIntegratedBlood||[]).filter(x=>!(x.tree===t.id&&x.member===m.id&&x.ability===a)),{tree:t.id,member:m.id,ability:a,status:v.status,note:v.note}];save();draw()}})}draw()}
- function timelines(w,initial=[]){const [e,h]=panel('多人時間線並排比較'),ps=listPeople(w),opts=[['','選擇人物'],...ps.map(c=>[c.id,c.name])],controls=n('div','','oi-row'),out=n('div'),sels=[],line=select(branchOpts(ps),'',draw,'世界線');h.append(n('p','使用原始事件的角色 ID；只篩選明確指定的世界線，不合併男女分支。無法辨識年份的事件另列。','note'),row(line,b('新增人物',()=>add(''))),controls,out);function add(id){if(sels.length>=6)return toast('最多六人');const sel=select(opts,id,draw,'比較人物'),r=row(sel,b('移除',()=>{sels.splice(sels.indexOf(sel),1);r.remove();draw()}));sels.push(sel);controls.append(r);draw()}function draw(){out.replaceChildren();const chosen=[...new Set(sels.map(x=>x.value))].map(id=>person(id)).filter(c=>c&&inBranch(c,line.value));if(!chosen.length)return;const events=S.worlds.filter(v=>!w||v.id===w.id).flatMap(w=>w.events.filter(ev=>chosen.some(c=>ev.chars.includes(c.id))).map(ev=>({...ev,w})));events.sort((a,b)=>(year(a.date)??Infinity)-(year(b.date)??Infinity)||String(a.date).localeCompare(String(b.date),'zh-Hant'));out.append(table(['日期',...chosen.map(c=>c.name)],events.map(ev=>[ev.date||'未記錄',...chosen.map(c=>ev.chars.includes(c.id)?b(ev.title,()=>{e.close();deepOpen('#w-'+ev.w.id+'-timeline','sid',ev.id)}):'—')])))}initial.slice(0,6).forEach(add);while(sels.length<2)add('');draw()}
+ function timelines(w,initial=[]){const [e,h]=panel('多人時間線並排比較'),ps=listPeople(w),opts=[['','選擇人物'],...ps.map(c=>[c.id,c.name])],controls=n('div','','oi-row'),out=n('div'),sels=[],line=select(branchOpts(ps),'',draw,'世界線');h.append(n('p','使用原始事件的角色 ID；只篩選明確指定的世界線，不合併男女分支。無法辨識年份的事件另列。','note'),row(line,b('新增人物',()=>add(''))),controls,out);function add(id){if(sels.length>=6)return toast('最多六人');const sel=select(opts,id,draw,'比較人物'),r=row(sel,b('移除',()=>{sels.splice(sels.indexOf(sel),1);r.remove();draw()}));sels.push(sel);controls.append(r);draw()}function draw(){out.replaceChildren();const chosen=[...new Set(sels.map(x=>x.value))].map(id=>person(id)).filter(c=>c&&inBranch(c,line.value));if(!chosen.length)return;const events=S.worlds.filter(v=>!w||v.id===w.id).flatMap(w=>w.events.filter(ev=>chosen.some(c=>ev.chars.includes(c.id))).map(ev=>({...ev,w})));events.sort((a,b)=>(year(a.date)??Infinity)-(year(b.date)??Infinity)||String(a.date).localeCompare(String(b.date),'zh-Hant'));const ageMaps=new Map([...new Set(events.map(x=>x.w))].map(world=>[world,tlBirths(world)]));out.append(table(['日期',...chosen.map(c=>c.name)],events.map(ev=>[ev.date||'未記錄',...chosen.map(c=>ev.chars.includes(c.id)?b(ev.title+tlMark(ageMaps.get(ev.w),ev,c),()=>{e.close();deepOpen('#w-'+ev.w.id+'-timeline','sid',ev.id)}):'—')])))}initial.slice(0,6).forEach(add);while(sels.length<2)add('');draw()}
  function deepHash(h,kind,id){return h.split('~')[0]+'~'+kind+'~'+id}
  function deepOpen(h,k,id){if(/^[a-z0-9]+$/i.test(id))go(deepHash(h,k,id).slice(1));else go(h.slice(1))}
  function locate(){const m=/~(sid|field|ability|member)~([a-z0-9]+)$/i.exec(location.hash);if(!m)return;const attr={sid:'data-sid',field:'data-jump-field',ability:'data-ability-jump',member:'data-ft-member'}[m[1]];requestAnimationFrame(()=>{const el=[...app.querySelectorAll('main ['+attr+']')].find(x=>x.getAttribute(attr)===m[2]);if(el){el.scrollIntoView({block:'center',inline:'center'});el.classList.add('tree-focus');setTimeout(()=>el.classList.remove('tree-focus'),1800)}})}
