@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qKe1mW74V2Aq76tGZdusJMex+ns0qSFiFzTHUnpPhtE=' 'sha256-fnpZd6indmkdvYoE1txrbLCR3T+atxONQXmS0cYbpLQ=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cqb9c7+NOJj9A57a+fYDYT20cMkgt4UorBQwBx/w6Eg=' 'sha256-fnpZd6indmkdvYoE1txrbLCR3T+atxONQXmS0cYbpLQ=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -2999,6 +2999,12 @@ html:root[data-read-scale] body #app main .chead .info>h1{font-size:clamp(32px,c
 html:root[data-read-scale] body #app main .chead .info>.sub{font-size:calc(var(--iii-size)*1.08)!important}
 html:root:not([data-read-face=sans]):not([data-read-face=serif]) body #app main :is(.cgrid .ccard>h3,.chead .info>h1){font-family:var(--kit-person)!important}
 html:root:not([data-read-face=sans]):not([data-read-face=serif]) body #app main :is(.cgrid .ccard>p:not(.ref-brief,.oi-card-meta),.chead .info>.sub){font-family:var(--kit-subtitle)!important}
+</style><style>
+.world-fonts{border:1px solid var(--line);padding:14px;margin:16px 0;border-radius:8px}
+.world-fonts summary{cursor:pointer;font-weight:bold}
+.world-fonts small{display:block;margin:12px 0}
+#app main .iii-reader .iii-sample{font-family:var(--kit-fields)}
+#app main .chead .info h1 *,#app main .chead .info .sub *{font-family:inherit!important}
 </style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
@@ -3740,7 +3746,7 @@ function render(){if(oiIndexState!==S||oiIndexMode!==String(PUB)+String(EDIT)){o
  const layoutTop=app.querySelector('.top'),layoutTabs=app.querySelector('main>.tabs');const updateLayoutOffsets=()=>{document.documentElement.style.setProperty('--oc-top-height',`${Math.ceil(layoutTop?.getBoundingClientRect().height||0)}px`);document.documentElement.style.setProperty('--oc-tabs-height',`${Math.ceil(layoutTabs?.getBoundingClientRect().height||0)}px`)};updateLayoutOffsets();if(typeof ResizeObserver==='function'){const layoutObserver=new ResizeObserver(updateLayoutOffsets);if(layoutTop)layoutObserver.observe(layoutTop);if(layoutTabs)layoutObserver.observe(layoutTabs);ROs.push(layoutObserver)}
  restoreHomeFilterOffsets();restoreFamilyViewOffsets();
  const key=R.v+(R.id||'')+(R.pid||'')+(R.item||'');if(key!==lastKey){lastKey=key;window.scrollTo(0,0)}
- app.classList.toggle('care-light',!!(EDIT&&!PUB&&careConfig.light));sideDraw();mountGraphs();if(EDIT)mdBars(app);applyImageViews(app);syncImageViewMode();mountPageCredits();mountSectionJump();try{archiveMount();folioMount();mountTypeKit()}catch(e){console.error("Archive enhancements",e)}}
+ app.classList.toggle('care-light',!!(EDIT&&!PUB&&careConfig.light));sideDraw();mountGraphs();if(EDIT)mdBars(app);applyImageViews(app);syncImageViewMode();mountPageCredits();mountSectionJump();mountTypeKit();try{archiveMount();folioMount()}catch(e){console.error("Archive enhancements",e)}}
 
 
 // Build a separate navigation from the currently rendered page, never from
@@ -4155,12 +4161,11 @@ function iiiPair(c){
  }draw()
 }
 const iiiSizes=[['small','小字'],['normal','標準'],['large','大字'],['xl','特大'],['xxl','超大']]
-const iiiFaces=[['auto','跟隨網站'],['sans','黑體'],['serif','明體']]
 function iiiSet(k,v){
  archivePrefs[k]=v;archiveSave();archiveReading()
  let persisted=false
  try{persisted=JSON.parse(localStorage.getItem('oc-archive-display-v1'))?.[k]===v}catch{}
- toast('已切換為'+(k==='font'?iiiSizes:iiiFaces).find(x=>x[0]===v)[1]+(persisted?'':'（僅本次有效）'))
+ toast('已切換為'+iiiSizes.find(x=>x[0]===v)[1]+(persisted?'':'（僅本次有效）'))
 }
 function sizeRow(){
  const row=document.createElement('div');row.className='iii-choices size-row';row.setAttribute('role','group');row.setAttribute('aria-label','閱讀字級，由小到大')
@@ -4176,17 +4181,14 @@ function sizeRow(){
 function iiiReader(){
  const main=app.querySelector('main');if(!main||main.querySelector('.iii-reader'))return
  const host=document.createElement('details');host.className='iii-reader'
- host.innerHTML='<summary aria-label="閱讀字級與字型" title="閱讀設定">Aa</summary><div><strong>閱讀字級</strong><div class="iii-choices"></div><strong>字型</strong><div class="iii-choices"></div><span class="iii-sample">你好我的朋友</span></div>'
- const groups=host.querySelectorAll('.iii-choices');groups[0].replaceWith(sizeRow())
- for(const [j,opts] of [iiiSizes,iiiFaces].entries())for(const [key,name] of opts){
- if(!j)continue;const b=archiveButton(name,()=>iiiSet('face',key));b.setAttribute('aria-label',name);b.dataset[j?'faceChoice':'fontChoice']=key;groups[j].append(b)
- }
+ host.innerHTML='<summary aria-label="閱讀字級" title="閱讀設定">Aa</summary><div><strong>閱讀字級</strong><div class="iii-choices"></div><span class="iii-sample">你好我的朋友</span></div>'
+ host.querySelector('.iii-choices').replaceWith(sizeRow())
  main.append(host);iiiFont()
 }
 function iiiFont(){
- const k=archivePrefs.font||'normal',face=archivePrefs.face||'auto',root=document.documentElement
+ const k=archivePrefs.font||'normal',face='auto',root=document.documentElement
  root.dataset.readScale=k;root.dataset.readFace=face
- for(const x of app.querySelectorAll('[data-font-choice],[data-face-choice]'))x.setAttribute('aria-pressed',String(x.dataset.fontChoice===k||x.dataset.faceChoice===face))
+ for(const x of app.querySelectorAll('[data-font-choice]'))x.setAttribute('aria-pressed',String(x.dataset.fontChoice===k))
  for(const s of app.querySelectorAll('select[aria-label="閱讀字級"]'))s.value=k
 }
 document.addEventListener('click',e=>{const el=app.querySelector('.iii-reader[open]');if(el&&!el.contains(e.target))el.open=false},true)
@@ -4710,15 +4712,37 @@ function kitPair(k){
 }
 function kitStack(p){return (kitLatin[p.en]?kitLatin[p.en]+',':'')+kitFamilies[p.zh]}
 function kitMode(){return S.site.typeKit?.mode==='all'}
-function kitWorld(el,key){
- const p=kitPair(kitMode()?'all':'title')
- if(!kitMode()&&Object.hasOwn(kitFamilies,key))p.zh=key
+const worldZones={title:'世界觀標題',person:'角色姓名',subtitle:'角色稱號／外文名',article:'文章內文',fields:'角色與世界設定框'}
+const worldLatin={auto:'跟隨中文',yuji:'Yuji Boku 墨韻書法',cinzel:'Cinzel 羅馬碑刻',script:'Great Vibes 花體',roman:'古典襯線',modern:'簡潔無襯線',pixel:'復古點陣'}
+function localPair(w,k){
+ const base=kitPair(kitMode()?'all':k),v=w?.worldFonts?.[k]||{}
+ const zh=k==='title'?w?.titleFace:v.zh
+ if(Object.hasOwn(kitFamilies,zh))base.zh=zh
+ if(Object.hasOwn(worldLatin,v.en))base.en=v.en
+ return base
+}
+function kitWorld(el,w){
+ const p=localPair(w,'title')
  el.dataset.titleFace=p.zh
  el.style.setProperty('--title-font',kitStack(p))
+ el.style.setProperty('--kit-fields',kitStack(localPair(w,'fields')))
 }
 function mountTypeKit(){
  const m=app.querySelector('main');if(!m)return
- for(const k of ['title','person','subtitle','article','fields'])m.style.setProperty('--kit-'+k,kitStack(kitPair(kitMode()?'all':k)))
+ const w=R.v==='world'?W(R.id):R.v==='char'?W(C(R.id)?.worldId):R.v==='ref'?W(X(R.id)?.worldId):null
+ for(const k of Object.keys(worldZones))m.style.setProperty('--kit-'+k,kitStack(localPair(w,k)))
+}
+function localFontsForm(w){
+ const select=(k,lang,options)=>Object.entries({inherit:'沿用全站',...options}).map(([v,label])=>`<option value="${v}" ${w?.worldFonts?.[k]?.[lang]===v?'selected':''}>${label}</option>`).join('')
+ return `<details class="typekit world-fonts"><summary>此世界觀字型</summary><small>中文標題使用上方題字選項。其餘可各自沿用全站或獨立指定。</small><button type="button" class="btn sm" data-reset-fonts>全部沿用全站</button>${Object.entries(worldZones).map(([k,label])=>`<section data-local-font="${k}"><b>${label}</b><div>${k==='title'?'':`<label>中文<select name="wf_${k}_zh">${select(k,'zh',kitNames)}</select></label>`}<label>英文<select name="wf_${k}_en">${select(k,'en',worldLatin)}</select></label></div><p>${k==='person'?'斯露德・戴納':k==='subtitle'?'冰雪公主　Thrud Dana':'月下的旅人　Midnight Tales 03'}</p></section>`).join('')}</details>`
+}
+function readLocalFonts(f){
+ const fonts={}
+ for(const k of Object.keys(worldZones))for(const lang of ['zh','en']){
+ const v=f.elements['wf_'+k+'_'+lang]?.value
+ if(v&&v!=='inherit')(fonts[k]??={})[lang]=v
+ }
+ return fonts
 }
 function typeDialog(){
  if(PUB)return
@@ -4728,7 +4752,7 @@ function typeDialog(){
  const p=kitPair(k)
  return `<section data-kit="${k}"><b>${label}</b><div><label>中文<select name="${k}Zh">${opts(kitNames,p.zh)}</select></label><label>英文<select name="${k}En">${opts({auto:'跟隨中文',yuji:'Yuji Boku 墨韻書法',cinzel:'Cinzel 羅馬碑刻',script:'Great Vibes 花體',roman:'古典襯線',modern:'簡潔無襯線',pixel:'復古點陣'},p.en)}</select></label></div><p>${k==='person'?'斯露德・戴納':k==='subtitle'?'冰雪公主　Thrud Dana':'月下的旅人　Midnight Tales 03'}</p></section>`
  }).join('')
- const el=modal({title:'全站字型',body:`<div class="typekit"><label>套用方式<select name="kitMode">${opts({split:'分區設定',all:'全站統一'},kitMode()?'all':'split')}</select></label><small>統一模式會暫時取代各世界觀的題字。切回分區即可恢復。訪客仍可自行切換閱讀字型。</small>${panels}</div>`,onOk:()=>{S.site.typeKit={mode:f.elements.kitMode.value,...Object.fromEntries(Object.keys(zones).map(k=>[k,get(k)]))};save();render()}})
+ const el=modal({title:'全站字型',body:`<div class="typekit"><label>套用方式<select name="kitMode">${opts({split:'分區設定',all:'全站統一'},kitMode()?'all':'split')}</select></label><small>各世界觀可在「封面與總覽」另設字型，優先於全站設定。訪客只能調整字級。</small>${panels}</div>`,onOk:()=>{S.site.typeKit={mode:f.elements.kitMode.value,...Object.fromEntries(Object.keys(zones).map(k=>[k,get(k)]))};save();render()}})
  const f=el.querySelector('form'),get=k=>({zh:f.elements[k+'Zh'].value,en:f.elements[k+'En'].value})
  function update(){for(const s of el.querySelectorAll('[data-kit]')){const k=s.dataset.kit;s.hidden=(k==='all')!==(f.elements.kitMode.value==='all');s.querySelector('p').style.fontFamily=kitStack(get(k))}}
  f.addEventListener('change',update);update()
@@ -4786,7 +4810,9 @@ function mountWorldAppearance(el,w){
  const printName=()=>{heading.textContent=fields.name.value.trim()||'世界觀名稱'}
  function refresh(){
   const mode=fields.coverMode.value,src=mode==='image'?fields.cover.value:'',slot=mode==='scene'?+fields.coverScene.value:mode==='auto'?auto:0
-  kitWorld(preview,fields.titleFace.value)
+  const draft={titleFace:fields.titleFace.value,worldFonts:readLocalFonts(form)}
+  kitWorld(preview,draft)
+  for(const row of form.querySelectorAll('[data-local-font]'))row.querySelector('p').style.fontFamily=kitStack(localPair(draft,row.dataset.localFont))
   printName()
   if(src!==seenPhoto){
    seenPhoto=src
@@ -4812,6 +4838,9 @@ function mountWorldAppearance(el,w){
   msg.textContent=waiting?'正在處理圖片，完成後即可儲存。':hint
  }
  fields.name.addEventListener('input',printName)
+ const fontPanel=form.querySelector('.world-fonts')
+ fontPanel.addEventListener('change',refresh)
+ fontPanel.querySelector('[data-reset-fonts]').onclick=()=>{for(const sel of fontPanel.querySelectorAll('select'))sel.value='inherit';set('titleFace','inherit')}
  function set(key,value){
   if(key==='coverMode'){ticket++;waiting=false}
   fields[key].value=value
@@ -4848,7 +4877,7 @@ function mountWorldAppearance(el,w){
 function worldForm(w){
  const n=!w
  const el=modal({title:n?'新增世界觀':'封面與總覽',
- body:worldAppearance(w)+fld('一句話介紹',inp('tagline',w?.tagline||''))+fld('世界觀類型',`<select name="worldType">${worldTypeOptions(w?worldType(w):worldType({worldType:homeWorldType}))}</select>`)+fldD('作品類型（選填，可複選）',mediaPick(w?mediaTypes(w):mediaTypes({mediaTypes:[homeMediaType]})))+fld('世界總覽',ta('desc',w?.desc||'',6),'空一行會分成新段落。細節也可以在「世界設定」分頁分段新增。'),
+ body:worldAppearance(w)+localFontsForm(w)+fld('一句話介紹',inp('tagline',w?.tagline||''))+fld('世界觀類型',`<select name="worldType">${worldTypeOptions(w?worldType(w):worldType({worldType:homeWorldType}))}</select>`)+fldD('作品類型（選填，可複選）',mediaPick(w?mediaTypes(w):mediaTypes({mediaTypes:[homeMediaType]})))+fld('世界總覽',ta('desc',w?.desc||'',6),'空一行會分成新段落。細節也可以在「世界設定」分頁分段新增。'),
  onOk:(f,dialog)=>{
   if(f.querySelector('[type=submit]').disabled){toast('請先完成封面設定');return false}
   const v=vals(f);if(!need(v.name,'請填寫名稱'))return false
@@ -4857,7 +4886,7 @@ function worldForm(w){
   const meta=photo?creditRead(f,'cover'):{artist:'',link:''};if(!meta)return false
   if(dialog._imageViewsDraft)for(const src of dialog._imageViewsDraft.keys())if(src!==photo)dialog._imageViewsDraft.delete(src)
   if(n){w={id:uid(),sections:[],paros:[],events:[],customTabs:[],tabOrder:[...WORLD_FIXED_TABS],pageNames:{}};S.worlds.push(w)}
-  Object.assign(w,{name:v.name.trim(),tagline:v.tagline.trim(),titleFace:titleFace(v),coverMode:v.coverMode,coverScene:+v.coverScene,cover:photo,coverArtist:meta.artist,coverLink:meta.link,desc:v.desc,worldType:worldType(v),mediaTypes:pickedMedia(f),customTabs:worldTabs(w)})
+  Object.assign(w,{name:v.name.trim(),tagline:v.tagline.trim(),titleFace:titleFace(v),worldFonts:readLocalFonts(f),coverMode:v.coverMode,coverScene:+v.coverScene,cover:photo,coverArtist:meta.artist,coverLink:meta.link,desc:v.desc,worldType:worldType(v),mediaTypes:pickedMedia(f),customTabs:worldTabs(w)})
   save();n?go('w-'+w.id):render()
  }})
  mountWorldAppearance(el,w)
@@ -7942,7 +7971,7 @@ function folioMount(){
    const index=worlds.get(w.id)??0
    el.dataset.folioNumber=String(index+1).padStart(2,'0')
    const mode=worldPicture(w)
-   kitWorld(el,titleFace(w))
+   kitWorld(el,w)
    if(mode==='scene')el.dataset.landscape=String(worldScene(w,index))
    else if(mode==='auto'&&pref.folioCovers)el.dataset.landscape=String(autoScene(w,index))
    else if(mode!=='image')el.dataset.worldEmpty='true' 
