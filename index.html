@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sxD3iO/n/FC93y8aL3XvXNgHbi2yVTfYWMcbzX6CwwA=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywmkO2w7QjqSwWOSY8f6eP4ZwEvkYvQoerz/vftb0Fs=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -16061,7 +16061,7 @@ function tabBody(c,t,item){const w=W(c.worldId);switch(t.type){
  case 'intro':return cIntro(c,t);case 'gallery':return cGal(c,t);case 'articles':return cArts(c,t,item);case 'text':return cText(c,t);
  case 'timeline':return w?timeline(w,c.id,t):empty('這個角色不屬於任何世界觀。');case 'rel':return cRel(c,t);case 'paro':return cParo(c,w,t)}return ''}
 function cIntro(c,t){let h='';
- if(EDIT){h=`<div class="sec-h">${H(c,t)}<div class="row">${S.templates.length?`<select data-ch="applyTpl" data-id="${c.id}" aria-label="套用模板" style="width:auto"><option value="">套用模板…</option>${S.templates.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>`:''}<button class="btn pri" data-act="addFld" data-id="${c.id}">${ic('plus')}新增欄位</button><button class="btn" data-act="addProfileHeading" data-id="${c.id}">${ic('plus')}新增大標題</button><button class="btn" data-act="transferChar" data-id="${c.id}">${ic('edit')}從其他角色轉移</button><button class="btn" data-act="migrateTemplate" data-id="${c.id}">${ic('edit')}更換模板・轉移資料</button><button class="btn" data-act="migrateTable" data-id="${c.id}">${ic('edit')}同角色表格轉移</button></div></div>
+ if(EDIT){h=`<div class="sec-h">${H(c,t)}<div class="row">${S.templates.length?`<select data-ch="applyTpl" data-id="${c.id}" aria-label="套用模板" style="width:auto"><option value="">套用模板…</option>${S.templates.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>`:''}<button class="btn pri" data-act="addFld" data-id="${c.id}">${ic('plus')}新增欄位</button><button class="btn" data-act="addProfileHeading" data-id="${c.id}">${ic('plus')}新增大標題</button><button class="btn" data-act="transferChar" data-id="${c.id}">${ic('edit')}從其他角色轉移</button><button class="btn" data-act="migrateTemplate" data-id="${c.id}">${ic('edit')}更換模板・轉移資料</button><button class="btn" data-act="migrateTable" data-id="${c.id}">${ic('edit')}同角色表格轉移</button>${c.fields.length&&!PUB?'<button type="button" class="btn" style="color:var(--danger,#cf625c)" data-act="clearProfileFields" data-id="'+esc(c.id)+'">'+ic('trash')+'清空全部欄位</button>':''}</div></div>
  <p class="note">拖曳左側把手排序（包含性別）；右側段落圖示切換「長文」。套用模板會補上缺少的欄位，並套用預設排版至同名空白欄位；已填內容不會被覆蓋。空白欄位訪客看不到。</p>
  ${genderFieldList(c).length?`<div data-sort="Fld" data-p="${c.id}">${genderFieldList(c).map(f=>f._genderSlot?genderFieldEditor(c,f):f.kind==='heading'?profileHeadingEditor(c,f):`<div class="erow" data-sid="${f.id}">${grip()}<input class="k" value="${esc(f.label)}" data-in="fl" data-c="${c.id}" data-i="${f.id}" aria-label="欄位名稱"><div class="v">${f.long?`<textarea rows="4" data-md data-in="fv" data-c="${c.id}" data-i="${f.id}" aria-label="${esc(f.label)}">${esc(f.value)}</textarea>`:`<input value="${esc(f.value)}" data-in="fv" data-c="${c.id}" data-i="${f.id}" aria-label="${esc(f.label)}">`}</div><span class="ctl"><button class="ib sm ${f.long?'on':''}" data-act="longFld" data-p="${c.id}" data-id="${f.id}" title="切換長文" aria-label="切換長文">${ic('para')}</button><button class="ib sm" data-act="delFld" data-p="${c.id}" data-id="${f.id}" aria-label="刪除">${ic('trash')}</button></span></div>`).join('')}</div>`:empty('還沒有欄位。從模板套用，或自己新增。')}`}
  else{const fields=publicGenderFields(c);if(fields.some(f=>f.kind==='heading'))h=renderProfileFields(fields)||(c.refs.length?'':empty('尚未填寫介紹。'));else{const sh=fields.filter(f=>!f.long&&String(f.value).trim()),lg=fields.filter(f=>f.long&&String(f.value).trim());
@@ -17772,6 +17772,7 @@ const A={
  tabMgr(d){tabMgr(d.id)},
  addRef(d){pickFiles(true,fs=>addRefs(d.id,fs))},batchGal(d){pickFiles(true,fs=>galBatch(d.p,d.t,fs))},
  addProfileHeading(d){if(PUB||!EDIT)return;const c=C(d.id);if(!c)return;const id=uid();c.fields.push({id,label:'新標題',value:'',long:false,kind:'heading'});save();render();const input=app.querySelector('.profile-heading-edit[data-sid="'+CSS.escape(id)+'"] input');input?.focus();input?.select()},
+ clearProfileFields(d){ocSecurity.clearFields(d.id).catch(()=>toast('操作未完成，請確認本機儲存與密碼設定。'))},
  addFld(d){C(d.id).fields.push({id:uid(),label:'新欄位',value:'',long:false});save();render();const ks=$$('.erow .k');const k=ks[ks.length-1];if(k){k.focus();k.select()}},
  longFld(d){const f=C(d.p).fields.find(x=>x.id===d.id);f.long=!f.long;save();render()},
  accent(d){S.site.accent=d.v;applyLook();save();render()},
@@ -18765,7 +18766,46 @@ const ocSecurity=(()=>{
  function center(){if(PUB)return;const p=prefs(),el=modal({title:'安全性與權限',wide:true,body:`<p class="note">保護設定只存在本機。GitHub Pages 為公開靜態網站，訪客遮罩不是權限驗證。</p><div class="row" data-sec-actions></div><hr><label>閒置鎖定（分鐘，0 = 關閉）<input name="idle" type="number" min="0" max="120" value="${esc(String(p.idle??15))}"></label><label>權杖到期日期（手動記錄）<input name="expiry" type="date" value="${esc(p.expiry||'')}"></label><label class="sec-protect-row"><input type="checkbox" name="readonly" ${p.readonly?'checked':''}>緊急唯讀（停止編輯與上傳）</label><p class="note">最近安全紀錄（可由本機使用者修改，不是正式稽核）</p><div data-sec-log></div>`,onOk:f=>{const m=Number(f.elements.idle.value);if(!Number.isInteger(m)||m<0||m>120){toast('請輸入 0–120 分鐘');return false}const q=prefs();q.idle=m;q.expiry=f.elements.expiry.value;q.readonly=f.elements.readonly.checked;setPrefs(q);if(q.readonly)EDIT=false;log('更新安全設定');render()}});const h=el.querySelector('[data-sec-actions]');for(const [name,fn] of [[env?'立即鎖定':'加密 GitHub 權杖',env?lock:enable],['加密私人設定／草稿',privateNotes],['下載私人筆記密文',exportPrivate],['匯入私人筆記密文',importPrivate],['重要檔案保護',protect],['安全檢查報告',report],['下載並驗證上傳前備份',()=>downloadBackup()],['下載上傳前遠端版本',()=>downloadBackup(B+'-remote')],['清除登入憑證',async()=>{if(BUSY||savePending||saveBlocked)return toast('請先完成儲存或備份');if(!await verify('清除憑證','清除登入憑證，不刪除角色資料；私人筆記不會被刪除。'))return;await GH.saveCfg(null);location.reload()}]])h.append(archiveButton(name,fn));const l=el.querySelector('[data-sec-log]');for(const x of get('oc-security-log-v1',[]).slice(0,12)){const e=document.createElement('p');e.className='note';e.textContent=new Date(x.at).toLocaleString('zh-TW')+' · '+x.action+' '+x.detail;l.append(e)}}
  function mount(){if(PUB)return;const m=app.querySelector('.oc-v2-menu-body')||app.querySelector('.top .tools');if(m)m.append(archiveButton('安全性與權限',center));if(prefs().readonly){EDIT=false;app.classList.add('sec-readonly')}else app.classList.remove('sec-readonly');const expiry=prefs().expiry;if(expiry&&Date.parse(expiry)-Date.now()<14*86400000&&!mount.warned){mount.warned=true;toast('GitHub 權杖即將到期或已過期，請檢查安全中心')}}
  function checkSave(next=S){if(prefs().readonly)return '緊急唯讀模式已啟用';if(savedRaw&&prefs().protected?.length){try{const gone=removed(JSON.parse(savedRaw),next),locked=new Set(prefs().protected||[]);if(gone.some(x=>locked.has(x.id)))return '受保護檔案不可刪除；請先解除保護'}catch(e){}}return ''}
- return {startup,mount,preflight,deep,checkSave,verify,removed,counts,log,prefs};
+
+ let clearing=false;
+ async function clearFields(id){
+ const c=C(id),hash=location.hash,auth=env,slot='oc-field-clear-auth-v1';
+ const allowed=()=>!PUB&&EDIT&&!prefs().readonly&&!saveBlocked&&!BUSY&&R.v==='char'&&R.id===id&&location.hash===hash&&C(id)===c&&c?.fields?.length&&env===auth;
+ if(clearing||!allowed())return;
+ clearing=true;
+ try{
+ if(!crypto.subtle)return toast('此環境無法驗證密碼，未清空欄位。');
+ const raw=localStorage.getItem(slot);
+ if(!auth&&!raw){
+ const made=await password('設定本機清空密碼','請設定至少 12 個字元，僅存於此瀏覽器。這次只設定密碼，不會刪除資料。日後若啟用憑證加密，將改用保管庫解鎖密碼。',async p=>{
+ const salt=bytes(16),k=await derive(p,salt),v={salt:b64(salt),...await seal(k,'fields',slot)};
+ if(localStorage.getItem(slot)!==null)throw Error('密碼已設定，請重新操作');
+ put(slot,v)
+ },true);
+ if(made)toast('設定完成。請再按「清空全部欄位」並輸入密碼。');
+ return
+ }
+ await flushInlineSave();await saveQueue;
+ if(!allowed())return;
+ const snapshot=JSON.stringify(c.fields),total=c.fields.length,heads=c.fields.filter(x=>x.kind==='heading').length;
+ const ok=await password('清空「'+c.name+'」的介紹欄位','將刪除 '+(total-heads)+' 個欄位、'+heads+' 個大標題及其全部內容，包含欄位內的表格與分頁。保留角色基本資料、性別、圖庫和其他角色分頁。請輸入'+(auth?'保管庫解鎖密碼':'本機清空密碼')+'，按確認後立即清空。',async p=>{
+ try{if(auth)await unlock(p,auth);else{const v=JSON.parse(raw);if(await open(await derive(p,un64(v.salt)),v,slot)!=='fields')throw Error()}}
+ catch{throw Error('密碼不正確，未刪除任何欄位。')}
+ });
+ if(!ok)return;
+ if(!allowed()||snapshot!==JSON.stringify(c.fields)||(!auth&&raw!==localStorage.getItem(slot)))return toast('資料或狀態已變動，已取消清空。');
+ const before=c.fields,gender=c.gender,emptyFields=[];
+ if(!c.gender&&genderDetected(c))c.gender=genderDetected(c);
+ c.fields=emptyFields;
+ let done=false;
+ try{done=await save()}finally{
+ if(!done&&c.fields===emptyFields){c.fields=before;c.gender=gender}
+ if(C(id)===c&&location.hash===hash)render()
+ }
+ if(done){log('清空角色介紹欄位',id);toast('已清空「'+c.name+'」的介紹欄位。')}else toast('儲存失敗，已還原欄位。')
+ }finally{clearing=false}
+ }
+ return {startup,mount,preflight,deep,checkSave,verify,removed,counts,log,prefs,clearFields};
 })();
 const secValid=validBackup;validBackup=function(d){return ocSecurity.deep(d)&&secValid(d)};
 const secPush=ghPush;ghPush=async function(force,pg){await ocSecurity.preflight();const checked=JSON.stringify(S);const r=await secPush(force,pg,checked);ocSecurity.log('上傳成功');return r};
