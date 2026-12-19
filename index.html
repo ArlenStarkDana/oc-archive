@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9JZKOGWz69owiwctxXeQ9zUcZdjC+gVDX5m2N1VwQEY=' 'sha256-fnpZd6indmkdvYoE1txrbLCR3T+atxONQXmS0cYbpLQ=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hf5/Vtxv5pFKuV9VtcNdkjxmONPDweWuhDbD7PmLidM=' 'sha256-fnpZd6indmkdvYoE1txrbLCR3T+atxONQXmS0cYbpLQ=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -14503,6 +14503,14 @@ licenseURL: http://scripts.sil.org/OFL */
 .typekit section:has(option[value=aosagi]:checked) .ao-tools{display:block}
 .ao-tools input{display:block;max-width:100%;margin:10px 0}
 .ao-title{display:block;max-width:100%;background:currentColor;overflow:hidden;white-space:nowrap;text-indent:-9999px;mask-size:contain;mask-position:center;mask-repeat:no-repeat;text-shadow:none}
+</style><style>
+main>.world-track{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px 26px;flex-wrap:wrap;width:min(var(--oc-edge,94%),1200px);margin:18px auto;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px}
+.world-track>div{flex:1 1 210px;min-width:0;overflow-wrap:anywhere;font-family:var(--kit-title)}
+.world-track .music-byline{margin:2px 0 0;justify-content:flex-start;font-family:var(--sans)}
+.world-track audio{flex:1 1 300px;min-width:0;width:100%;max-width:540px;height:42px}
+.track-fields audio,.track-fields input{width:100%;max-width:100%}
+.track-fields audio[hidden],.track-fields button[hidden]{display:none!important}
+.track-fields p{font-size:14px;overflow-wrap:anywhere}
 </style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
@@ -15240,7 +15248,7 @@ function render(){if(oiIndexState!==S||oiIndexMode!==String(PUB)+String(EDIT)){o
  if(R.v==='settings'&&PUB)R={v:'home'};
  if(R.v==='ability'&&!abilityById(R.id))R={v:'abilities'};
  const body=R.v==='world'?vWorld(W(R.id),R.tab):R.v==='paro'?vParo(W(R.id),W(R.id).paros.find(p=>p.id===R.pid)):R.v==='char'?vChar(C(R.id),R.tab,R.item):R.v==='ref'?vRef(X(R.id)):R.v==='settings'?vSettings():R.v==='abilities'?vAbilities():R.v==='characterstats'?vCharacterStats():R.v==='ability'?vAbility(abilityById(R.id)):vHome();
- app.innerHTML=topbar()+'<main>'+body+'</main>'+footer();
+ const prevTrack=app.querySelector('[data-world-audio]');app.innerHTML=topbar()+'<main>'+body+'</main>'+footer();mountWorldTrack(prevTrack);
  const layoutTop=app.querySelector('.top'),layoutTabs=app.querySelector('main>.tabs');const updateLayoutOffsets=()=>{document.documentElement.style.setProperty('--oc-top-height',`${Math.ceil(layoutTop?.getBoundingClientRect().height||0)}px`);document.documentElement.style.setProperty('--oc-tabs-height',`${Math.ceil(layoutTabs?.getBoundingClientRect().height||0)}px`)};updateLayoutOffsets();if(typeof ResizeObserver==='function'){const layoutObserver=new ResizeObserver(updateLayoutOffsets);if(layoutTop)layoutObserver.observe(layoutTop);if(layoutTabs)layoutObserver.observe(layoutTabs);ROs.push(layoutObserver)}
  restoreHomeFilterOffsets();restoreFamilyViewOffsets();
  const key=R.v+(R.id||'')+(R.pid||'')+(R.item||'');if(key!==lastKey){lastKey=key;window.scrollTo(0,0)}
@@ -15361,12 +15369,72 @@ function customPhotoBadge(w,photo){
 function wcard(w){const photo=worldImage(w);const cs=charsOf(w.id);return `<div class="wcard" data-sid="${w.id}"><a class="open-world" href="#w-${w.id}" aria-label="${esc(w.name)}" draggable="false"></a>${E(grip('cgrip'))}<div class="cov">${pic(photo,w.name)}${photo?customPhotoBadge(w,photo):sceneBadge(w)}</div><div class="wb"><h3>${esc(w.name)}</h3>${w.tagline?`<p>${esc(w.tagline)}</p>`:''}${mediaTypes(w).length?`<div class="world-media-tags">${orderedMediaTypes().filter(([id])=>mediaTypes(w).includes(id)).map(([,name])=>`<span>${name}</span>`).join('')}</div>`:''}<div class="cnt">${cs.length?`<span class="avs">${cs.slice(0,5).map(c=>`<span>${pic(c.avatar,c.name)}</span>`).join('')}</span>`:''}${cs.length} ${esc(L('charCount'))}</div></div></div>`}
 
 /* ---------- world ---------- */
+function worldTrackBar(w){
+ const t=w?.worldTrack
+ if(!t||!mediaValid('audio',t.src))return ''
+ return `<section class="world-track" aria-label="世界觀音樂"><div><strong>♫　${esc(t.title||'世界觀主題曲')}</strong>${mediaByline({kind:'audio',src:t.src,artist:t.artist,link:t.link})}</div><audio data-world-audio="${esc(w.id)}" controls preload="none" aria-label="${esc(t.title||'世界觀主題曲')}"></audio></section>`
+}
+function mountWorldTrack(previous){
+ const next=app.querySelector('[data-world-audio]')
+ if(next){
+  const src=mediaURL(W(next.dataset.worldAudio).worldTrack.src)
+  if(previous&&previous.dataset.worldAudio===next.dataset.worldAudio&&previous.getAttribute('src')===src){next.replaceWith(previous);return}
+  next.src=src
+ }
+ if(previous)previous.pause()
+}
+function trackFields(w){
+ const t=w?.worldTrack||{}
+ return `<details class="world-fonts track-fields"><summary>♫　世界觀音樂 · MP3${t.src?'（已設定）':''}</summary>
+ <small>每個世界觀可放一首，最多 20 MB。儲存並上傳後訪客可自行播放。請確認你有權公開分享音檔。</small>
+ <input type="file" accept=".mp3,audio/mpeg" data-track-file aria-label="選擇 MP3">
+ <p data-track-note role="status"></p>
+ <audio controls preload="none" data-track-preview aria-label="音樂試聽"></audio>
+ ${fld('曲名',inp('trackTitle',t.title||'','世界觀主題曲'))}
+ ${fld('音樂作者／演出者',inp('trackArtist',t.artist||''))}
+ ${fld('作品來源網址',inp('trackLink',t.link||'','https://…'))}
+ <button type="button" data-track-clear class="btn sm">移除音樂</button></details>`
+}
+function bindTrack(f,w){
+ let src=w?.worldTrack?.src||'',pending=false
+ const box=f.querySelector('.track-fields'),file=box.querySelector('[data-track-file]'),note=box.querySelector('[data-track-note]'),player=box.querySelector('audio'),clear=box.querySelector('button[data-track-clear]'),fields=f.elements
+ function show(text){
+  note.textContent=text;player.hidden=clear.hidden=!src
+  if(src)player.src=mediaURL(src);else player.removeAttribute('src')
+  player.load()
+ }
+ show(src?'目前音樂可試聽，選擇新檔即可替換。':'尚未加入音樂')
+ file.onchange=async()=>{
+  const a=file.files[0];if(!a)return
+  file.value=''
+  if(!/\.mp3$/i.test(a.name)||!a.size||a.size>MEDIA_LIMIT){note.textContent='請選擇 20 MB 以內的 MP3，原設定已保留。';return}
+  pending=file.disabled=clear.disabled=true;note.textContent='正在讀取音樂…'
+  try{
+   const data=await new Promise((ok,bad)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=r.onabort=bad;r.readAsDataURL(new Blob([a],{type:'audio/mpeg'}))})
+   if(!mediaValid('audio',data))throw Error()
+   if(src){fields.trackArtist.value='';fields.trackLink.value='';fields.trackTitle.value=''}
+   src=data
+   if(!fields.trackTitle.value.trim())fields.trackTitle.value=a.name.slice(0,-4)
+   show('已選擇 '+a.name+'，請試聽並確認作者及來源。')
+  }catch{note.textContent='讀取失敗，原設定已保留。'}
+  finally{pending=file.disabled=clear.disabled=false}
+ }
+ clear.onclick=()=>{src='';for(const k of ['trackTitle','trackArtist','trackLink'])fields[k].value='';show('儲存後移除此世界觀的音樂。');f.closest('.ov').dataset.unsaved='1'}
+ f.readWorldTrack=()=>{
+  if(pending){toast('請等音樂讀取完成');return false}
+  if(!src)return null
+  const url=fields.trackLink.value.trim()
+  if(url&&!sourceUrl(url)){box.open=true;fields.trackLink.focus();toast('請填寫完整的 http 或 https 來源網址');return false}
+  return {src,title:fields.trackTitle.value.trim(),artist:fields.trackArtist.value.trim(),link:url}
+ }
+}
+
 function vWorld(w,tab){const photo=worldImage(w);const cs=charsOf(w.id);
  const tabs=[{k:'chars',key:worldPageKey(w,'chars'),l:worldPageName(w,'chars'),n:cs.length},{k:'refs',key:worldPageKey(w,'refs'),l:worldPageName(w,'refs'),n:externalOf(w.id).length},{k:'about',key:worldPageKey(w,'about'),l:worldPageName(w,'about')},{k:'timeline',key:worldPageKey(w,'timeline'),l:worldPageName(w,'timeline'),n:w.events.length},{k:'graph',key:worldPageKey(w,'graph'),l:worldPageName(w,'graph')},{k:'family',key:worldPageKey(w,'family'),l:worldPageName(w,'family'),n:familyTrees(w).length},{k:'lineage',key:worldPageKey(w,'lineage'),l:worldPageName(w,'lineage'),n:lineages(w).length},{k:'paro',key:worldPageKey(w,'paro'),l:worldPageName(w,'paro'),n:w.paros.length+extNodes(w).length}];
  tabs.push(...worldTabs(w).map(t=>({k:t.id,key:'worldtab:'+w.id+':'+t.id,l:t.name})));const order=worldTabOrder(w);tabs.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));if(!tabs.some(t=>t.k===tab))tab='chars';const custom=worldTabs(w).find(t=>t.id===tab);
  const body=custom?wCustom(w,custom):tab==='refs'?wRefs(w):tab==='about'?wAbout(w):tab==='timeline'?timeline(w,null):tab==='graph'?wGraph(w,cs):tab==='family'?wFamily(w):tab==='lineage'?wLineage(w):tab==='paro'?wParo(w):wChars(w,cs);
  return `<section class="whead">${photo?`<div class="bg"><img src="${esc(U(photo))}" data-image-origin="${esc(photo)}" alt=""></div>${credit(w.coverArtist||sourceCredit(photo).artist,w.coverLink||sourceCredit(photo).link)}`:sceneBadge(w)}<div class="in"><a class="back" href="#">${ic('back')}${lbl('label:allWorlds',L('allWorlds'))}</a><h1>${ed('world:'+w.id+':name',w.name)}</h1>${w.tagline||EDIT?`<p>${ed('world:'+w.id+':tagline',w.tagline)}</p>`:''}${E(`<div class="row" style="margin-top:18px"><button class="btn sm" data-act="editWorld" data-id="${w.id}">${ic('img')}封面與總覽</button><button class="btn sm" data-act="sideLogo" data-id="${w.id}">側邊 LOGO</button><button class="btn sm" data-act="delWorld" data-id="${w.id}">${ic('trash')}刪除</button></div>`)}</div></section>
- ${tabsBar('w-'+w.id,tabs,tab,EDIT?w.id:null,E(`<button type="button" class="btn sm world-tab-manage" data-act="worldTabMgr" data-w="${w.id}">${ic('plus')}分類管理</button>`),'WorldTab')}<section class="band">${body}</section>`}
+ ${worldTrackBar(w)}${tabsBar('w-'+w.id,tabs,tab,EDIT?w.id:null,E(`<button type="button" class="btn sm world-tab-manage" data-act="worldTabMgr" data-w="${w.id}">${ic('plus')}分類管理</button>`),'WorldTab')}<section class="band">${body}</section>`}
 function wChars(w,cs){cs=cs.filter(c=>studioLineAllowed(w,c.id));return `<div class="sec-h"><h2>${ed(worldPageKey(w,'chars'),worldPageName(w,'chars'))}</h2>${E(`<div class="row"><button class="btn" data-act="genderManager" data-w="${w.id}">性別管理</button><button class="btn" data-act="copyCharWorld" data-w="${w.id}">${ic('plus')}從既有角色複製</button><button class="btn pri" data-act="addChar" data-w="${w.id}">${ic('plus')}新增角色</button></div>`)}</div>
  ${cs.length?`<div class="cgrid" data-sort="Char" data-p="${w.id}">${cs.map(c=>`<div class="ccard" data-profile="#c-${c.id}" data-sid="${c.id}" draggable="false">${E(grip('cgrip'))}<a class="person-link" draggable="false" aria-label="${esc(c.name)}" href="#c-${c.id}"></a><div class="pic">${pic(c.avatar,c.name)}${c.avatar?credit(c.avatarArtist||sourceCredit(c.avatar).artist,c.avatarLink||sourceCredit(c.avatar).link):''}</div><h3>${esc(c.name)}</h3>${c.subtitle?`<p>${esc(c.subtitle)}</p>`:''}</div>`).join('')}</div>`:empty('尚無角色。',EDIT?`<button class="btn pri" data-act="addChar" data-w="${w.id}">${ic('plus')}新增角色</button>`:'')}`}
 function wRefs(w){const xs=externalOf(w.id).filter(c=>studioLineAllowed(w,c.id));return `<div class="sec-h"><h2>${esc(worldPageName(w,'refs'))}</h2>${E(extBtn(w.id))}</div><p class="note">收錄非原創與未建檔角色，不計入 OC 統計。</p>${['nonoriginal','original'].map(kind=>{const list=xs.filter(x=>refKind(x)===kind);return `<section style="margin-bottom:32px"><h3>${kind==='nonoriginal'?'非原創角色':'原創・未建檔'}</h3>${list.length?`<div class="cgrid ref-cards">${list.map(c=>`<div class="ccard" data-profile="${profileLink(c)}"><a class="person-link" draggable="false" aria-label="${esc(c.name)}" href="${profileLink(c)}"></a><div class="pic">${pic(c.avatar,c.name)}${c.avatar?credit(c.avatarArtist||sourceCredit(c.avatar).artist,c.avatarLink||sourceCredit(c.avatar).link):''}</div><h3>${esc(c.name)}</h3>${c.source?`<p>${esc(c.source)}</p>`:''}${c.brief?'<p class="ref-brief excerpt">'+esc(c.brief)+'</p>':''}</div>`).join('')}</div>`:empty('尚未新增此類角色。')}</section>`}).join('')}`}
@@ -16437,20 +16505,21 @@ function mountWorldAppearance(el,w){
 function worldForm(w){
  const n=!w
  const el=modal({title:n?'新增世界觀':'封面與總覽',
- body:worldAppearance(w)+localFontsForm(w)+fld('一句話介紹',inp('tagline',w?.tagline||''))+fld('世界觀類型',`<select name="worldType">${worldTypeOptions(w?worldType(w):worldType({worldType:homeWorldType}))}</select>`)+fldD('作品類型（選填，可複選）',mediaPick(w?mediaTypes(w):mediaTypes({mediaTypes:[homeMediaType]})))+fld('世界總覽',ta('desc',w?.desc||'',6),'空一行會分成新段落。細節也可以在「世界設定」分頁分段新增。'),
+ body:worldAppearance(w)+trackFields(w)+localFontsForm(w)+fld('一句話介紹',inp('tagline',w?.tagline||''))+fld('世界觀類型',`<select name="worldType">${worldTypeOptions(w?worldType(w):worldType({worldType:homeWorldType}))}</select>`)+fldD('作品類型（選填，可複選）',mediaPick(w?mediaTypes(w):mediaTypes({mediaTypes:[homeMediaType]})))+fld('世界總覽',ta('desc',w?.desc||'',6),'空一行會分成新段落。細節也可以在「世界設定」分頁分段新增。'),
  onOk:(f,dialog)=>{
   if(f.querySelector('[type=submit]').disabled){toast('請先完成封面設定');return false}
   const v=vals(f);if(!need(v.name,'請填寫名稱'))return false
+  const worldTrack=f.readWorldTrack();if(worldTrack===false)return false;
   if(v.titleFace==='aosagi'&&!f._art){toast('請先在此世界觀字型內產生青鷺明朝題字');return false}
   const photo=v.coverMode==='image'?v.cover:''
   if(v.coverMode==='image'&&!photo){toast('請先選擇圖片');return false}
   const meta=photo?creditRead(f,'cover'):{artist:'',link:''};if(!meta)return false
   if(dialog._imageViewsDraft)for(const src of dialog._imageViewsDraft.keys())if(src!==photo)dialog._imageViewsDraft.delete(src)
   if(n){w={id:uid(),sections:[],paros:[],events:[],customTabs:[],tabOrder:[...WORLD_FIXED_TABS],pageNames:{}};S.worlds.push(w)}
-  Object.assign(w,{name:v.name.trim(),tagline:v.tagline.trim(),titleFace:titleFace(v),aoArt:f._art||null,worldFonts:readLocalFonts(f),coverMode:v.coverMode,coverScene:+v.coverScene,cover:photo,coverArtist:meta.artist,coverLink:meta.link,desc:v.desc,worldType:worldType(v),mediaTypes:pickedMedia(f),customTabs:worldTabs(w)})
+  Object.assign(w,{name:v.name.trim(),tagline:v.tagline.trim(),titleFace:titleFace(v),aoArt:f._art||null,worldTrack,worldFonts:readLocalFonts(f),coverMode:v.coverMode,coverScene:+v.coverScene,cover:photo,coverArtist:meta.artist,coverLink:meta.link,desc:v.desc,worldType:worldType(v),mediaTypes:pickedMedia(f),customTabs:worldTabs(w)})
   save();n?go('w-'+w.id):render()
  }})
- mountWorldAppearance(el,w)
+ bindTrack(el.querySelector('form'),w);mountWorldAppearance(el,w)
 }
 
 function pofFld(c,lbl){const others=S.chars.filter(x=>!c||x.id!==c.id),cur=c?.paroOf||'',cws=cur&&C(cur)?chainW(cur):[];
@@ -18722,21 +18791,16 @@ const ocStudio=(()=>{
  function roster(w,t){const [e,h]=panel(t.name+'・家族名冊'),rows=t.members.map(m=>[familyMemberName(m),m.generation||'',m.mainLine?'主脈':'',...Object.keys(FAMILY_DATES).map(k=>familyEvent(w,m,k)?.date||m[k]||'')]);const heads=['姓名','世代','主脈','出生','死亡','繼承','退位'];h.append(table(heads,rows));for(const m of t.members){const loc=familyOtherLocations(w,t,m);if(loc.length){const r=row(n('span',familyMemberName(m)));for(const x of loc)r.append(b(x.t.name,()=>{e.close();familySelected.set(x.w.id,x.t.id);go('w-'+x.w.id+'-family')}));h.append(r)}}h.append(b('下載文字名冊',()=>download(safeName(t.name)+'.txt',new Blob([[heads,...rows].map(r=>r.join('\t')).join('\n')],{type:'text/plain;charset=utf-8'}))))}
  function table(head,rows){const wrap=n('div','','studio-scroll'),t=n('table','','studio-table'),thead=n('thead'),tr=n('tr');for(const x of head)tr.append(n('th',x));thead.append(tr);t.append(thead);const tb=n('tbody');for(const r of rows){const tr=n('tr');for(const x of r){const td=n('td');if(x instanceof Node)td.append(x);else td.textContent=String(x??'');tr.append(td)}tb.append(tr)}t.append(tb);wrap.append(t);return wrap}
 
- function images(){const groups=new Map();for(const c of allPeople())for(const r of rotationImages(c)){if(!groups.has(r.src))groups.set(r.src,{src:r.src,refs:[]});groups.get(r.src).refs.push({c,r,key:c.id+'|'+r.key})}return [...groups.values()]}
- function studioResourceImage(im,src){const url=thumbOf(src)||U(src);let fallback=false;im.addEventListener('error',()=>{if(!fallback&&url!==U(src)){fallback=true;im.src=U(src)}});if(typeof IntersectionObserver==='function'){const o=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting||!im.isConnected){o.disconnect();if(im.isConnected)im.src=url}}},{rootMargin:'300px'});o.observe(im)}else im.src=url}
- function resourceLibrary(){const [e,h]=panel('共用委託圖資源庫'),list=images(),out=n('div','','studio-image-grid'),pager=row(),q=archiveSearchInput('搜尋角色、作品或繪師',()=>{page=0;draw()}),view=sel([['grid','網格'],['masonry','瀑布流']],'grid',()=>draw(),'排列方式');let page=0;h.append(row(q,view),pager,out,n('p','以相同圖片來源合併顯示，不重新上傳。原圖及署名保留；分級作品不列入。','note'));if(can())h.append(b('圖片壓縮預覽',compressPreview));function draw(){out.replaceChildren();pager.replaceChildren();out.classList.toggle('studio-masonry',view.value==='masonry');const term=q.value.toLowerCase(),filtered=list.filter(x=>x.refs.some(({c,r})=>`${c.name} ${r.artist||''} ${r.title||''}`.toLowerCase().includes(term))),pages=Math.max(1,Math.ceil(filtered.length/24));page=Math.min(page,pages-1);const prev=b('上一頁',()=>{page--;draw()}),next=b('下一頁',()=>{page++;draw()});prev.disabled=!page;next.disabled=page+1>=pages;pager.append(n('span',`${filtered.length} 張・${page+1}/${pages}`),prev,next);for(const x of filtered.slice(page*24,page*24+24)){const {c,r,key}=x.refs[0],a=n('article','','studio-image-card'),im=n('img');im.loading='lazy';im.decoding='async';studioResourceImage(im,x.src);im.alt=r.title||c.name;im.onclick=()=>openLB([{src:x.src,cap:[r.title,r.artist].filter(Boolean).join('・')}],0);a.append(im,n('h3',r.title||c.name),n('p',r.artist?'繪師：'+r.artist:'繪師未記錄','note'));for(const ref of x.refs){const l=n('a',ref.c.name,'tag');l.href=profileLink(ref.c);a.append(l)}const meta=(state().imageMeta||[]).find(m=>x.refs.some(r=>r.key===m.key));if(meta){if(meta.license)a.append(n('p','作品授權：'+meta.license,'note'));if(meta.people?.length)a.append(n('p','登場人物：'+meta.people.map(id=>person(id)?.name).filter(Boolean).join('、'),'note'))}if(can())a.append(row(b('作品資訊',()=>imageMeta(x,meta,draw)),b('引用至角色圖庫',()=>reuseImage(x))));out.append(a)}}draw()}
- function imageMeta(x,old,done){if(!can())return;const [e,h]=panel('作品資訊與授權'),license=n('textarea'),picked=new Set(old?.people||x.refs.map(r=>r.c.id));license.value=old?.license||'';h.append(labeled('授權及使用限制（公開資料，勿填私人合約或價格）',license));for(const c of allPeople()){const ck=n('input');ck.type='checkbox';ck.checked=picked.has(c.id);ck.onchange=()=>ck.checked?picked.add(c.id):picked.delete(c.id);const l=n('label',c.name,'studio-row');l.prepend(ck);h.append(l)}h.append(b('儲存作品資訊',()=>{if(!can())return;write('imageMeta',[...(state().imageMeta||[]).filter(m=>!x.refs.some(r=>r.key===m.key)),{key:old?.key||x.refs[0].key,license:license.value.trim(),people:[...picked]}]);e.close();done()}))}
- function reuseImage(x){if(!can())return;const [e,h]=panel('引用既有圖片'),p=sel(S.chars.map(c=>[c.id,c.name]),R.v==='char'?R.id:S.chars[0]?.id,()=>draw(),'角色'),out=n('div');h.append(p,out,n('p','新增圖庫引用而非重新上傳；會保留來源網址、圖說及繪師。請先確認作品授權允許。','note'));function draw(){out.replaceChildren();const c=C(p.value),tabs=(c?.tabs||[]).filter(t=>t.type==='gallery'),t=sel(tabs.map(t=>[t.id,t.name]),tabs[0]?.id,()=>{},'圖庫');out.append(t,b('確認引用',()=>{if(!can())return;const tab=C(p.value)?.tabs.find(a=>a.id===t.value&&a.type==='gallery');if(!tab)return toast('請先建立圖庫');if(tab.items.some(a=>a.img===x.src))return toast('此圖庫已有相同圖片');const r=x.refs[0].r;if(!confirm('確認已有授權，並將原圖引用至此圖庫？'))return;tab.items.push({id:uid(),img:x.src,note:r.title||'',artist:r.artist||'',link:r.link||'',date:'',with:[],rate:''});save();e.close();toast('已引用')}))}draw()}
  function compressPreview(){if(!can())return;const [e,h]=panel('圖片壓縮預覽（不改寫作品）'),file=input('圖片','','file'),size=input('最長邊','1600','number'),out=n('div');file.accept='image/png,image/jpeg,image/webp,image/gif,image/avif';size.min=200;size.max=4000;h.append(file,labeled('最長邊像素',size),b('產生預覽',async()=>{if(!can()||!file.files[0])return;const f=file.files[0];out.textContent='處理中…';try{const u=await readImg(f,Math.min(4000,Math.max(200,+size.value||1600))),im=n('img');im.src=u;const payload=u.split(',')[1]||'',bytes=Math.floor(payload.length*3/4);out.replaceChildren(n('p',`原檔 ${(f.size/1024).toFixed(1)} KiB → 預覽約 ${(bytes/1024).toFixed(1)} KiB`),im,b('下載預覽檔',()=>{const a=n('a');a.href=u.replace(';ocanim=1;',';');a.download='preview.'+(u.includes('image/gif')?'gif':u.includes('image/webp')?'webp':u.includes('image/png')?'png':'jpg');a.click()}))}catch(err){out.textContent='圖片無法處理，原檔不變。'}}),out)}
  function imageKeys(root){const count=new Map(),out=[];for(const im of root.querySelectorAll('img')){if(im.closest('.nsf,.lb,.iv-pair,.image-view-stage,.avatar-editor,.home-banner-main,.ov,.oc-home-slide,.oc-rotation'))continue;const src=imageViewSource(im);if(!src)continue;const p=im.closest('[data-sid],[data-jump-field],.chead,.whead,.wcard,.ccard,.ref,.gal');if(!p)continue;const id=p.dataset.sid||p.dataset.jumpField||p.getAttribute('href')||p.className;const key=JSON.stringify([archiveRoute().split('~')[0],String(id)]),i=count.get(key)||0;count.set(key,i+1);out.push({im,src,key:key+'|'+i})}return out}
  function applyCrops(root){for(const {im,src,key} of imageKeys(root)){const v=(state().crops||[]).find(x=>x.key===key&&x.src===src);if(v)imageViewStyle(im,v)}}
  function crops(){if(!can())return;const imgs=imageKeys(app.querySelector('main')||app),[e,h]=panel('本頁圖片獨立取景'),out=n('div');if(!imgs.length)return h.append(n('p','本頁沒有可調整圖片。','note'));h.append(n('p','依頁面、圖片所在區塊及原始來源識別。若重新排列導致識別不同，保留原本取景，不強行套用至另一張圖。','note'));for(const [i,x] of imgs.entries()){const im=n('img');im.src=U(x.src);im.style.width='76px';im.style.height='80px';im.style.objectFit='cover';const old=(state().crops||[]).find(v=>v.key===x.key&&v.src===x.src)||imageViewGet(x.src),v={...imageViewClean(old),rot:ocEmbed.rotation(old?.rot),flipX:old?.flipX===true,flipY:old?.flipY===true},controls=n('div');const values={};for(const [key,label,max,min] of [['x','水平',100,0],['y','垂直',100,0],['z','縮放',300,100]]){const r=input(label,v[key],'range');r.min=min;r.max=max;r.oninput=()=>{v[key]=+r.value;imageViewStyle(im,v)};values[key]=r;controls.append(labeled(label,r))}for(const [key,label] of [['flipX','水平翻轉'],['flipY','垂直翻轉']]){const c=n('input');c.type='checkbox';c.checked=v[key];c.onchange=()=>{v[key]=c.checked;imageViewStyle(im,v)};controls.append(labeled(label,c))}const rot=sel([['0','0°'],['90','90°'],['180','180°'],['270','270°']],String(v.rot),x=>{v.rot=+x;imageViewStyle(im,v)},'旋轉');controls.append(labeled('旋轉',rot));imageViewStyle(im,v);h.append(row(im,controls,b('儲存此位置',()=>{if(!can())return;write('crops',[...(state().crops||[]).filter(v=>v.key!==x.key),{key:x.key,src:x.src,...v}]);imageViewStyle(x.im,v);toast('已儲存')}),b('恢復共用取景',()=>{if(!can())return;write('crops',(state().crops||[]).filter(v=>v.key!==x.key));imageViewStyle(x.im,imageViewGet(x.src));e.close()})))}}
- function dashboard(){if(!can())return;const [e,h]=panel('創作者工作台'),cards=n('div','','studio-dashboard');const commands=[['網站健檢與備份',()=>{e.close();careOpen()}],['資料完整性檢查',ocHealth],['本機歷史版本',historyDialog],['本機儲存管理',ocAux.dialog],['首頁版面配置',homeSettings],['共用圖片資源庫',resourceLibrary],...(imageKeys(app.querySelector('main')||app).length?[['圖片個別取景／旋轉',crops]]:[]),['安全中心',()=>{e.close();const btn=[...app.querySelectorAll('button')].find(x=>x.textContent.trim()==='安全性與權限');if(btn)btn.click();else toast('請從工具選單開啟安全性與權限')}],['備份驗證演練',backupDrill],['資料矛盾集中檢查',diagnostics],['模組化管理',()=>{e.close();const btn=[...app.querySelectorAll('button')].find(x=>x.textContent==='模組化管理');btn?.click()}]];for(const [label,fn] of commands){const a=b(label,fn);cards.append(a)}h.append(n('p',`角色 ${S.chars.length}・世界觀 ${S.worlds.length}・${DIRTY?'有待上傳變更':'沒有待上傳標記'}・${saveBlocked?'儲存衝突：需先處理':'未偵測本機儲存阻擋'}`,'note'),cards);ivWork(e,h)}
+ function dashboard(){if(!can())return;const [e,h]=panel('創作者工作台'),cards=n('div','','studio-dashboard');const commands=[['網站健檢與備份',()=>{e.close();careOpen()}],['資料完整性檢查',ocHealth],['本機歷史版本',historyDialog],['本機儲存管理',ocAux.dialog],['首頁版面配置',homeSettings],...(imageKeys(app.querySelector('main')||app).length?[['圖片個別取景／旋轉',crops]]:[]),['安全中心',()=>{e.close();const btn=[...app.querySelectorAll('button')].find(x=>x.textContent.trim()==='安全性與權限');if(btn)btn.click();else toast('請從工具選單開啟安全性與權限')}],['備份驗證演練',backupDrill],['資料矛盾集中檢查',diagnostics],['模組化管理',()=>{e.close();const btn=[...app.querySelectorAll('button')].find(x=>x.textContent==='模組化管理');btn?.click()}]];for(const [label,fn] of commands){const a=b(label,fn);cards.append(a)}h.append(n('p',`角色 ${S.chars.length}・世界觀 ${S.worlds.length}・${DIRTY?'有待上傳變更':'沒有待上傳標記'}・${saveBlocked?'儲存衝突：需先處理':'未偵測本機儲存阻擋'}`,'note'),cards);ivWork(e,h)}
  function diagnostics(){if(!can())return;const [e,h]=panel('資料矛盾與引用檢查'),issues=[];for(const f of state().fields||[]){if(!person(f.person))issues.push([f.label,'進階欄位所屬角色不存在']);if(f.kind==='person'&&!person(f.target))issues.push([f.label,'人物引用失效']);if(f.kind==='ability'&&!abilityById(f.target))issues.push([f.label,'能力引用失效']);if(f.kind==='core'&&!ocFields(person(f.target)).some(x=>x.id===f.field))issues.push([f.label,'核心欄位引用失效'])}for(const w of S.worlds)for(const t of familyTrees(w))for(const m of t.members){const get=k=>String(familyEvent(w,m,k)?.date||m[k]||'').match(/^\s*(\d{1,6})(?:年|[-/.]|$)/),born=get('birth'),dead=get('death'),inherit=get('inherit'),abdicate=get('abdicate');if(born&&dead&&+born[1]>+dead[1])issues.push([familyMemberName(m),'出生年份晚於死亡年份']);if(inherit&&abdicate&&+inherit[1]>+abdicate[1])issues.push([familyMemberName(m),'繼承年份晚於退位年份'])}h.append(n('p','僅提示異常，奇幻設定可存在例外；不自動修正。','note'),issues.length?table(['檔案','可能矛盾'],issues):n('p','新增檢查未發現問題。'),b('開啟原有全站資料檢查',ocHealth))}
  function backupDrill(){if(!can())return;const [e,h]=panel('備份還原演練（不寫入）'),f=input('選擇備份 JSON','','file'),out=n('p','','note');f.accept='.json,application/json';f.onchange=async()=>{const file=f.files[0];if(!file||!can())return;if(file.size>100*1024*1024){out.textContent='檔案超過 100 MiB，未讀取';return}try{const d=JSON.parse(await file.text());if(!validBackup(d))throw Error('備份格式或深度檢查未通過');const copy=norm(JSON.parse(JSON.stringify(d)));if(!validBackup(copy))throw Error('正規化後驗證失敗');out.textContent=`演練通過：${copy.worlds.length} 個世界觀、${copy.chars.length} 位角色。僅於記憶體驗證，未覆蓋任何資料。`}catch(err){out.textContent='演練失敗：'+err.message}};h.append(n('p','選擇既有 JSON 備份，模擬解析及正規化，不寫入本機或 GitHub。','note'),f,out)}
- function mount(){const main=app.querySelector('main');if(!main)return;const c=['char','ref'].includes(R.v)?person(R.id):null,w=R.v==='world'?W(R.id):null;if(R.v==='home'){homeExtras(main);const hero=main.querySelector('.hero');if(can()){const controls=row(b('首頁版面配置',homeSettings),b('創作者工作台',dashboard),b('網站健檢與備份',careOpen));controls.classList.add('studio-home-controls');main.prepend(controls)}const direct=main.querySelector('.oc-home-direct .oc-direct-row');direct?.append(b('共用圖片資源庫',resourceLibrary));homeApply()}if(c)mountFields(main,c);if(w&&!EDIT){const lines=(S.ocWorldLines||[]).filter(l=>l.world===w.id);if(lines.length){const control=row(n('span','世界線閱覽（只篩選人物、關係圖、時間線、族譜、師徒頁）','note'),sel([['','全部原始資料'],...lines.map(l=>[l.id,l.name])],studioWorldLine(w)||'',id=>{studioLineSelections.set(w.id,id);render()},'世界線閱覽'));const band=main.querySelector(':scope > .band');band?.prepend(control);if(studioWorldLine(w))main.querySelectorAll('[data-act=ftPdf]').forEach(x=>x.remove())}}if(w&&R.tab==='family'){const view=studioFilteredWorld(w);familyTools(view,currentFamily(view),main);}const menu=app.querySelector('.oc-v2-menu-body');if(menu){menu.append(b('共用圖片資源庫',resourceLibrary));if(can())menu.append(b('創作者工作台',dashboard),b('網站健檢與備份',careOpen))}applyCrops(main);observeImages(main)}
+ function mount(){const main=app.querySelector('main');if(!main)return;const c=['char','ref'].includes(R.v)?person(R.id):null,w=R.v==='world'?W(R.id):null;if(R.v==='home'){homeExtras(main);const hero=main.querySelector('.hero');if(can()){const controls=row(b('首頁版面配置',homeSettings),b('創作者工作台',dashboard),b('網站健檢與備份',careOpen));controls.classList.add('studio-home-controls');main.prepend(controls)}homeApply()}if(c)mountFields(main,c);if(w&&!EDIT){const lines=(S.ocWorldLines||[]).filter(l=>l.world===w.id);if(lines.length){const control=row(n('span','世界線閱覽（只篩選人物、關係圖、時間線、族譜、師徒頁）','note'),sel([['','全部原始資料'],...lines.map(l=>[l.id,l.name])],studioWorldLine(w)||'',id=>{studioLineSelections.set(w.id,id);render()},'世界線閱覽'));const band=main.querySelector(':scope > .band');band?.prepend(control);if(studioWorldLine(w))main.querySelectorAll('[data-act=ftPdf]').forEach(x=>x.remove())}}if(w&&R.tab==='family'){const view=studioFilteredWorld(w);familyTools(view,currentFamily(view),main);}const menu=app.querySelector('.oc-v2-menu-body');if(menu){if(can())menu.append(b('創作者工作台',dashboard),b('網站健檢與備份',careOpen))}applyCrops(main);observeImages(main)}
  let observer=null;function observeImages(root){observer?.disconnect();if(!('IntersectionObserver'in window))return;observer=new IntersectionObserver(entries=>{for(const x of entries)if(x.isIntersecting){const im=x.target,src=im.dataset.studioSrc;if(src){im.src=src;delete im.dataset.studioSrc}observer.unobserve(im)}},{rootMargin:'300px'});for(const im of root.querySelectorAll('img[loading="lazy"]')){im.decoding='async';/* Native lazy loading remains responsible for existing src to avoid changing zoom/source credits. */if(im.dataset.studioSrc)observer.observe(im)}}
- return {mount,homeApply,familyPins,familySvg,homeConfig,yearDiff,heightSvg,images,write,applyCrops};
+ return {mount,homeApply,familyPins,familySvg,homeConfig,yearDiff,heightSvg,write,applyCrops};
 })();
 const studioLineSelections=new Map();
 function studioWorldLine(w){if(!w||EDIT||R.v!=='world'||R.id!==w.id)return '';const id=studioLineSelections.get(w.id)||'';return (S.ocWorldLines||[]).some(l=>l.id===id&&l.world===w.id)?id:''}
@@ -19570,7 +19634,7 @@ function folioMount(){
  }
  if(ch&&current&&pref.geoHeaders)ch.dataset.tone=String((worlds.get(current.id)??0)%6)
  if(pref.icons)main.querySelectorAll('.oc-direct-row>.btn,.oi-shortcuts>.btn').forEach(b=>{
-  const key=({'委託作品展覽館':'gallery','身高比較':'height','共用圖片資源庫':'library','角色一覽':'people','小說式閱讀':'book','全站字數／年報':'chart','角色收藏資料夾':'folder','收藏資料夾':'folder','卡片顯示設定':'cards','人物關係矩陣':'matrix','雙向引用':'link','多人時間線':'timeline','分享段落':'share'})[b.textContent.trim()]
+  const key=({'委託作品展覽館':'gallery','身高比較':'height','角色一覽':'people','小說式閱讀':'book','全站字數／年報':'chart','角色收藏資料夾':'folder','收藏資料夾':'folder','卡片顯示設定':'cards','人物關係矩陣':'matrix','雙向引用':'link','多人時間線':'timeline','分享段落':'share'})[b.textContent.trim()]
   if(key&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',folioIcon(key))
  })
  if(pref.folioCovers){
