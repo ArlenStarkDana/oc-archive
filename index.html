@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cqb9c7+NOJj9A57a+fYDYT20cMkgt4UorBQwBx/w6Eg=' 'sha256-fnpZd6indmkdvYoE1txrbLCR3T+atxONQXmS0cYbpLQ=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kLGl1RhrXYowHp+6jd4qNKrW4sixKeekgcHpoaK/8U0=' 'sha256-fnpZd6indmkdvYoE1txrbLCR3T+atxONQXmS0cYbpLQ=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -3005,6 +3005,13 @@ html:root:not([data-read-face=sans]):not([data-read-face=serif]) body #app main 
 .world-fonts small{display:block;margin:12px 0}
 #app main .iii-reader .iii-sample{font-family:var(--kit-fields)}
 #app main .chead .info h1 *,#app main .chead .info .sub *{font-family:inherit!important}
+</style><style>
+html body #app main :is(.wcard>.wb>h3,.whead>.in>h1,.artv h1,.oc-library-hero h1,.profile-field-heading,.long h3,.artv h2,article>h2,.prose h2,.prose h3,.sec-h>h2):not(.wy *),
+html body .world-modal .ink-preview[data-title-face] strong{font-weight:var(--kit-title-weight,400)!important}
+html body #app main .sec-h>h2{font-family:var(--kit-title)!important}
+html body #app main :is(.cgrid .ccard>h3,.chead .info>h1){font-weight:var(--kit-person-weight,400)!important}
+html body #app main :is(.wcard>.wb>p,.whead>.in>p,.ccard>p,.chead .info>.sub,.dl dd,.prose,.prose p):not(.wy *,.prose strong *,.prose b *){font-weight:400!important}
+html body #app main :is(.chead .info>h1,.whead>.in>h1,.oc-library-hero h1,.sec-h>h2)>[contenteditable]{font-weight:inherit!important}
 </style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
@@ -4704,7 +4711,12 @@ function sideForm(w){
 
 const photoByWorld={"fxnu7tr1": 7, "4dkjys5r": 8, "mw19kaov": 9, "fvgghfm8": 10, "coulm9vj": 11, "cnjkxs5v": 12, "h01qdfkk": 13, "10pjpzzx": 14, "p2g2v3sk": 15};function autoScene(w,i){return photoByWorld[w?.id]||i%6+1}
 const kitNames={brush:'墨韻書法',hand:'手寫題字',pixel:'復古點陣',serif:'典藏明體',sans:'俐落黑體'}
-const kitFamilies={brush:'YujiOC,FillOC,var(--ink-hand)',hand:'var(--ink-hand)',pixel:'PixelOC,var(--sans)',serif:'var(--serif)',sans:'var(--sans)'}
+function headingNames(k){
+ return ['all','title','person'].includes(k)?{...kitNames,serifBold:'典藏明體（粗體）',sansBold:'俐落黑體（粗體）'}:kitNames
+}
+function headingWeight(p){return ['serifBold','sansBold'].includes(p.zh)?'800':'400'}
+function fontDemo(el,p){el.style.fontFamily=kitStack(p);el.style.fontWeight=headingWeight(p)}
+const kitFamilies={serifBold:'var(--serif)',sansBold:'var(--sans)',brush:'YujiOC,FillOC,var(--ink-hand)',hand:'var(--ink-hand)',pixel:'PixelOC,var(--sans)',serif:'var(--serif)',sans:'var(--sans)'}
 const kitLatin={yuji:'BrushLatinOC',cinzel:'CinzelOC',script:'VibesOC',roman:'Georgia,serif',modern:'Arial,sans-serif',pixel:'PixelLatin'}
 function kitPair(k){
  const prefs=S.site.typeKit||{},p=prefs[k]||(k==='person'?prefs.title:k==='subtitle'?prefs.fields:null)||{},heading=k==='title'||k==='all'||k==='person'
@@ -4723,18 +4735,22 @@ function localPair(w,k){
 }
 function kitWorld(el,w){
  const p=localPair(w,'title')
- el.dataset.titleFace=p.zh
+ el.dataset.titleFace=p.zh;el.style.setProperty('--kit-title-weight',headingWeight(p))
  el.style.setProperty('--title-font',kitStack(p))
  el.style.setProperty('--kit-fields',kitStack(localPair(w,'fields')))
 }
 function mountTypeKit(){
  const m=app.querySelector('main');if(!m)return
  const w=R.v==='world'?W(R.id):R.v==='char'?W(C(R.id)?.worldId):R.v==='ref'?W(X(R.id)?.worldId):null
- for(const k of Object.keys(worldZones))m.style.setProperty('--kit-'+k,kitStack(localPair(w,k)))
+ for(const k of Object.keys(worldZones)){
+  const pair=localPair(w,k)
+  m.style.setProperty('--kit-'+k,kitStack(pair))
+  if(k==='title'||k==='person')m.style.setProperty('--kit-'+k+'-weight',headingWeight(pair))
+ }
 }
 function localFontsForm(w){
- const select=(k,lang,options)=>Object.entries({inherit:'沿用全站',...options}).map(([v,label])=>`<option value="${v}" ${w?.worldFonts?.[k]?.[lang]===v?'selected':''}>${label}</option>`).join('')
- return `<details class="typekit world-fonts"><summary>此世界觀字型</summary><small>中文標題使用上方題字選項。其餘可各自沿用全站或獨立指定。</small><button type="button" class="btn sm" data-reset-fonts>全部沿用全站</button>${Object.entries(worldZones).map(([k,label])=>`<section data-local-font="${k}"><b>${label}</b><div>${k==='title'?'':`<label>中文<select name="wf_${k}_zh">${select(k,'zh',kitNames)}</select></label>`}<label>英文<select name="wf_${k}_en">${select(k,'en',worldLatin)}</select></label></div><p>${k==='person'?'斯露德・戴納':k==='subtitle'?'冰雪公主　Thrud Dana':'月下的旅人　Midnight Tales 03'}</p></section>`).join('')}</details>`
+ const select=(k,lang,options)=>Object.entries({inherit:'沿用全站',...options}).map(([v,label])=>`<option value="${v}" ${(k==='title'&&lang==='zh'?titleFace(w):w?.worldFonts?.[k]?.[lang])===v?'selected':''}>${label}</option>`).join('')
+ return `<details class="typekit world-fonts"><summary>此世界觀字型</summary><small>標題與角色姓名可選粗體。其他區域維持一般字重。</small><button type="button" class="btn sm" data-reset-fonts>全部沿用全站</button>${Object.entries(worldZones).map(([k,label])=>`<section data-local-font="${k}"><b>${label}</b><div><label>中文<select name="${k==='title'?'titleFace':'wf_'+k+'_zh'}">${select(k,'zh',headingNames(k))}</select></label><label>英文<select name="wf_${k}_en">${select(k,'en',worldLatin)}</select></label></div><p>${k==='person'?'斯露德・戴納':k==='subtitle'?'冰雪公主　Thrud Dana':'月下的旅人　Midnight Tales 03'}</p></section>`).join('')}</details>`
 }
 function readLocalFonts(f){
  const fonts={}
@@ -4750,15 +4766,15 @@ function typeDialog(){
  const opts=(o,val)=>Object.entries(o).map(([k,v])=>`<option value="${k}" ${val===k?'selected':''}>${v}</option>`).join('')
  const panels=Object.entries(zones).map(([k,label])=>{
  const p=kitPair(k)
- return `<section data-kit="${k}"><b>${label}</b><div><label>中文<select name="${k}Zh">${opts(kitNames,p.zh)}</select></label><label>英文<select name="${k}En">${opts({auto:'跟隨中文',yuji:'Yuji Boku 墨韻書法',cinzel:'Cinzel 羅馬碑刻',script:'Great Vibes 花體',roman:'古典襯線',modern:'簡潔無襯線',pixel:'復古點陣'},p.en)}</select></label></div><p>${k==='person'?'斯露德・戴納':k==='subtitle'?'冰雪公主　Thrud Dana':'月下的旅人　Midnight Tales 03'}</p></section>`
+ return `<section data-kit="${k}"><b>${label}</b><div><label>中文<select name="${k}Zh">${opts(headingNames(k),p.zh)}</select></label><label>英文<select name="${k}En">${opts({auto:'跟隨中文',yuji:'Yuji Boku 墨韻書法',cinzel:'Cinzel 羅馬碑刻',script:'Great Vibes 花體',roman:'古典襯線',modern:'簡潔無襯線',pixel:'復古點陣'},p.en)}</select></label></div><p>${k==='person'?'斯露德・戴納':k==='subtitle'?'冰雪公主　Thrud Dana':'月下的旅人　Midnight Tales 03'}</p></section>`
  }).join('')
- const el=modal({title:'全站字型',body:`<div class="typekit"><label>套用方式<select name="kitMode">${opts({split:'分區設定',all:'全站統一'},kitMode()?'all':'split')}</select></label><small>各世界觀可在「封面與總覽」另設字型，優先於全站設定。訪客只能調整字級。</small>${panels}</div>`,onOk:()=>{S.site.typeKit={mode:f.elements.kitMode.value,...Object.fromEntries(Object.keys(zones).map(k=>[k,get(k)]))};save();render()}})
+ const el=modal({title:'全站字型',body:`<div class="typekit"><label>套用方式<select name="kitMode">${opts({split:'分區設定',all:'全站統一'},kitMode()?'all':'split')}</select></label><small>各世界觀可在「封面與總覽」另設字型，優先於全站設定。統一模式選粗體時，僅標題和角色姓名加粗。訪客只能調整字級。</small>${panels}</div>`,onOk:()=>{S.site.typeKit={mode:f.elements.kitMode.value,...Object.fromEntries(Object.keys(zones).map(k=>[k,get(k)]))};save();render()}})
  const f=el.querySelector('form'),get=k=>({zh:f.elements[k+'Zh'].value,en:f.elements[k+'En'].value})
- function update(){for(const s of el.querySelectorAll('[data-kit]')){const k=s.dataset.kit;s.hidden=(k==='all')!==(f.elements.kitMode.value==='all');s.querySelector('p').style.fontFamily=kitStack(get(k))}}
+ function update(){for(const s of el.querySelectorAll('[data-kit]')){const k=s.dataset.kit;s.hidden=(k==='all')!==(f.elements.kitMode.value==='all');fontDemo(s.querySelector('p'),get(k))}}
  f.addEventListener('change',update);update()
 }
 
-const titleFonts=[['inherit','跟隨全站'],['brush','墨韻書法'],['pixel','復古點陣'],['hand','手寫題字'],['serif','典藏明體'],['sans','俐落黑體']]
+const titleFonts=[['inherit','跟隨全站'],['serifBold','典藏明體（粗體）'],['sansBold','俐落黑體（粗體）'],['brush','墨韻書法'],['pixel','復古點陣'],['hand','手寫題字'],['serif','典藏明體'],['sans','俐落黑體']]
 const worldPictures=[['auto','自動配圖'],['scene','內建風景'],['image','自訂圖片'],['none','無封面']]
 const sceneAttribution=[["https://commons.wikimedia.org/wiki/File:Portland-Head-Lighthouse.jpg", "波特蘭燈塔", "Rapidfire · 2009"], ["https://commons.wikimedia.org/wiki/File:Kinkakuji_Kyoto05s3s3990.jpg", "京都金閣寺庭園", "663highland · 2010"], ["https://commons.wikimedia.org/wiki/File:GlenfinnanViaduct.jpg", "格倫芬南高架橋", "Renata · 2003"], ["https://commons.wikimedia.org/wiki/File:Neuschwanstein_castle.jpg", "德國新天鵝堡", "Jeff Wilcox · 2005"], ["https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg", "吉薩金字塔", "KennyOMG · 2009"], ["https://commons.wikimedia.org/wiki/File:Matterhorn_from_Klein_Matterhorn.jpg", "馬特洪峰", "simonsimages · 2009"], ["https://commons.wikimedia.org/wiki/File:Number_4468_Mallard_in_York.jpg", "英國蒸汽火車", "PTGDudva"], ["https://commons.wikimedia.org/wiki/File:Astronomical_Clock_%288341899828%29.jpg", "布拉格天文鐘", "Steve Collis"], ["https://commons.wikimedia.org/wiki/File:Pripyat_panorama_2009-001.jpg", "普里皮亞季", "Matti Paavonen"], ["https://commons.wikimedia.org/wiki/File:Aokigahara_forest_03.jpg", "青木原樹海", "ajari"], ["https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg", "北京紫禁城", "Pixelflake"], ["https://commons.wikimedia.org/wiki/File:%E5%B9%BD%E9%83%BD.JPG", "豐都鬼城・幽都", "Gisling"], ["https://commons.wikimedia.org/wiki/File:Sainte_Chapelle_-_Upper_level_1.jpg", "巴黎聖禮拜堂", "Didier B (Sam67fr)"], ["https://commons.wikimedia.org/wiki/File:1_christ_church_hall_2012.jpg", "牛津基督堂學院", "chensiyuan"], ["https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle%2C_Scotland_-_Jan_2011.jpg", "艾琳多南堡", "DAVID ILIFF"]]
 function sceneBadge(w){
@@ -4784,12 +4800,12 @@ function worldAppearance(w){
  const group=(key,label,items,start)=>`<div class="ink-options" role="group" aria-label="${label}">${items.map(([v,text])=>`<button type="button" data-ink="${key}" data-ink-value="${v}" aria-pressed="${start===v}">${text}</button>`).join('')}</div>`
  const scenes=sceneNames.map((s,i)=>`<button type="button" data-ink="coverScene" data-ink-value="${i+1}" aria-pressed="${i+1===worldScene(w,ix)}"><span style="background-image:var(--land-${i+1})"></span>${s}</button>`).join('')
  return `<section class="ink-appearance">
- <input type="hidden" name="titleFace" value="${titleFace(w)}">
+
  <input type="hidden" name="coverMode" value="${selected}">
  <input type="hidden" name="coverScene" value="${worldScene(w,ix)}">
  <input type="hidden" name="cover" value="${esc(photo)}">
  <div class="ink-preview" aria-label="世界觀標題預覽"><div class="ink-visual"></div><div class="ink-sample"><small>WORLD　/　${String(ix+1).padStart(2,'0')}</small><strong></strong></div></div>
- <div class="ink-properties">${fld('世界觀名稱',inp('name',w?.name||'','例如：霧港'))}${fldD('標題字型',group('titleFace','標題字型',titleFonts,titleFace(w)))}</div>
+ <div class="ink-properties" style="grid-template-columns:minmax(0,1fr)">${fld('世界觀名稱',inp('name',w?.name||'','例如：霧港'))}</div>
  <div class="ink-cover-pick">${fldD('世界觀封面',group('coverMode','世界觀封面',worldPictures,selected))}</div>
  <div class="ink-landscapes" role="group" aria-label="選擇風景" hidden>${scenes}</div>
  <div class="ink-commands">
@@ -4807,12 +4823,12 @@ function mountWorldAppearance(el,w){
  const auto=ornPrefs().folioCovers?autoScene(w,ix):0
  let ticket=0,waiting=false,seenPhoto=''
  el.classList.add('world-modal')
- const printName=()=>{heading.textContent=fields.name.value.trim()||'世界觀名稱'}
+ const printName=()=>{heading.textContent=fields.name.value.trim()||'世界觀名稱';form.querySelector('[data-local-font=title] p').textContent=heading.textContent}
  function refresh(){
   const mode=fields.coverMode.value,src=mode==='image'?fields.cover.value:'',slot=mode==='scene'?+fields.coverScene.value:mode==='auto'?auto:0
   const draft={titleFace:fields.titleFace.value,worldFonts:readLocalFonts(form)}
   kitWorld(preview,draft)
-  for(const row of form.querySelectorAll('[data-local-font]'))row.querySelector('p').style.fontFamily=kitStack(localPair(draft,row.dataset.localFont))
+  for(const row of form.querySelectorAll('[data-local-font]'))fontDemo(row.querySelector('p'),localPair(draft,row.dataset.localFont))
   printName()
   if(src!==seenPhoto){
    seenPhoto=src
