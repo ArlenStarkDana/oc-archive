@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hjjop3q22xaO3SJXS5YqSiF4tgsi/NTB4kXKWpGThIU=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iBxpbTk7cZPLCDtMeYwXddv+lNiEITWUQIdziCrCT0w=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -21014,7 +21014,7 @@ function corsa(id){
  <path d="M-246 -8h80m315 0h80" stroke="${gold}" stroke-width="1.7"/>
  </g>`
 }
-// A folded keikogi and a knotted belt. The lapels, hem and seams are fixed;
+// A plain black uniform and a knotted belt. The lapels, hem and seams are fixed;
 // cloth tails pivot under the knot, with a delayed gust for the far end.
 function dojo(id){
  const uid=k=>id+'gi-'+k;
@@ -21025,16 +21025,12 @@ function dojo(id){
  const silk=`<defs>
  ${aura(uid('wash'),'#144796',.74)}
  ${aura(uid('shine'),'#8fdbff',.95)}
- ${shade(uid('cloth'),['#a6bcda','#eff6ff','#fafcff','#dce8f6','#a0badc'])}
- ${shade(uid('ridge'),['#bfcfe5','#f4f8ff','#fff','#e3edf8','#c4d6ea'],true)}
- ${shade(uid('fold'),['#455c84','#8098ba','#d3e2f4','#7389a6'],true)}
+ ${shade(uid('cloth'),['#08090d','#30343d','#101116','#23262d','#08090c'])}
+ ${shade(uid('ridge'),['#101218','#363b45','#111216'],true)}
  ${shade(uid('band'),['#081223','#263045','#090d16','#151d29','#03070d','#263347','#0b1320'])}
  ${shade(uid('front'),['#020610','#27334a','#0e1726','#050a13','#172339','#111a29','#01040a'],true)}
- ${shade(uid('stitch'),['#779ac5','#ffffff','#b3cef3'])}
  ${shade(uid('halo'),['#1f60bb','#a5d9ff','#ffffff','#609ff4','#144892'])}
  ${shade(uid('swoop'),['#6ebefb00','#6cb9ff','#f9ffff','#daeefe','#3578db00'])}
- <pattern id="${uid('rice')}" width="4" height="4" patternUnits="userSpaceOnUse">
- <path d="M0 0l4 4M4 0L0 4" stroke="#4b6d91" stroke-width=".58" opacity=".4"/></pattern>
  <pattern id="${uid('screen')}" width="60" height="34.64" patternUnits="userSpaceOnUse" fill="none" stroke="#71a1ef" stroke-width=".8">
  <path d="M0 0H60M0 34.64H60M0 0L60 34.64M60 0L0 34.64M10 0L30 34.64L50 0M10 34.64L30 0L50 34.64M0 0V34.64M60 0V34.64M30 0V34.64M0 17.32H60"/></pattern>
  </defs>`;
@@ -21057,65 +21053,45 @@ function dojo(id){
  ${orbit(174,-103,56,'stroke-dasharray="56 54 8 10 2 10"')+orbit(174,77,235,'stroke-dasharray="16 22 2 8 60 32"')}
  </g>
  </g>`;
- const lower='M-105 48L-116 108Q-114 115 -102 118Q-7 135 108 116Q117 115 118 109L104 38Z';
- const upper='M-101 -85Q-99 -96 -82 -100L-43 -113L44 -113L88 -99Q101 -95 103 -83L109 55Q8 76 -109 58Z';
- const jacket=`<g stroke-linecap="round" stroke-linejoin="round">
- ${shape('M-107 -80L-119 114L-107 130L81 135L125 120L108 -84L0 -117Z','#010a1c','#030c20',6)}
- ${shape('M-110 70L-115 115Q-111 128 0 129Q104 128 115 118L113 58Z','#849bc0','#101e36',3)}
- ${shape(lower,ink('cloth'),'#354b6b',2)}
- ${shape('M-106 54L-114 106L-90 68L-96 104L-66 65L-38 64L-69 115L-45 113L-26 69L9 69L2 100L26 68L84 64L86 100L94 76L112 104L106 49Z','#91aacd')}
- ${shape('M-68 120L-39 53L-10 51L-48 122Z','#516b8f')}
- ${shape('M-82 119L-44 54L-19 55L-55 122Z',ink('ridge'),'#8da6c6')}
- ${times(4,i=>line(`M${-76+i*5} 117l34 -59`,'#91aacf',.9))}
- ${lineSet([-4,0],'M-112 107Q-9 124 115 107','#7892b1',1.2)}
- ${shape(lower,ink('rice'))}
- ${shape(upper,ink('cloth'),'#f6fcff',2.8)}
- ${shape('M-102 -87L-83 -60L-69 -24L-77 -32L-66 24L-104 -17Z M-105 16L-79 37L-12 33L-82 20L-102 0ZM104 -74L90 -54L84 1L98 -38L95 4L107 -3ZM99 15L19 28L75 30L105 20Z','#9eb7d6')}
- ${shape('M-77 -98L-48 -113L-17 -74L-12 -32L-56 -75L-89 -86L-61 -85Z M-71 -65L-55 -17L-44 -10L-60 -44L-38 -18L-19 -12Z M35 -101L94 -95L65 -84L86 -83L42 -62Z','#c0d2e9')}
- ${line('M-98 -83Q-83 -69 -83 -45L-83 -14 M94 -83Q82 -59 86 -36 M74 -97L55 -90M-75 0L-47 24M84 7L69 15','#7189ac',1.1)}
- ${shape(upper,ink('rice'))}
- <g>
- ${shape('M-52 -108Q-51 -131 0 -132Q49 -131 53 -109L3 -6Z',ink('fold'),'#081b3b',3)}
- ${shape('M-49 -106Q-5 -122 50 -106L0 -9Z','#263c63')}
- ${shape('M-44 -95Q0 -107 43 -95L0 -24Z','#8198b7')}
- ${shape('M-29 -79Q-9 -68 0 -42Q7 -65 20 -78L0 -27Z','#586e95')}
- ${line('M-45 -112C-20 -125 25 -125 45 -112','#dbe8f8',1.3)}
- <g transform="translate(0 -91)"><rect x="-13" y="-8" width="26" height="16" rx="1.2" fill="#121f37" stroke="#c4dcf7" stroke-width=".85"/>
- ${curve(polygon(5.7),'stroke="#cadffe"')+shape('M0 -4L2 0L0 4L-2 0Z','#f9fdff')}</g>
- ${shape('M-48 -119Q-68 -105 -57 -79L-5 24L40 22Q-45 -92 -48 -119Z','#738cad')}
- ${shape('M-40 -125Q-51 -112 -26 -71L31 10L5 27L-51 -68Q-79 -119 -40 -125Z',ink('ridge'),'#90a8c8',1.5)}
- ${times(5,i=>line(`M-48 -116Q${-65+i*4} -101 ${-48+i*5} -69L${6+i*5} 18`,'#849ebe',.85))}
- ${shape('M51 -115C74 -80 66 -78 19 -12L-6 38L-52 36L-12 -25Z','#7792b7')}
- ${shape('M41 -125Q56 -117 23 -70L-53 37L-20 43L53 -68Q78 -118 41 -125Z',ink('ridge'),'#7d97b7',1.5)}
- ${times(5,i=>line(`M49 -116Q${54+i*4} -104 ${28+i*5} -70L${-42+i*5} 33`,'#8ca8c8',.9))}
- ${line('M52 -119Q65 -101 44 -67L-23 36M-53 -117Q-69 -97 -44 -58L-7 0','#fff',2.6)}
+
+ const jacket=`<g stroke-linejoin="round" stroke="#77869d" stroke-width="1.3">
+ <path fill="${ink('cloth')}" d="M-69 2Q-86 69 -118 151Q-68 169 -6 164L0 118L6 164Q68 169 118 151Q86 69 69 2Z"/>
+ <g stroke="none">
+ ${[-1,1].map(k=>xf('scale('+k+' 1)',`
+ <path fill="#050609" d="M9 10L12 164L33 165L20 8M39 12L59 164L79 161L49 12M60 13L93 158L105 154Z"/>
+ <path fill="#393e47" d="M20 12L33 165L39 165ZM49 12L79 161L83 160ZM13 164L7 160L9 18Z"/>
+ <path fill="none" stroke="#515762" d="M6 158Q67 162 114 146"/>
+ `)).join('')}
  </g>
- <g transform="translate(64 -38)" stroke="#183862" stroke-width="2">
- ${curve(polygon(16))+curve(polygon(12,8,0),'stroke-width="1.1"')}
- ${times(4,i=>turn(i*90,shape('M0 -10L4 -3L0 0L-4 -3Z','#123265')))}
+ <path fill="${ink('cloth')}" d="M-47 -143L-108 -120L-162 -12L-105 12L-80 -43L-71 2H71L80 -43L105 12L162 -12L108 -120L47 -143Z"/>
+ <g stroke="none">
+ ${[-1,1].map(k=>xf('scale('+k+' 1)',`
+ <path fill="#060709" d="M73 -7L78 -102L82 -64L116 6L105 11L80 -43ZM86 -59L129 -25L96 -43L137 -12Z"/>
+ <path fill="#484f5c" opacity=".6" d="M81 -100L92 -66L139 -22L88 -57ZM107 -119L145 -44L110 -100L89 -108Z"/>
+ <path stroke="#606773" d="M101 1L156 -22M105 -6L153 -27"/>
+ `)).join('')}
  </g>
- ${shape('M-110 41L-102 65Q-42 77 10 72L14 82L46 70L108 61L111 39Z','#273e66')}
- ${shape('M-111 23Q4 38 112 23L113 43Q0 61 -112 42Z',ink('band'),'#010616',2)}
+ <path fill="#06070b" d="M-49 -138Q-45 -159 0 -157Q45 -159 49 -138L0 -56Z"/>
+ <path fill="#24272e" stroke="#454c58" d="M-46 -136Q0 -155 46 -136L37 -118Q0 -135 -37 -118Z"/>
+ <path fill="${ink('ridge')}" d="M-42 -150Q-53 -133 51 -4L25 4Q-79 -123 -42 -150Z"/>
+ <path fill="#181b21" d="M58 -136Q76 -112 74 -15L-64 0Z" stroke="none"/>
+ <path fill="${ink('ridge')}" d="M42 -150Q57 -131 -73 -5L-44 2Q82 -126 42 -150Z"/>
+ <path stroke="#575e6b" stroke-width="1" d="M48 -140Q48 -117 -62 -3M-46 -139Q-47 -123 -2 -64"/>
+ <g transform="translate(0 -37) scale(.66)">
+`+ ` ${shape('M-111 23Q4 38 112 23L113 43Q0 61 -112 42Z',ink('band'),'#010616',2)}
  ${shape('M-112 33Q-5 46 112 32L112 60Q-16 76 -111 61Z',ink('band'),'#010610',3)}
- ${lineSet([-5,0,5,10,15,20],'M-108 39Q2 51 109 38','#516380',.8)}
- ${line('M-113 34Q-7 47 112 33M-109 58Q0 73 111 58','#9db2ce',1,'stroke-dasharray="2 2"')}
  ${line('M-107 25Q-4 40 107 25','#526d92',1.4)}
- </g>`;
+</g></g>`;
  const ends=`<g transform="translate(0 51)" stroke-linejoin="round">
  <g class="obi-left">
  ${shape('M-4 9C-50 13 -68 87 -152 68L-155 97C-79 118 -57 62 -1 27Z',ink('front'),'#050a14',3)}
- ${times(5,i=>line(`M-152 ${70+i*6}C-73 ${91+i*5} -51 ${19+i*8} -8 ${11+i*4}`,i===0||i===4?'#8cadd7':'#627394',.8,'stroke-dasharray="2 1.2"'))}
- ${shape('M-145 70L-131 72L-132 101L-148 99Z','#133779','#91baf3')}
- ${line('M-142 95L-140 75M-137 95L-135 75','#bad8f6',1.6)}</g>
+ </g>
  <g class="obi-right">
  ${shape('M-6 17C45 11 65 101 145 92L141 63C82 77 51 -2 14 -10Z',ink('front'),'#010510',3)}
- ${times(5,i=>line(`M9 ${-5+i*5}C55 ${4+i*6} 82 ${81+i*6} ${141+i} ${65+i*6}`,i===0||i===4?'#a1b9d8':'#506182',.85,'stroke-dasharray="2 1"'))}
- ${line('M112 65L109 92M120 66L118 92M129 66L128 92',ink('stitch'),3)}
  </g>
  ${shape('M-36 -11Q-9 -31 22 -23L37 5L22 23L-20 27L-41 13Z','#040713','#030813',3)}
  ${shape('M-29 -11L-8 -18L31 1L19 22L-30 2Z',ink('band'),'#607391',1.2)}
  ${shape('M-25 17Q-10 -12 9 -23L31 -13Q16 -7 -3 24Z',ink('band'),'#647796',1.6)}
- ${line('M-21 15Q-6 -10 10 -20M-7 21Q10 -8 25 -13M-17 17Q0 -11 14 -18','#859ebf',1,'stroke-dasharray="2 1.2"')}
  </g>`;
  const gust=`<g fill="none" stroke-linecap="round">
  <g class="obi-gust">${line('M85 366Q188 366 305 311T627 182',ink('swoop'),3.8)}
@@ -21134,9 +21110,8 @@ function dojo(id){
  </g>
  <g transform="translate(181 302)"><rect width="35" height="79" rx="3" fill="#123882" stroke="#d0e4ff" stroke-width="2"/>
  ${['神','心','流'].map((c,i)=>mark(18,25+i*23,c,21,'#fff','class="ken-kanji"')).join('')}</g></g>`;
- return silk+ring+gust+xf('translate(398 197) rotate(-7)',jacket+ends)+banner
+ return silk+ring+gust+xf('translate(397 201)',jacket+xf('translate(0 -37) scale(.66)',ends))+banner
 }
-
 
 function solar(id){
  const rays=times(24,i=>turn(i*15,curve('M-5 -98L0 -'+(i%2?131:153)+'L5 -98Z','fill="#ffb643" stroke="#cc461b" stroke-width="1"')+curve('M-10 -94L0 -113L10 -94','stroke="#ffe6a7"')));
