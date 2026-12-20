@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uXHfsDOlRwxcH2yMxvo5jYhMzmOqFOz4++8XNX+MZDo=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t9+E+xAAPCDy3LP/YBCUwvGKilFzjgEkCYxQjUqulVA=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -15315,6 +15315,20 @@ html[data-archive-art=ken] .ux-dock{--gold:#cee2ff}
 html[data-archive-art=gt] .ux-dock{--gold:#ffdd94}
 html:is([data-archive-art=ken],[data-archive-art=gt]) #app main .ref-section>h3{border-inline-start:3px solid var(--stripe);padding-inline-start:10px;color:var(--emph)}
 html:is([data-archive-art=ken],[data-archive-art=gt]) #app main .ref-brief{word-break:break-word}
+</style><style>:is(html[data-archive-art=ken],[data-skin=ken]){--sky-bg:linear-gradient(112deg,#020711,#122957 65%,#06102d);--sky-trim:#779ede;--sky-r:3px;--sky-focus:#20469b;--foil:#d9eaff;--sky-image:var(--ken-seal)}
+:is(html[data-archive-art=gt],[data-skin=gt]){--sky-bg:linear-gradient(116deg,#170c12 12%,#5c0414 57%,#cb0a21 80%,#43000c);--sky-trim:#4ce6c5;--sky-r:9px;--sky-focus:#cf0c26;--foil:#ffd481;--sky-image:var(--gt-seal)}
+:is(html[data-archive-art=ken],html[data-archive-art=gt],[data-skin=ken],[data-skin=gt]){--sky-title:white;--sky-deck:#f5eeea;--sky-field:#070b16cf;--sky-text:white;--sky-edge:#ffffff35;--sky-shade:#05080c;--sky-crop:center;--sky-on:white}
+.sky-gallery :is([data-skin=ken],[data-skin=gt]) .sky-swatch{background:none;display:grid;place-items:center}
+.sky-gallery .sky-swatch .ux-fx{width:73%;display:grid}
+.sky-gallery .sky-swatch .ux-fx svg{width:100%;height:auto}
+html:is([data-archive-art=ken],[data-archive-art=gt]) #app main>.hero .sky-picture{display:grid;place-items:center;width:46%;right:3%;mask-image:none;background:none}
+.sky-picture .ux-fx{display:grid!important}
+html:is([data-archive-art=ken],[data-archive-art=gt]) #app main .wcard{border:1px solid var(--private-edge);border-bottom:3px solid var(--stripe);background:var(--private-panel)}
+html[data-archive-art=gt] #app main .wcard>.wb{background:linear-gradient(115deg,#ff1328 0 8px,#40dabe 9px 12px,transparent 13px) no-repeat left top/22px 22px}
+html[data-archive-art=ken] #app main .wcard>.wb{border-top:4px double #91baff}
+html:is([data-archive-art=ken],[data-archive-art=gt]) #app main>.hero .archive-finder-open{border-left:4px solid var(--stripe);box-shadow:0 6px 16px #0003}
+@media(max-width:760px){html:is([data-archive-art=ken],[data-archive-art=gt]) #app main>.hero .sky-picture{width:100%;right:0}.sky-picture .ux-fx svg{height:var(--art-h);width:100%}}
+@media(min-width:680px){dialog.sky-gallery{width:min(94vw,755px)}.sky-gallery .sky-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
@@ -19010,7 +19024,7 @@ function archiveReading(){iiiFont();const root=document.documentElement;for(cons
 
 /* 日月星雲 · The site default travels with data.json; visitor choices remain local. */
 const skyThemes=[
- ['sun','日・朱紅'],['moon','月・玄黑'],['star','星・金黃'],['cloud','雲・雪白'],
+ ['sun','向陽・朱紅'],['moon','月輪・玄黑'],['star','星寰・金黃'],['cloud','雲霏・雪白'],['ken','紺青・武神'],['gt','鮮紅・極速'],
  ['black','黑金典藏'],['paper','古紙典藏'],['mono','墨白典藏']
 ];
 const skyNames=new Map(skyThemes);
@@ -19030,9 +19044,11 @@ function skyMark(m){
 function archiveArtApply(){
  const r=document.documentElement,m=archiveArtMode(),title=skyNames.get(m)||ux.signature.get(m);
  r.dataset.archiveArt=m;
- r.toggleAttribute('data-sky',['sun','moon','star','cloud'].includes(m));
+ r.toggleAttribute('data-sky',['sun','moon','star','cloud','ken','gt'].includes(m));
  r.style.colorScheme=['black','moon','ken','gt'].includes(m)?'dark':'light';
  const hero=app.querySelector('main>.hero.oc-library-hero');
+ const picture=hero?.querySelector('.sky-picture');
+ if(picture)picture.replaceChildren(...(ux.signature.has(m)?[ux.scenery(m)]:[]));
  if(hero&&!ornPrefs().folioSky)hero.classList.toggle('folio-sky',r.hasAttribute('data-sky'));
  const b=app.querySelector('.sky-switch');
  if(b){
@@ -19061,10 +19077,11 @@ function skyGallery(){
  d.querySelector('.sky-close').onclick=()=>d.close();
  for(const [index,[k,n]] of skyThemes.entries()){
   const item=archiveButton('',()=>{skyChoose(k);d.close()});
-  const classic=index>=4;
+  const classic=['black','paper','mono'].includes(k);
   item.className='sky-choice';item.dataset.skin=k;
   item.setAttribute('aria-pressed',String(current===k));
   item.innerHTML='<span aria-hidden="true" class="sky-swatch"></span><span class="sky-caption">'+(!classic?skyMark(k):'')+n+'</span><svg class="sky-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 8 3.5 3.5L13 5"/></svg>';
+  if(ux.signature.has(k))item.querySelector('.sky-swatch').append(ux.scenery(k,false));
   d.querySelector(classic?'.sky-classics':'.sky-choices').append(item)
  }
  const follow=archiveButton('跟隨全站與世界觀 · '+skyNames.get(ux.styleBase()),()=>{skyChoose(null);d.close()});
@@ -21032,16 +21049,18 @@ function scenery(mode,moving=true){
  return fx
 }
 function updateScene(){
- const fx=app.querySelector('main .fx-stage>.ux-fx'),mode=archiveArtMode();
- if(fx&&fx.dataset.effect!==mode)fx.replaceWith(scenery(mode,animated()))
+ const head=app.querySelector('main>.chead,main>.whead');if(!head)return;
+ const mode=archiveArtMode(),fx=head.querySelector(':scope>.ux-fx'),show=animated()||signature.has(mode);
+ head.classList.toggle('fx-stage',show);
+ if(!show){fx?.remove();return}
+ if(fx?.dataset.effect!==mode){fx?.remove();head.append(scenery(mode,animated()))}
 }
-
 function personal(){const k=char()?.vista?.theme;return skyNames.has(k)||signature.has(k)?k:null}
 function baseMode(){return skyNames.has(archivePrefs.art)?archivePrefs.art:styleBase()}
 function animated(){return personal()?!!char().vista.animate:!!world()?.vista?.animate}
 function appearance(obj,isPerson){
  const v=obj.vista||{},[e,h]=panel(obj.name+' · '+(isPerson?'角色主題與配色':'世界觀美術'));
- const sel=archiveSelect([['',isPerson?'跟隨訪客或世界觀主題':'跟隨全站'],...skyThemes,...(isPerson?signature:[])],v.theme||'',()=>{},'版面主題');
+ const sel=archiveSelect([['',isPerson?'跟隨訪客或世界觀主題':'跟隨全站'],...skyThemes],v.theme||'',()=>{},'版面主題');
  let use=!!v.color,animate=isPerson?(v.animate??!!world()?.vista?.animate):!!v.animate,water=!!v.water;
  const color=input('color',v.color||'#9a7048'),sample=n('div',obj.name,'ux-sample');color.setAttribute('aria-label','代表色');
  const animBox=check('主題專屬動態特效與頁面淡入',animate,x=>{animate=x;refresh()});
@@ -21077,10 +21096,7 @@ function art(main){
  const info=main.querySelector('.chead .info,.whead .in');
  if(can()&&info)info.append(b(c?'角色主題與配色':'世界觀美術',()=>appearance(c||w,!!c)));
  if(v.water&&w?.sideLogos){const src=sideImages(sideSettings(w.sideLogos)).find(Boolean);if(src){const img=n('img','','ux-water');img.alt='';img.src=U(src);main.prepend(img)}}
- if(info&&(animated()||signature.has(personal()))){
-  const head=info.parentElement;
-  head.classList.add('fx-stage');head.append(scenery(archiveArtMode(),animated()))
- }
+
  const a=main.querySelector('[data-world-audio]');
  if(a&&!a.dataset.resume){
   a.dataset.resume='yes';const k='oc-track:'+w.id+':'+a.src.slice(-56);
@@ -21250,7 +21266,7 @@ function mount(){
  const m=app.querySelector('main');if(!m||m.classList.contains('folio-gate'))return;
  const c=char();art(m);reader(m,c);links(m,c);if(c)organizer(m,c)
 }
-return {mount,theme,styleBase,index,personal,baseMode,signature}
+return {mount,theme,styleBase,index,personal,baseMode,signature,scenery}
 })();
 
 ocSecurity.startup();
