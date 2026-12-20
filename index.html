@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mBDzZCMrKW+A3B7n5E7kgUFmawsxfJ8PoVFm23bSNV8=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hjjop3q22xaO3SJXS5YqSiF4tgsi/NTB4kXKWpGThIU=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -15132,16 +15132,26 @@ html #app main>.whead.fx-stage .in{padding-inline-end:max(40%,calc((100vw - 1240
 @media print{.ux-fx{display:none!important}html #app main>.chead.fx-stage{grid-template-columns:24% 1fr!important}}
 /* Each motif has its own timing, direction and motion. Local SVG origin stays at 0 0. */
 @keyframes ux-in{from{opacity:.4}to{opacity:1}}
-.ken-punch{animation:ken-drive 3.85s cubic-bezier(.35,.03,.2,1) infinite}
-.ken-shock{opacity:0;animation:ken-wave 3.85s linear infinite}
-.ken-echo{opacity:0;animation:ken-ghost 3.85s linear infinite}
-.ken-rays{opacity:.65;animation:ken-flare 3.85s linear infinite}
-.ken-trails{opacity:.6;animation:ken-wind 3.85s ease-in-out infinite}
-@keyframes ken-drive{0%,14%,96%,100%{transform:translateX(-4px)}38%{transform:translateX(-37px)}44%{transform:translateX(16px)}49%{transform:translateX(7px)}54%{transform:translateX(13px)}64%{transform:translateX(10px)}}
-@keyframes ken-ghost{0%,38%,58%,100%{opacity:0}43%{opacity:.52}49%{opacity:.22}}
-@keyframes ken-wave{0%,42%{opacity:0;transform:scale(.24)}45%{opacity:.95;transform:scale(.46)}64%,100%{opacity:0;transform:scale(1.22)}}
-@keyframes ken-flare{0%,39%{opacity:0;transform:scale(.34)}45%{opacity:1;transform:scale(.88)}59%,100%{opacity:0;transform:scale(1.16)}}
-@keyframes ken-wind{0%,36%{opacity:.12;transform:translateX(-35px)}45%{opacity:.92;transform:translateX(8px)}64%,100%{opacity:.12;transform:translateX(22px)}}
+
+/* The sash is secured at the centre, independent from the painted halo behind. */
+.fx-ken .obi-left,.fx-ken .obi-right,.fx-ken .obi-breath{transform-origin:0 0}
+.fx-ken .obi-left{animation:obi-loose 4.35s ease-in-out infinite}
+.fx-ken .obi-right{animation:obi-follow 4.35s -.12s ease-in-out infinite}
+.fx-ken .obi-breath{animation:obi-ink 7.4s ease-in-out infinite}
+.fx-ken .obi-trace{animation:obi-flash 4.35s linear infinite}
+.fx-ken .obi-gust{opacity:.66;animation:obi-stream 4.35s ease-in-out infinite}
+.fx-ken .obi-gust.reverse{animation-delay:-2.2s}
+.fx-ken .obi-dust{animation:obi-fleck 3.3s var(--dust) ease-in-out infinite}
+@keyframes obi-loose{
+ 0%,100%{transform:rotate(0deg)}25%{transform:rotate(-2deg)}43%{transform:rotate(6deg) skewX(-2deg)}55%{transform:rotate(3deg)}70%{transform:rotate(5deg)}}
+@keyframes obi-follow{
+ 0%,100%{transform:rotate(-1deg)}23%{transform:rotate(3deg)}47%{transform:rotate(-8deg) skewX(2deg)}64%{transform:rotate(-1deg)}74%{transform:rotate(-4deg)}}
+@keyframes obi-ink{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(16deg)}}
+@keyframes obi-flash{0%,100%{stroke-dashoffset:0;opacity:.28}45%{opacity:1}99.99%{stroke-dashoffset:-420;opacity:.28}}
+@keyframes obi-stream{0%,19%{transform:translate(-90px,36px);opacity:0}39%{opacity:.91}61%,100%{opacity:0;transform:translate(100px,-39px)}}
+@keyframes obi-fleck{0%{transform:translateX(-78px);opacity:0}36%{opacity:.96}86%,100%{opacity:0;transform:translateX(60px)}}
+
+
 .rpm-arm{transform:rotate(38deg);animation:corsa-rpm 5.4s cubic-bezier(.22,.06,.31,1) infinite}
 .gt-tail{animation:corsa-tail 5.4s linear infinite}
 .gt-road{animation:corsa-road var(--t) linear var(--d) infinite;opacity:.5}
@@ -15334,7 +15344,8 @@ html:is([data-archive-art=ken],[data-archive-art=gt]) #app main>.hero .archive-f
 .sky-live .dawn{--motion:dawnPulse;width:58%;height:auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fffdd4ae,transparent 64%),repeating-conic-gradient(#fff5b642 0 2deg,transparent 3deg 12deg);mask-image:radial-gradient(black 15%,transparent 69%)}
 .sky-live .fireseed{--motion:seedLift;background:#fffacd;border-radius:90% 20%;box-shadow:0 0 7px 2px #ffb13b}
 .sky-live .glint{--motion:glitter;background:#fff;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%)}
-.live-star .glint{background:#663112}
+.live-star .glint{--motion:stellaFlash;background:#663112}
+@keyframes stellaFlash{0%,100%{opacity:.55;transform:rotate(0deg) scale(.62)}32%{opacity:1;transform:rotate(35deg) scale(.97,1.29)}68%{opacity:.36;transform:rotate(90deg) scale(.79,.65)}86%{opacity:.89;transform:rotate(55deg) scale(.84,1)}}
 .sky-live .silk{--motion:silverFlow;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 6px #98cfff}
 .sky-live .comet{--motion:skyShoot;height:3px;background:linear-gradient(90deg,#fff,#be6121,transparent);box-shadow:0 1px 6px #fff7b1}
 .comet:before{content:'';position:absolute;width:8px;height:8px;top:-3px;background:white;border-radius:50%;box-shadow:0 0 6px #ab5a11}
@@ -15349,6 +15360,49 @@ html:is([data-archive-art=ken],[data-archive-art=gt]) #app main>.hero .archive-f
 @keyframes mistCross{from{transform:translate(-90%,0);opacity:.48}to{transform:translate(0,-9px);opacity:1}}
 html[data-still] .sky-live{display:none}
 @media(prefers-reduced-motion:reduce){.sky-live{display:none}}
+</style><style>
+html:not([data-sky]) #app main>.hero.oc-library-hero .sky-picture{position:absolute;display:grid;place-items:center;pointer-events:none;inset:0 4% 0 auto;width:38%;height:100%;z-index:0}
+html:not([data-sky]) .sky-picture .ux-fx{display:grid;max-width:460px}
+html:not([data-sky]) .sky-picture .fx-paper{background:radial-gradient(ellipse,#fff1d4e6,#ffe7bdad 39%,transparent 71%)}
+html:not([data-sky]) .sky-picture .fx-mono{background:radial-gradient(ellipse,#fff,#fafaffdb 37%,transparent 70%)}
+@media(min-width:901px){html:not([data-sky]) #app main>.hero.oc-library-hero:not(.folio-sky){padding-right:43%!important}}
+@media(max-width:900px){
+html:not([data-sky]) #app main>.hero.oc-library-hero{padding-top:218px!important}
+html:not([data-sky]) #app main>.hero.oc-library-hero .sky-picture{inset:15px 0 auto;width:100%;height:192px}
+html:not([data-sky]) .sky-picture .ux-fx{width:min(90%,254px)}
+html:not([data-sky]) .sky-picture .ux-fx svg{max-height:192px}
+}
+</style><style>
+/* Real, live thumbnail previews use the same artwork as the main page. */
+.sky-gallery .sky-swatch{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;pointer-events:none}
+.sky-gallery .sky-live{width:200%;height:200%;transform-origin:0 0;transform:scale(.5)}
+.sky-gallery .sky-classics{margin:14px 0}
+.sky-gallery .sky-classics .sky-choice{flex-direction:column;gap:0;justify-content:flex-start;border-radius:12px}
+.sky-gallery .sky-classics .sky-swatch{display:grid;background:var(--classic);aspect-ratio:2.32}
+.sky-gallery .sky-classics .sky-swatch .ux-fx{width:57%}
+.sky-gallery .sky-classics .sky-caption{width:100%;min-height:35px;border-top:1px solid #80808040;font:600 15px/1.45 var(--serif);letter-spacing:.07em}
+.sky-gallery .sky-classics .sky-tick{position:absolute;top:7px;right:7px;width:20px;height:20px}
+.sky-gallery .sky-classics [data-skin=paper] .sky-swatch{background:linear-gradient(142deg,#f4e5cf,#fff6dd 72%,#eed3b1)}
+.sky-gallery .sky-classics [data-skin=mono] .sky-swatch{background:radial-gradient(ellipse,#fff,#eaecf1)}
+.sky-gallery .sky-classics [data-skin=black] .sky-swatch{background:radial-gradient(ellipse,#283044,#0d1420)}
+@media(max-width:679px){
+ .sky-gallery .sky-classics .sky-caption{font-size:13px;min-height:33px;letter-spacing:.03em}
+ .sky-gallery .sky-classics .sky-swatch{aspect-ratio:1.67}
+ .sky-gallery .sky-classics .sky-swatch .ux-fx{width:78%}
+ .sky-gallery .sky-classics .sky-tick{top:3px;right:3px;width:16px;height:16px}
+ .sky-gallery .sky-swatch{aspect-ratio:1.96}
+}
+@media(min-width:680px) and (max-height:780px){
+ dialog.sky-gallery{width:min(94vw,675px);padding-block:15px 9px}
+ .sky-gallery .sky-ghead{margin-bottom:11px}
+ .sky-gallery .sky-caption{min-height:36px}
+ .sky-gallery .sky-classics{margin:12px 0}
+ .sky-gallery .sky-foot{padding-top:5px}
+}
+body:has(dialog.sky-gallery[open]) #app :is(.sky-live,.ux-fx) *{animation-play-state:paused!important}
+
+.sky-gallery [data-skin=ken]{--mast:#0e1a33;--mast-ink:#e6f0ff;--mast-line:#294979}
+.sky-gallery [data-skin=gt]{--mast:#370916;--mast-ink:#ffe3b5;--mast-line:#94162c}
 </style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
@@ -19061,27 +19115,21 @@ function skyMark(m){
  };
  return '<svg class="sky-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">'+(p[m]||'<path d="M12 1 23 12 12 23 1 12Z M12 6l6 6-6 6-6-6Z"/>')+'</svg>'
 }
-function archiveArtApply(){
- const r=document.documentElement,m=archiveArtMode(),title=skyNames.get(m)||ux.signature.get(m);
- r.dataset.archiveArt=m;
- r.toggleAttribute('data-sky',['sun','moon','star','cloud','ken','gt'].includes(m));
- r.style.colorScheme=['black','moon','ken','gt'].includes(m)?'dark':'light';
- const hero=app.querySelector('main>.hero.oc-library-hero');
- const picture=hero?.querySelector('.sky-picture');
- if(picture)picture.replaceChildren(...(ux.signature.has(m)?[ux.scenery(m)]:[]));
- if(picture&&['sun','moon','star','cloud'].includes(m)){
+function paintSky(picture,m,mini=false){
+ picture.replaceChildren(...(ux.signature.has(m)||["black","paper","mono"].includes(m)?[ux.scenery(m)]:[]));
+ if(['sun','moon','star','cloud'].includes(m)){
  const layer=document.createElement('div');layer.className='sky-live live-'+m;picture.append(layer);
  function add(cls,x,y,t,num,size){
  const a=document.createElement('span');a.className=cls;a.style.cssText='left:'+x+'%;top:'+y+'%;--t:'+t+'s;--delay:-'+(num*.713%t)+'s;--sz:'+size+'px';layer.append(a)}
  if(m==='sun'){
  add('dawn',58,45,4,2,0);
- for(let i=0;i<26;i++)add('fireseed',23+i*37%76,45+i*19%55,3.3+i%4,i,3+i%5)
+ for(let i=0;i<(mini?13:26);i++)add('fireseed',23+i*37%76,45+i*19%55,3.3+i%4,i,3+i%5)
  }else if(m==='moon'){
- for(let i=0;i<17;i++)add('glint',4+i*29%72,5+i*17%49,2+i%3,i,7+i%5*2);
+ for(let i=0;i<(mini?10:17);i++)add('glint',4+i*29%72,5+i*17%49,2+i%3,i,7+i%5*2);
  for(let i=0;i<8;i++)add('silk',38+i%3*2,74+i*3,2.7+i%3,i,25+i*19%80)
  }else if(m==='star'){
  for(let i=0;i<6;i++)add('comet',i%2?92-i*2:30-i*3,6+i*13,4.3,i,80+i*10);
- for(let i=0;i<14;i++)add('glint',i%2?77+i*3%22:4+i*7%22,9+i*31%77,2.6,i,12+i%4*4)
+ for(let i=0;i<(mini?9:14);i++)add('glint',i%2?77+i*3%22:4+i*7%22,9+i*31%77,2.6,i,12+i%4*4)
  }else{
  for(let i=0;i<4;i++){
  add('mist',i%2?70:26,14+i*20,6+i,i,80+i*22);
@@ -19089,6 +19137,15 @@ function archiveArtApply(){
  }}
  }
 
+}
+function archiveArtApply(){
+ const r=document.documentElement,m=archiveArtMode(),title=skyNames.get(m)||ux.signature.get(m);
+ r.dataset.archiveArt=m;
+ r.toggleAttribute('data-sky',['sun','moon','star','cloud','ken','gt'].includes(m));
+ r.style.colorScheme=['black','moon','ken','gt'].includes(m)?'dark':'light';
+ const hero=app.querySelector('main>.hero.oc-library-hero');
+ const picture=hero?.querySelector('.sky-picture');
+ if(picture)paintSky(picture,m);
  if(hero&&!ornPrefs().folioSky)hero.classList.toggle('folio-sky',r.hasAttribute('data-sky'));
  const b=app.querySelector('.sky-switch');
  if(b){
@@ -19114,6 +19171,9 @@ function skyGallery(){
  d.className='sky-gallery';d.setAttribute('aria-labelledby','sky-heading');
  d.innerHTML='<div class="sky-ghead"><h2 id="sky-heading">選擇主題</h2><button type="button" aria-label="關閉" class="sky-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="sky-choices"></div><div class="sky-classics"></div><div class="sky-foot"><span>只套用在這台裝置</span></div>';
  if(ux.personal()){d.querySelector('#sky-heading').textContent='選擇離開角色頁後的主題';}
+ const note=d.querySelector('.sky-foot>span');
+ if(document.documentElement.hasAttribute('data-still'))note.textContent='省電模式已暫停動畫';
+ else if(matchMedia('(prefers-reduced-motion: reduce)').matches)note.textContent='依系統設定減少動態';
  d.querySelector('.sky-close').onclick=()=>d.close();
  for(const [index,[k,n]] of skyThemes.entries()){
   const item=archiveButton('',()=>{skyChoose(k);d.close()});
@@ -19121,7 +19181,7 @@ function skyGallery(){
   item.className='sky-choice';item.dataset.skin=k;
   item.setAttribute('aria-pressed',String(current===k));
   item.innerHTML='<span aria-hidden="true" class="sky-swatch"></span><span class="sky-caption">'+(!classic?skyMark(k):'')+n+'</span><svg class="sky-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 8 3.5 3.5L13 5"/></svg>';
-  if(ux.signature.has(k))item.querySelector('.sky-swatch').append(ux.scenery(k,false));
+  paintSky(item.querySelector('.sky-swatch'),k,true);
   d.querySelector(classic?'.sky-classics':'.sky-choices').append(item)
  }
  const follow=archiveButton('跟隨全站與世界觀 · '+skyNames.get(ux.styleBase()),()=>{skyChoose(null);d.close()});
@@ -20954,55 +21014,129 @@ function corsa(id){
  <path d="M-246 -8h80m315 0h80" stroke="${gold}" stroke-width="1.7"/>
  </g>`
 }
-// A wrapped, closed fist from the side. The forearm, wraps and hand translate
-// together, with a separate impact centre and two delayed afterimages.
+// A folded keikogi and a knotted belt. The lapels, hem and seams are fixed;
+// cloth tails pivot under the knot, with a delayed gust for the far end.
 function dojo(id){
- const hand=`<g stroke="#071022" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
- <path d="M-220 -59L-139 -42L-83 -48L-53 56L-135 52L-198 70L-172 48L-227 47L-190 39L-245 29L-173 8L-216 -3L-182 -11Z" fill="#071127" stroke="none"/>
- <path d="M-222 -58L-136 -43L-76 -51L-93 -24L-163 -37Z M-197 61L-148 45L-91 31L-96 44L-153 53Z" fill="#789cd3" stroke="none"/>
- <path d="M-190 -27L-126 -17L-96 -8L-141 -10Z M-173 37L-123 18L-91 16L-112 27Z" fill="#3257a0" stroke="none"/>
- <path d="M-104 -45L-70 -49L-19 -78Q-12 -84 0 -83L61 -85L88 -68L99 -47L99 -25L93 -18L100 -3L94 16L88 20L91 38L80 49L73 51L68 66L48 74L13 67L-27 64L-63 49L-105 50Z" fill="#f4f7ff"/>
- <path d="M-48 -37L-4 -68L55 -79L22 -59L-25 -45L-3 -55Z M-49 -14L-5 -42L50 -54L5 -34Z M-44 18L-10 -11L30 -24L7 -7Z M-58 30L-14 30L21 17L-15 44Z" fill="#92add9" stroke="none"/>
- <path d="M42 -78L73 -65L85 -40L73 -25L92 -16L84 -3L85 11L74 17L79 33L68 41L64 56L46 62L20 58L-21 59L-64 47L-54 33L-18 34L27 17L55 9L60 -11L72 -32L68 -59Z" fill="#345693" stroke="none"/>
- <path d="M91 -19L71 -23L50 -17L30 -19M88 19L71 13L45 16M74 49L62 42L35 43M55 -63L66 -53L66 -42M73 -12L79 -6M65 24L69 28" fill="none"/>
- <path d="M-9 54Q14 32 22 8L31 -17L53 -22Q67 -22 66 -6L59 21L44 41L31 60L15 65" fill="#11264e"/>
- <path d="M-52 23L-12 21L11 9L26 -14L44 -19Q54 -17 56 -8L50 7L27 32L10 49L-4 59L-34 56L-65 44" fill="#eff5ff"/>
- <path d="M-52 25L-28 24L-9 26L11 13L-6 39L4 37L29 20L9 45L-9 54L-40 49Z" fill="#748fbd" stroke="none"/>
- <path d="M22 6L32 9L36 17M30 -11L42 -14L50 -8L45 0L37 -5" fill="none" stroke-width="2.8"/>
- <path d="M-132 -53L-54 -61L-41 -30L-40 24L-55 59L-130 53L-118 17L-119 -17Z" fill="#b6cdee"/>
- <path d="M-123 -42L-47 -33L-43 -14L-119 -21ZM-116 -9L-41 13L-44 32L-118 11ZM-125 34L-48 21L-53 39L-129 50Z" fill="#fff" stroke-width="2.5"/>
- <path d="M-124 -48L-60 -56L-50 -40L-114 -44ZM-120 24L-79 16L-54 23L-125 34Z" fill="#466396" stroke="none"/>
+ const uid=k=>id+'gi-'+k;
+ const ink=k=>'url(#'+uid(k)+')';
+ const shape=(d,fill,outline='none',weight=1)=>curve(d,`fill="${fill}" stroke="${outline}" stroke-width="${weight}"`);
+ const line=(d,stroke,weight=1,extra='')=>curve(d,`stroke="${stroke}" stroke-width="${weight}" ${extra}`);
+ const lineSet=(dys,d,stroke,w=1)=>dys.map(dy=>xf('translate(0 '+dy+')',line(d,stroke,w))).join('');
+ const silk=`<defs>
+ ${aura(uid('wash'),'#144796',.74)}
+ ${aura(uid('shine'),'#8fdbff',.95)}
+ ${shade(uid('cloth'),['#a6bcda','#eff6ff','#fafcff','#dce8f6','#a0badc'])}
+ ${shade(uid('ridge'),['#bfcfe5','#f4f8ff','#fff','#e3edf8','#c4d6ea'],true)}
+ ${shade(uid('fold'),['#455c84','#8098ba','#d3e2f4','#7389a6'],true)}
+ ${shade(uid('band'),['#081223','#263045','#090d16','#151d29','#03070d','#263347','#0b1320'])}
+ ${shade(uid('front'),['#020610','#27334a','#0e1726','#050a13','#172339','#111a29','#01040a'],true)}
+ ${shade(uid('stitch'),['#779ac5','#ffffff','#b3cef3'])}
+ ${shade(uid('halo'),['#1f60bb','#a5d9ff','#ffffff','#609ff4','#144892'])}
+ ${shade(uid('swoop'),['#6ebefb00','#6cb9ff','#f9ffff','#daeefe','#3578db00'])}
+ <pattern id="${uid('rice')}" width="4" height="4" patternUnits="userSpaceOnUse">
+ <path d="M0 0l4 4M4 0L0 4" stroke="#4b6d91" stroke-width=".58" opacity=".4"/></pattern>
+ <pattern id="${uid('screen')}" width="60" height="34.64" patternUnits="userSpaceOnUse" fill="none" stroke="#71a1ef" stroke-width=".8">
+ <path d="M0 0H60M0 34.64H60M0 0L60 34.64M60 0L0 34.64M10 0L30 34.64L50 0M10 34.64L30 0L50 34.64M0 0V34.64M60 0V34.64M30 0V34.64M0 17.32H60"/></pattern>
+ </defs>`;
+ // Indigo ground and the arena. No raster textures or font downloads.
+ const ring=`<g transform="translate(397 206)">
+ <ellipse rx="290" ry="228" stroke="none" fill="${ink('wash')}"/>
+ <g stroke="#c7e2ff">
+ ${curve(polygon(213),'stroke-opacity=".35"')+curve(polygon(206),'stroke-opacity=".6" stroke-width="2"')}
+ ${curve(polygon(201),'stroke-opacity=".55" fill="#020e27" fill-opacity=".68"')}
+ ${curve(polygon(199),`fill="${ink('screen')}" opacity=".22" stroke="none"`)}
+ ${times(8,i=>turn(i*45,line('M-62 -190L-47 -184H-20L-12 -180H12L20 -184H47L62 -190M-10 -188L0 -193L10 -188L0 -183Z','#a6c9ff',1.2)))}
+ </g>
+ ${circle(173,'stroke="#7aaefa" stroke-width=".75" stroke-dasharray="92 8 2 4"')}
+ <g class="obi-breath">
+ ${shape('M-133 100C-232 -38 -104 -196 39 -163C118 -145 155 -82 158 -51C115 -155 15 -154 -44 -137C-102 -117 -155 -53 -129 56L-140 32L-126 87L-154 34Z',ink('halo'))}
+ ${shape('M111 -108C231 21 108 197 -41 162C-115 146 -143 99 -151 81C-53 211 176 116 135 -46L145 -22L135 -68L154 -41Z',ink('halo'))}
+ ${times(17,i=>{const a=16+(i*127%330);return orbit(145+i*13%26,a,a+12+(i*37%88),`stroke="${i%3?'#619edd':'#eefaff'}" stroke-width="${i%4*.7+.55}" opacity="${.43+i%4*.14}"`)})}
+ </g>
+ <g class="obi-trace" stroke="#d9f2ff" stroke-width="3">
+ ${orbit(174,-103,56,'stroke-dasharray="56 54 8 10 2 10"')+orbit(174,77,235,'stroke-dasharray="16 22 2 8 60 32"')}
+ </g>
  </g>`;
- const wake=times(25,i=>{const len=28+i*27%97,r=24+i*9%44;
- return turn(-155+i*12.9,curve(`M-2 -${r}L0 -${r+len}L${2+i%5} -${r+7}Z`,`stroke="none" fill="${i%3?'#f3faff':'#6aa9ff'}"`))});
- const shoji=times(23,i=>curve('M'+(i*28)+' 16v390'))+times(8,i=>curve('M0 '+(9+i*58)+'h640'));
- const mat=times(19,i=>curve(`M321 243L${i*49-106} 412`))+times(6,i=>curve('M0 '+(255+i*i*6)+'h640'));
- return `<defs>${aura(id+'halo','#2661ce',.86)}${shade(id+'brush',['#0a1a38','#255cbb','#0d2967'])}
- <g id="${id}hand">${hand}</g></defs>
- <g stroke="#82b4ff" stroke-opacity=".12">${shoji}</g>
- <g stroke="#95c1ff" stroke-opacity=".22">${mat}</g>
- <g transform="translate(370 207)" stroke="#9abfec">
- <circle r="210" fill="url(#${id}halo)" stroke="none"/>
- ${curve(polygon(184),'stroke-width="1.3"')+curve(polygon(176),'stroke-width="4" stroke="#527fc4"')+curve(polygon(166),'stroke-width="1.4" fill="#050b19" fill-opacity=".64"')}
- ${times(8,i=>turn(i*45,curve('M-65 -170L-53 -163H53L65 -170M-65 -158H-24L-19 -154H19L24 -158H65M-5 -162L0 -166L5 -162L0 -158Z','stroke-width="1.3"')))}
- <path d="M-131 38C-162 -36 -92 -144 -1 -139Q133 -139 143 -9C152 50 100 115 47 126C75 106 143 44 118 -35C99 -102 32 -134 -27 -119C-102 -104 -138 -47 -131 38Z" stroke="none" fill="url(#${id}brush)"/>
- <path d="M-133 37C-96 147 6 141 76 105Q-71 153 -134 16L-130 52L-123 61ZM-98 -78Q-48 -145 48 -114Q-36 -135 -98 -78" stroke="none" fill="#a1c2fa"/>
- <g transform="translate(101 -44)">
- <g class="ken-shock">${circle(83,'stroke="white" stroke-width="3"')+circle(95,'stroke="#8fbaff" stroke-width="1.5"')}</g>
- <g class="ken-rays">${wake}</g></g>
- <g transform="rotate(-23)">
- <g class="ken-trails" stroke="#cfdeff"><path d="M-285 -68H35L-140 -62ZM-196 77H56L-109 83ZM-320 38H-88L-201 41ZM-220 -20H-60L-190 -25Z" fill="#d4e3ff" stroke="none"/><path d="M-235 91H71M-266 -76H-38M-330 -44H4"/></g>
- <g class="ken-echo"><use href="#${id}hand" x="-48"/><use href="#${id}hand" x="-31"/></g>
- <g class="ken-punch"><use href="#${id}hand"/></g>
- </g></g>
- <path fill="#020818" stroke="none" d="M51 380L80 104L66 146L78 64L193 23L181 55L203 33L159 355L149 306L146 363L86 387L89 367Z"/>
- <path stroke="#477cd3" d="M41 396L71 55M167 346L198 105M34 365L49 229" stroke-width="2"/>
+ const lower='M-105 48L-116 108Q-114 115 -102 118Q-7 135 108 116Q117 115 118 109L104 38Z';
+ const upper='M-101 -85Q-99 -96 -82 -100L-43 -113L44 -113L88 -99Q101 -95 103 -83L109 55Q8 76 -109 58Z';
+ const jacket=`<g stroke-linecap="round" stroke-linejoin="round">
+ ${shape('M-107 -80L-119 114L-107 130L81 135L125 120L108 -84L0 -117Z','#010a1c','#030c20',6)}
+ ${shape('M-110 70L-115 115Q-111 128 0 129Q104 128 115 118L113 58Z','#849bc0','#101e36',3)}
+ ${shape(lower,ink('cloth'),'#354b6b',2)}
+ ${shape('M-106 54L-114 106L-90 68L-96 104L-66 65L-38 64L-69 115L-45 113L-26 69L9 69L2 100L26 68L84 64L86 100L94 76L112 104L106 49Z','#91aacd')}
+ ${shape('M-68 120L-39 53L-10 51L-48 122Z','#516b8f')}
+ ${shape('M-82 119L-44 54L-19 55L-55 122Z',ink('ridge'),'#8da6c6')}
+ ${times(4,i=>line(`M${-76+i*5} 117l34 -59`,'#91aacf',.9))}
+ ${lineSet([-4,0],'M-112 107Q-9 124 115 107','#7892b1',1.2)}
+ ${shape(lower,ink('rice'))}
+ ${shape(upper,ink('cloth'),'#f6fcff',2.8)}
+ ${shape('M-102 -87L-83 -60L-69 -24L-77 -32L-66 24L-104 -17Z M-105 16L-79 37L-12 33L-82 20L-102 0ZM104 -74L90 -54L84 1L98 -38L95 4L107 -3ZM99 15L19 28L75 30L105 20Z','#9eb7d6')}
+ ${shape('M-77 -98L-48 -113L-17 -74L-12 -32L-56 -75L-89 -86L-61 -85Z M-71 -65L-55 -17L-44 -10L-60 -44L-38 -18L-19 -12Z M35 -101L94 -95L65 -84L86 -83L42 -62Z','#c0d2e9')}
+ ${line('M-98 -83Q-83 -69 -83 -45L-83 -14 M94 -83Q82 -59 86 -36 M74 -97L55 -90M-75 0L-47 24M84 7L69 15','#7189ac',1.1)}
+ ${shape(upper,ink('rice'))}
+ <g>
+ ${shape('M-52 -108Q-51 -131 0 -132Q49 -131 53 -109L3 -6Z',ink('fold'),'#081b3b',3)}
+ ${shape('M-49 -106Q-5 -122 50 -106L0 -9Z','#263c63')}
+ ${shape('M-44 -95Q0 -107 43 -95L0 -24Z','#8198b7')}
+ ${shape('M-29 -79Q-9 -68 0 -42Q7 -65 20 -78L0 -27Z','#586e95')}
+ ${line('M-45 -112C-20 -125 25 -125 45 -112','#dbe8f8',1.3)}
+ <g transform="translate(0 -91)"><rect x="-13" y="-8" width="26" height="16" rx="1.2" fill="#121f37" stroke="#c4dcf7" stroke-width=".85"/>
+ ${curve(polygon(5.7),'stroke="#cadffe"')+shape('M0 -4L2 0L0 4L-2 0Z','#f9fdff')}</g>
+ ${shape('M-48 -119Q-68 -105 -57 -79L-5 24L40 22Q-45 -92 -48 -119Z','#738cad')}
+ ${shape('M-40 -125Q-51 -112 -26 -71L31 10L5 27L-51 -68Q-79 -119 -40 -125Z',ink('ridge'),'#90a8c8',1.5)}
+ ${times(5,i=>line(`M-48 -116Q${-65+i*4} -101 ${-48+i*5} -69L${6+i*5} 18`,'#849ebe',.85))}
+ ${shape('M51 -115C74 -80 66 -78 19 -12L-6 38L-52 36L-12 -25Z','#7792b7')}
+ ${shape('M41 -125Q56 -117 23 -70L-53 37L-20 43L53 -68Q78 -118 41 -125Z',ink('ridge'),'#7d97b7',1.5)}
+ ${times(5,i=>line(`M49 -116Q${54+i*4} -104 ${28+i*5} -70L${-42+i*5} 33`,'#8ca8c8',.9))}
+ ${line('M52 -119Q65 -101 44 -67L-23 36M-53 -117Q-69 -97 -44 -58L-7 0','#fff',2.6)}
+ </g>
+ <g transform="translate(64 -38)" stroke="#183862" stroke-width="2">
+ ${curve(polygon(16))+curve(polygon(12,8,0),'stroke-width="1.1"')}
+ ${times(4,i=>turn(i*90,shape('M0 -10L4 -3L0 0L-4 -3Z','#123265')))}
+ </g>
+ ${shape('M-110 41L-102 65Q-42 77 10 72L14 82L46 70L108 61L111 39Z','#273e66')}
+ ${shape('M-111 23Q4 38 112 23L113 43Q0 61 -112 42Z',ink('band'),'#010616',2)}
+ ${shape('M-112 33Q-5 46 112 32L112 60Q-16 76 -111 61Z',ink('band'),'#010610',3)}
+ ${lineSet([-5,0,5,10,15,20],'M-108 39Q2 51 109 38','#516380',.8)}
+ ${line('M-113 34Q-7 47 112 33M-109 58Q0 73 111 58','#9db2ce',1,'stroke-dasharray="2 2"')}
+ ${line('M-107 25Q-4 40 107 25','#526d92',1.4)}
+ </g>`;
+ const ends=`<g transform="translate(0 51)" stroke-linejoin="round">
+ <g class="obi-left">
+ ${shape('M-4 9C-50 13 -68 87 -152 68L-155 97C-79 118 -57 62 -1 27Z',ink('front'),'#050a14',3)}
+ ${times(5,i=>line(`M-152 ${70+i*6}C-73 ${91+i*5} -51 ${19+i*8} -8 ${11+i*4}`,i===0||i===4?'#8cadd7':'#627394',.8,'stroke-dasharray="2 1.2"'))}
+ ${shape('M-145 70L-131 72L-132 101L-148 99Z','#133779','#91baf3')}
+ ${line('M-142 95L-140 75M-137 95L-135 75','#bad8f6',1.6)}</g>
+ <g class="obi-right">
+ ${shape('M-6 17C45 11 65 101 145 92L141 63C82 77 51 -2 14 -10Z',ink('front'),'#010510',3)}
+ ${times(5,i=>line(`M9 ${-5+i*5}C55 ${4+i*6} 82 ${81+i*6} ${141+i} ${65+i*6}`,i===0||i===4?'#a1b9d8':'#506182',.85,'stroke-dasharray="2 1"'))}
+ ${line('M112 65L109 92M120 66L118 92M129 66L128 92',ink('stitch'),3)}
+ </g>
+ ${shape('M-36 -11Q-9 -31 22 -23L37 5L22 23L-20 27L-41 13Z','#040713','#030813',3)}
+ ${shape('M-29 -11L-8 -18L31 1L19 22L-30 2Z',ink('band'),'#607391',1.2)}
+ ${shape('M-25 17Q-10 -12 9 -23L31 -13Q16 -7 -3 24Z',ink('band'),'#647796',1.6)}
+ ${line('M-21 15Q-6 -10 10 -20M-7 21Q10 -8 25 -13M-17 17Q0 -11 14 -18','#859ebf',1,'stroke-dasharray="2 1.2"')}
+ </g>`;
+ const gust=`<g fill="none" stroke-linecap="round">
+ <g class="obi-gust">${line('M85 366Q188 366 305 311T627 182',ink('swoop'),3.8)}
+ ${line('M141 367Q198 363 298 325T625 188',ink('swoop'),1.5)}
+ ${line('M134 336Q301 329 464 232T628 171',ink('swoop'),1)}</g>
+ <g class="obi-gust reverse">${line('M115 158Q243 156 345 115T634 56',ink('swoop'),3)}
+ ${line('M98 166Q241 168 327 129T634 60',ink('swoop'),1)}</g>
+ ${times(18,i=>xf(`translate(${204+i*83%399} ${48+i*141%335}) rotate(-22)`,gr('obi-dust',shape(`M-1 0L${i%4*3+4} -2L2 2L-3 2Z`,i%3?'#effaff':'#76acff'),`style="--dust:${(-i*.71).toFixed(2)}s"`)))}
+ </g>`;
+ const banner=`<g transform="translate(-3 -2)">
+ ${shape('M48 377L79 99L65 143L78 64L199 18L187 52L207 32L157 358L151 309L146 363L86 387L89 367Z','#030819')}
+ ${shape('M70 84L52 283L85 65L177 34L80 74ZM192 65L154 289L180 103L152 312L178 116Z','#255099')}
+ ${line('M41 381L69 56M165 345L203 78M34 344L49 229M67 371L90 246','#6396dc',1.5)}
  <g transform="translate(119 0) skewX(-5)" class="ken-kanji">
  ${mark(19,181,'武',139,'#fff')+mark(19,310,'神',139,'#fff')}
  </g>
- <g transform="translate(184 315)"><rect width="35" height="79" rx="3" fill="#133578" stroke="#d0e4ff" stroke-width="2"/>
- ${['神','心','流'].map((c,i)=>mark(18,25+i*23,c,21,'#fff','class="ken-kanji"')).join('')}</g>`
+ <g transform="translate(181 302)"><rect width="35" height="79" rx="3" fill="#123882" stroke="#d0e4ff" stroke-width="2"/>
+ ${['神','心','流'].map((c,i)=>mark(18,25+i*23,c,21,'#fff','class="ken-kanji"')).join('')}</g></g>`;
+ return silk+ring+gust+xf('translate(398 197) rotate(-7)',jacket+ends)+banner
 }
+
 
 function solar(id){
  const rays=times(24,i=>turn(i*15,curve('M-5 -98L0 -'+(i%2?131:153)+'L5 -98Z','fill="#ffb643" stroke="#cc461b" stroke-width="1"')+curve('M-10 -94L0 -113L10 -94','stroke="#ffe6a7"')));
@@ -21094,17 +21228,20 @@ function updateScene(){
  head.classList.toggle('fx-stage',show);
  if(!show){fx?.remove();return}
  if(fx?.dataset.effect!==mode){fx?.remove();head.append(scenery(mode,animated()))}
+ else fx.classList.toggle('at-rest',!animated());
 }
 function personal(){const k=char()?.vista?.theme;return skyNames.has(k)||signature.has(k)?k:null}
 function baseMode(){return skyNames.has(archivePrefs.art)?archivePrefs.art:styleBase()}
-function animated(){return personal()?!!char().vista.animate:!!world()?.vista?.animate}
+// New and legacy records default to motion. An explicit opt-out takes precedence.
+function motionOn(v){return v?.animate!==false}
+function animated(){return motionOn(personal()?char()?.vista:world()?.vista)}
 function appearance(obj,isPerson){
  const v=obj.vista||{},[e,h]=panel(obj.name+' · '+(isPerson?'角色主題與配色':'世界觀美術'));
  const sel=archiveSelect([['',isPerson?'跟隨訪客或世界觀主題':'跟隨全站'],...skyThemes],v.theme||'',()=>{},'版面主題');
- let use=!!v.color,animate=isPerson?(v.animate??!!world()?.vista?.animate):!!v.animate,water=!!v.water;
+ let use=!!v.color,animate=motionOn(v),water=!!v.water;
  const color=input('color',v.color||'#9a7048'),sample=n('div',obj.name,'ux-sample');color.setAttribute('aria-label','代表色');
  const animBox=check('主題專屬動態特效與頁面淡入',animate,x=>{animate=x;refresh()});
- const refresh=()=>{const inherit=isPerson&&!sel.value,mode=sel.value||(isPerson?baseMode():skyDefault()),moving=inherit?!!world()?.vista?.animate:animate;
+ const refresh=()=>{const inherit=isPerson&&!sel.value,mode=sel.value||(isPerson?baseMode():skyDefault()),moving=inherit?motionOn(world()?.vista):animate;
  animBox.firstChild.disabled=inherit;animBox.firstChild.checked=moving;sample.dataset.skin=mode;
  sample.replaceChildren(n('strong',obj.name),n('small',scenes[mode][0]+(moving?' · 預覽中':' · 尚未開啟')));
  sample.style.setProperty('--shade',scenes[mode][2]);
