@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iBxpbTk7cZPLCDtMeYwXddv+lNiEITWUQIdziCrCT0w=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dv+3zM3hpjBX5BI08s57oZowLlTrNC23riFKN7BGG1g=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -15361,19 +15361,8 @@ html:is([data-archive-art=ken],[data-archive-art=gt]) #app main>.hero .archive-f
 html[data-still] .sky-live{display:none}
 @media(prefers-reduced-motion:reduce){.sky-live{display:none}}
 </style><style>
-html:not([data-sky]) #app main>.hero.oc-library-hero .sky-picture{position:absolute;display:grid;place-items:center;pointer-events:none;inset:0 4% 0 auto;width:38%;height:100%;z-index:0}
-html:not([data-sky]) .sky-picture .ux-fx{display:grid;max-width:460px}
-html:not([data-sky]) .sky-picture .fx-paper{background:radial-gradient(ellipse,#fff1d4e6,#ffe7bdad 39%,transparent 71%)}
-html:not([data-sky]) .sky-picture .fx-mono{background:radial-gradient(ellipse,#fff,#fafaffdb 37%,transparent 70%)}
-@media(min-width:901px){html:not([data-sky]) #app main>.hero.oc-library-hero:not(.folio-sky){padding-right:43%!important}}
-@media(max-width:900px){
-html:not([data-sky]) #app main>.hero.oc-library-hero{padding-top:218px!important}
-html:not([data-sky]) #app main>.hero.oc-library-hero .sky-picture{inset:15px 0 auto;width:100%;height:192px}
-html:not([data-sky]) .sky-picture .ux-fx{width:min(90%,254px)}
-html:not([data-sky]) .sky-picture .ux-fx svg{max-height:192px}
-}
-</style><style>
-/* Real, live thumbnail previews use the same artwork as the main page. */
+html:not([data-sky]) #app .sky-picture{display:none!important}</style><style>
+/* Live previews */
 .sky-gallery .sky-swatch{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;pointer-events:none}
 .sky-gallery .sky-live{width:200%;height:200%;transform-origin:0 0;transform:scale(.5)}
 .sky-gallery .sky-classics{margin:14px 0}
@@ -15403,7 +15392,7 @@ body:has(dialog.sky-gallery[open]) #app :is(.sky-live,.ux-fx) *{animation-play-s
 
 .sky-gallery [data-skin=ken]{--mast:#0e1a33;--mast-ink:#e6f0ff;--mast-line:#294979}
 .sky-gallery [data-skin=gt]{--mast:#370916;--mast-ink:#ffe3b5;--mast-line:#94162c}
-</style></head>
+</style><style>.sky-gallery .sky-classics .sky-choice .sky-swatch{display:none}.sky-gallery .sky-classics .sky-choice .sky-caption{min-height:44px;border:0}.sky-gallery .sky-classics .sky-choice{justify-content:center}.sky-gallery .sky-classics .sky-tick{top:2px;right:2px;width:14px;height:14px}</style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
 <script id="oc-data" type="application/json"></script>
@@ -19115,8 +19104,9 @@ function skyMark(m){
  };
  return '<svg class="sky-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">'+(p[m]||'<path d="M12 1 23 12 12 23 1 12Z M12 6l6 6-6 6-6-6Z"/>')+'</svg>'
 }
+function classicArt(m){return ["black","paper","mono"].includes(m)}
 function paintSky(picture,m,mini=false){
- picture.replaceChildren(...(ux.signature.has(m)||["black","paper","mono"].includes(m)?[ux.scenery(m)]:[]));
+ picture.replaceChildren(...(ux.signature.has(m)?[ux.scenery(m)]:[]));
  if(['sun','moon','star','cloud'].includes(m)){
  const layer=document.createElement('div');layer.className='sky-live live-'+m;picture.append(layer);
  function add(cls,x,y,t,num,size){
@@ -21209,7 +21199,7 @@ function personal(){const k=char()?.vista?.theme;return skyNames.has(k)||signatu
 function baseMode(){return skyNames.has(archivePrefs.art)?archivePrefs.art:styleBase()}
 // New and legacy records default to motion. An explicit opt-out takes precedence.
 function motionOn(v){return v?.animate!==false}
-function animated(){return motionOn(personal()?char()?.vista:world()?.vista)}
+function animated(){return !classicArt(archiveArtMode())&&motionOn(personal()?char()?.vista:world()?.vista)}
 function appearance(obj,isPerson){
  const v=obj.vista||{},[e,h]=panel(obj.name+' · '+(isPerson?'角色主題與配色':'世界觀美術'));
  const sel=archiveSelect([['',isPerson?'跟隨訪客或世界觀主題':'跟隨全站'],...skyThemes],v.theme||'',()=>{},'版面主題');
@@ -21217,12 +21207,12 @@ function appearance(obj,isPerson){
  const color=input('color',v.color||'#9a7048'),sample=n('div',obj.name,'ux-sample');color.setAttribute('aria-label','代表色');
  const animBox=check('主題專屬動態特效與頁面淡入',animate,x=>{animate=x;refresh()});
  const refresh=()=>{const inherit=isPerson&&!sel.value,mode=sel.value||(isPerson?baseMode():skyDefault()),moving=inherit?motionOn(world()?.vista):animate;
- animBox.firstChild.disabled=inherit;animBox.firstChild.checked=moving;sample.dataset.skin=mode;
+ animBox.hidden=classicArt(mode);animBox.style.display=classicArt(mode)?"none":"";animBox.firstChild.disabled=inherit||classicArt(mode);animBox.firstChild.checked=!classicArt(mode)&&moving;sample.dataset.skin=mode;
  sample.replaceChildren(n('strong',obj.name),n('small',scenes[mode][0]+(moving?' · 預覽中':' · 尚未開啟')));
  sample.style.setProperty('--shade',scenes[mode][2]);
- sample.append(scenery(mode,moving));
+ if(!classicArt(mode))sample.append(scenery(mode,moving));
  const caption=sample.querySelector('small');
- caption.textContent=scenes[mode][0]+'\n'+(!moving?'靜態預覽':pref.still?'省電模式 · 靜態預覽':matchMedia('(prefers-reduced-motion: reduce)').matches?'減少動態 · 靜態預覽':'動態預覽');sample.style.borderLeftColor=use?color.value:'transparent'};
+ caption.textContent=classicArt(mode)?skyNames.get(mode)+' · 靜態主題':scenes[mode][0]+'\n'+(!moving?'靜態預覽':pref.still?'省電模式 · 靜態預覽':matchMedia('(prefers-reduced-motion: reduce)').matches?'減少動態 · 靜態預覽':'動態預覽');sample.style.borderLeftColor=use?color.value:'transparent'};
  {h.append(label('版面主題',sel),sample,n('small',isPerson?'指定主題只在此角色頁生效，離開即恢復原主題。選擇跟隨時，動態效果沿用世界觀設定。':'已手動選擇主題的訪客可按「跟隨全站與世界觀」還原。'));sel.onchange=refresh}
  const toggle=check(isPerson?'使用角色代表色':'使用世界觀代表色',use,x=>{use=x;refresh()});
  color.oninput=()=>{toggle.firstChild.checked=use=true;refresh()};h.append(toggle,color);refresh();
