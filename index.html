@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+mIIn1SCaJ+GIBcmrQjQHuqFV99fcQzvvJufslVcecU=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wfHB7TW1ncQyPBn4Vhy23I9c10yAgerJnzo5+Cy3faA=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -15030,6 +15030,60 @@ html[data-archive-art=star] #app .folio-gate>.panel{border:2px solid #251c27;box
 .foreign-kit select,.foreign-kit input{display:block;width:100%;margin-top:10px;font-size:16px}
 .foreign-kit input{font-size:24px;line-height:1.9;padding:8px 12px;letter-spacing:normal}
 .foreign-kit small,.foreign-kit output{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+</style><style id="ux-phases">.ux-panel{display:grid;gap:12px;overflow-wrap:anywhere;text-align:start}
+.ux-panel small{color:var(--mut);line-height:1.7;white-space:pre-line}
+.ux-panel :is(select,input:not([type=checkbox])){width:100%;min-height:40px}
+.ux-panel .btn{white-space:normal;text-align:start;justify-content:flex-start;overflow-wrap:anywhere}
+.ux-panel .ux-check{display:flex;gap:10px;align-items:center}
+.ux-check input,.ux-list input[type=checkbox]{width:17px;height:17px;flex:none;accent-color:var(--gold)}
+.ux-list{display:grid;gap:6px;max-height:41vh;overflow:auto;overscroll-behavior:contain}
+.ux-row,.ux-bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.ux-row .btn{height:auto;min-height:35px}
+.ux-profile{margin-top:12px}
+.ux-bar{position:sticky;top:calc(var(--oc-top-height,64px) + var(--oc-tabs-height,50px));background:var(--card);border:1px solid var(--line);border-radius:9px;z-index:12;padding:8px;margin:8px 0;overflow:auto;flex-wrap:nowrap;max-width:100%}
+.ux-bar button{flex:none;max-width:16em;overflow:hidden}
+.ux-bar button:nth-child(n+3){color:var(--gold);background:var(--art-tint)}
+html body #app .ux-short>.erow:not(.ux-unfold){display:flex;gap:8px;padding-block:5px}
+html body #app .ux-short>.erow:not(.ux-unfold,.profile-heading-edit)>:not(.k){display:none!important}
+html body #app .ux-short>.erow:not(.ux-unfold)>.k{flex:1}
+.ux-pair{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}
+.ux-body{background:var(--soft);padding:16px;margin-top:10px;border-radius:9px;white-space:pre-wrap;line-height:1.95;max-height:50vh;overflow:auto}
+.ux-sample{color:var(--sky-title,var(--ink));background:var(--sky-image,none) 76% center/contain no-repeat,var(--sky-bg,var(--soft));padding:32px 16px;border-left:8px solid;border-radius:8px;font:700 21px var(--serif)}
+html body #app main button.ux-mention{border:0;cursor:pointer;padding:0;background:none;display:inline;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:underline dotted var(--gold);text-underline-offset:.24em}
+html body #app main button.ux-mention:hover{color:var(--gold)}
+html #app main:is([style*="--ux-color"]) :is(.chead,.whead){border-bottom:3px solid var(--ux-color)}
+html #app main:is([style*="--ux-color"]) .tabs a.on{border-color:var(--ux-color);color:var(--gold);background:var(--art-tint)}
+.ux-water{position:fixed;pointer-events:none;top:45%;right:7vw;width:min(36vw,440px);max-height:40vh;opacity:.048;object-fit:contain;z-index:2}
+.ux-fx{pointer-events:none;position:absolute;inset:0;overflow:hidden;color:var(--gold);z-index:1}
+.whead .ux-fx{color:#fff9df}
+.ux-fx i{position:absolute;animation:ux-drift 9s ease-in-out infinite;font:14px Georgia;opacity:.3}
+@keyframes ux-drift{0%,100%{opacity:.12;transform:translateY(7px)}50%{opacity:.75;transform:translateY(-9px)}}
+@keyframes ux-in{from{opacity:.55}to{opacity:1}}
+html[data-glide] main>.band{animation:ux-in .25s ease-out}
+html[data-still] .ux-fx{display:none}
+html[data-still] #app *,html[data-still] #app *:before,html[data-still] #app *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.ux-fx{display:none}}
+html[data-quiet] main>.oc-direct,html[data-quiet] main>.chead>.pic,html[data-quiet] main>.whead .bg,html[data-quiet] main>.whead::before,html[data-quiet] main .ux-fx,html[data-quiet] .side-emblems{display:none!important}
+html[data-quiet] #app main>.chead{grid-template-columns:1fr;padding:14px}
+html[data-quiet] #app main>.whead{min-height:auto}
+html[data-typeset] #app main :is(.prose,.prose p,.prose li,.dl dd,.long p,.iii-sample){line-height:var(--ux-line)!important;letter-spacing:var(--ux-space)!important}
+html body #app main .iii-reader>div{max-height:min(70dvh,650px);overflow:auto;overscroll-behavior:contain}
+.ux-settings{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.ux-settings summary{color:var(--gold);font-weight:600;cursor:pointer;padding:6px}
+.ux-settings .ux-panel{gap:9px;margin-top:8px}
+.ux-settings .ux-row button:first-child{flex:1}
+.ux-progress{position:fixed;top:0;left:0;right:0;height:3px;pointer-events:none;background:var(--ux-color,var(--gold));z-index:300;transform-origin:left;transform:scaleX(0)}
+#app main .ux-resume{position:fixed;left:50%;transform:translateX(-50%);bottom:75px;z-index:30;background:var(--card);color:var(--gold);border-color:var(--gold-line);border-radius:30px;padding:10px 17px;box-shadow:0 4px 20px #0002}
+.ux-dock{display:none}
+@media(max-width:680px){
+body:not(:has(.ov,.lb,.iii-reader[open],input:focus,textarea:focus,[contenteditable=true]:focus)) main:not(.folio-editing) .ux-dock{position:fixed;display:flex;inset:auto 0 0;z-index:49;padding:5px 10px calc(5px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -5px 15px #0001}
+#app .ux-dock .btn{flex:1;background:none;justify-content:center;color:var(--gold);border:0;border-radius:0;padding:7px 3px;min-height:39px}
+.ux-dock button+button{border-left:1px solid var(--line)!important}
+body:has(.ux-dock){padding-bottom:calc(59px + env(safe-area-inset-bottom))}
+html body:has(main:not(.folio-editing) .ux-dock) :is(.iii-reader,.page-return-top){bottom:calc(66px + env(safe-area-inset-bottom))!important}
+.ux-bar{top:calc(var(--oc-top-height,52px) + var(--oc-tabs-height,46px));padding:5px}
+}
+@media print{.ux-bar,.ux-dock,.ux-progress,.ux-water,.ux-fx,.ux-resume,.ux-profile{display:none!important}}
 </style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
@@ -15771,7 +15825,7 @@ function render(){if(oiIndexState!==S||oiIndexMode!==String(PUB)+String(EDIT)){o
  const layoutTop=app.querySelector('.top'),layoutTabs=app.querySelector('main>.tabs');const updateLayoutOffsets=()=>{document.documentElement.style.setProperty('--oc-top-height',`${Math.ceil(layoutTop?.getBoundingClientRect().height||0)}px`);document.documentElement.style.setProperty('--oc-tabs-height',`${Math.ceil(layoutTabs?.getBoundingClientRect().height||0)}px`)};updateLayoutOffsets();if(typeof ResizeObserver==='function'){const layoutObserver=new ResizeObserver(updateLayoutOffsets);if(layoutTop)layoutObserver.observe(layoutTop);if(layoutTabs)layoutObserver.observe(layoutTabs);ROs.push(layoutObserver)}
  restoreHomeFilterOffsets();restoreFamilyViewOffsets();
  const key=R.v+(R.id||'')+(R.pid||'')+(R.item||'');if(key!==lastKey){lastKey=key;window.scrollTo(0,0)}
- app.classList.toggle('care-light',!!(EDIT&&!PUB&&careConfig.light));sideDraw();mountGraphs();if(EDIT)mdBars(app);applyImageViews(app);syncImageViewMode();mountPageCredits();mountSectionJump();mountTypeKit();try{archiveMount();folioMount()}catch(e){console.error("Archive enhancements",e)}}
+ app.classList.toggle('care-light',!!(EDIT&&!PUB&&careConfig.light));sideDraw();mountGraphs();if(EDIT)mdBars(app);applyImageViews(app);syncImageViewMode();mountPageCredits();mountSectionJump();mountTypeKit();try{archiveMount();folioMount();ux.mount()}catch(e){console.error("Archive enhancements",e)}}
 
 
 // Build a separate navigation from the currently rendered page, never from
@@ -18725,7 +18779,7 @@ const skyThemes=[
 ];
 const skyNames=new Map(skyThemes);
 function skyDefault(){return skyNames.has(S.site.archiveArt)?S.site.archiveArt:'black'}
-function archiveArtMode(){return skyNames.has(archivePrefs.art)?archivePrefs.art:skyDefault()}
+function archiveArtMode(){return skyNames.has(archivePrefs.art)?archivePrefs.art:ux.styleBase()}
 function skyMark(m){
  const p={
   sun:'<circle cx="12" cy="12" r="5.25" fill="currentColor" stroke="none"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
@@ -18757,7 +18811,7 @@ function archiveArtApply(){
 function skyChoose(m){
  if(skyNames.has(m))archivePrefs.art=m;
  else delete archivePrefs.art;
- archiveSave();archiveArtApply()
+ archiveSave();archiveArtApply();ux.theme()
 }
 function skyGallery(){
  if(document.querySelector('dialog.sky-gallery[open]'))return;
@@ -18774,7 +18828,7 @@ function skyGallery(){
   item.innerHTML='<span aria-hidden="true" class="sky-swatch"></span><span class="sky-caption">'+(!classic?skyMark(k):'')+n+'</span><svg class="sky-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 8 3.5 3.5L13 5"/></svg>';
   d.querySelector(classic?'.sky-classics':'.sky-choices').append(item)
  }
- const follow=archiveButton('跟隨全站 · '+skyNames.get(skyDefault()),()=>{skyChoose(null);d.close()});
+ const follow=archiveButton('跟隨全站與世界觀 · '+skyNames.get(ux.styleBase()),()=>{skyChoose(null);d.close()});
  follow.className='sky-default';follow.setAttribute('aria-pressed',String(!skyNames.has(archivePrefs.art)));
  d.querySelector('.sky-foot').append(follow);
  d.addEventListener('click',e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}});
@@ -19038,7 +19092,7 @@ const evolution=(()=>{
  let lastBackup=0;function backup(){if(PUB||!savedRaw||Date.now()-lastBackup<600000)return;lastBackup=Date.now();try{const old=ocLocal('evo-backup',null);if(!old||Date.now()-old.at>600000)ocPut('evo-backup',{at:Date.now(),raw:savedRaw})}catch(e){console.warn('Backup storage unavailable',e)}}
  function hub(){const {el,host}=panel('進階工具');const w=world(),c=R.v==='char'||R.v==='ref'?person(R.id):null;const add=(n,fn)=>host.append(btn(n,()=>{el.close();fn()}));add('角色比較',()=>compare(c?.id,c?.paroOf));if(c){add('角色時期',()=>periods(c));if(c.paroOf)add('與本篇比較',()=>compare(c.paroOf,c.id))}if(w){add('組織與職位',()=>orgs(w));add('設定關聯',()=>links(w));add('年代快照',()=>snapshot(w));add('家族查閱',()=>family(w));add('多軌時間線',()=>tracks(w))}else{const s=select(S.worlds.map(w=>[w.id,w.name]),S.worlds[0]?.id,()=>{},'選擇世界觀');host.append(s);for(const [n,f] of [['組織與職位',orgs],['設定關聯',links],['年代快照',snapshot],['家族查閱',family],['多軌時間線',tracks]])add(n,()=>{const w=W(s.value);if(w)f(w)})}if(!PUB){add('私人筆記與待辦',notes);add('本機備份與儲存差異',backups);add('資料檢查',ocHealth)}}
  function mount(){const menu=app.querySelector('.oc-v2-menu-body');menu?.append(btn('進階工具',hub));backup()}
- return {mount};
+ return {mount,periods};
 })();
 ocModules.register('evolution','進階工具',()=>{evolution.mount()},true);
 
@@ -19381,7 +19435,7 @@ const ocSecurity=(()=>{
  function checkSave(next=S){if(prefs().readonly)return '緊急唯讀模式已啟用';if(savedRaw&&prefs().protected?.length){try{const gone=removed(JSON.parse(savedRaw),next),locked=new Set(prefs().protected||[]);if(gone.some(x=>locked.has(x.id)))return '受保護檔案不可刪除；請先解除保護'}catch(e){}}return ''}
 
  let clearing=false;
- async function clearFields(id){
+ async function clearFields(id,subset=null){
  const c=C(id),hash=location.hash,auth=env,slot='oc-field-clear-auth-v1';
  const allowed=()=>!PUB&&EDIT&&!prefs().readonly&&!saveBlocked&&!BUSY&&R.v==='char'&&R.id===id&&location.hash===hash&&C(id)===c&&c?.fields?.length&&env===auth;
  if(clearing||!allowed())return;
@@ -19395,27 +19449,27 @@ const ocSecurity=(()=>{
  if(localStorage.getItem(slot)!==null)throw Error('密碼已設定，請重新操作');
  put(slot,v)
  },true);
- if(made)toast('設定完成。請再按「清空全部欄位」並輸入密碼。');
+ if(made)toast('設定完成。請重新選擇要刪除的欄位並輸入密碼。');
  return
  }
  await flushInlineSave();await saveQueue;
  if(!allowed())return;
- const snapshot=JSON.stringify(c.fields),total=c.fields.length,heads=c.fields.filter(x=>x.kind==='heading').length;
- const ok=await password('清空「'+c.name+'」的介紹欄位','將刪除 '+(total-heads)+' 個欄位、'+heads+' 個大標題及其全部內容，包含欄位內的表格與分頁。保留角色基本資料、性別、圖庫和其他角色分頁。請輸入'+(auth?'保管庫解鎖密碼':'本機清空密碼')+'，按確認後立即清空。',async p=>{
+ const snapshot=JSON.stringify(c.fields),toDrop=c.fields.filter(f=>!subset||subset.has(f.id)),total=toDrop.length,heads=toDrop.filter(x=>x.kind==='heading').length;if(!total)return;
+ const ok=await password((subset?'刪除所選欄位 · ':'清空全部欄位 · ')+c.name,'將刪除 '+(total-heads)+' 個欄位、'+heads+' 個大標題及其全部內容，包含欄位內的表格與分頁。保留角色基本資料、性別、圖庫和其他角色分頁。請輸入'+(auth?'保管庫解鎖密碼':'本機清空密碼')+'，按確認後立即刪除上述項目。',async p=>{
  try{if(auth)await unlock(p,auth);else{const v=JSON.parse(raw);if(await open(await derive(p,un64(v.salt)),v,slot)!=='fields')throw Error()}}
  catch{throw Error('密碼不正確，未刪除任何欄位。')}
  });
  if(!ok)return;
  if(!allowed()||snapshot!==JSON.stringify(c.fields)||(!auth&&raw!==localStorage.getItem(slot)))return toast('資料或狀態已變動，已取消清空。');
- const before=c.fields,gender=c.gender,emptyFields=[];
- if(!c.gender&&genderDetected(c))c.gender=genderDetected(c);
- c.fields=emptyFields;
+ const before=c.fields,gender=c.gender,emptyFields=subset?c.fields.filter(f=>!subset.has(f.id)):[];
+ if(!subset&&!c.gender&&genderDetected(c))c.gender=genderDetected(c);
+ const wasUpdated=c.profileUpdated;c.profileUpdated=Date.now();c.fields=emptyFields;
  let done=false;
  try{done=await save()}finally{
- if(!done&&c.fields===emptyFields){c.fields=before;c.gender=gender}
+ if(!done&&c.fields===emptyFields){c.profileUpdated=wasUpdated;c.fields=before;c.gender=gender}
  if(C(id)===c&&location.hash===hash)render()
  }
- if(done){log('清空角色介紹欄位',id);toast('已清空「'+c.name+'」的介紹欄位。')}else toast('儲存失敗，已還原欄位。')
+ if(done){log(subset?'批次刪除欄位':'清空角色介紹欄位',id);toast('已刪除 '+total+' 個項目。')}else toast('儲存失敗，已還原欄位。')
  }finally{clearing=false}
  }
  return {startup,mount,preflight,deep,checkSave,verify,removed,counts,log,prefs,clearFields};
@@ -20051,7 +20105,7 @@ function mountArchiveTools(){
  if(reader){
   const toggle=archiveButton('專注閱讀',()=>reader.click());toggle.classList.add('mobile-focus-switch');body.prepend(toggle);
  }
- const choices=[...body.querySelectorAll('button:not([hidden])')],groups=[...body.querySelectorAll('details')],previous=new Map();
+ body.prepend(archiveButton('姓名與別名索引',ux.index));const choices=[...body.querySelectorAll('button:not([hidden])')],groups=[...body.querySelectorAll('details')],previous=new Map();
  const no=ocNode('p','找不到符合的工具。','note');
  const filter=archiveSearchInput('搜尋工具',v=>{
   const terms=searchTerms(v);
@@ -20500,6 +20554,221 @@ function folioMount(){
   }
  }
 }
+
+const ux=(()=>{
+const n=ocNode,b=archiveButton,root=document.documentElement;
+const can=()=>EDIT&&!PUB&&!saveBlocked&&!BUSY&&!ocSecurity.prefs().readonly;
+const char=()=>['char','ref'].includes(R.v)?person(R.id):null;
+const world=()=>['world','paro'].includes(R.v)?W(R.id):W(char()?.worldId);
+const pref=archivePrefs.readPlus??={};
+function panel(title,wide=false){const e=modal({title,wide,body:'<div class="ux-panel"></div>'});return [e,e.querySelector('.ux-panel')]}
+function input(type,value){const x=n('input');x.type=type;x.value=value;return x}
+function label(name,...kids){const x=n('label',name);x.append(...kids);return x}
+function check(name,on,fn){const x=input('checkbox','');x.checked=!!on;x.onchange=()=>fn(x.checked);const l=label('',x,document.createTextNode(name));l.className='ux-check';return l}
+function jump(h){if(h?.startsWith('#'))go(h.slice(1))}
+function styleBase(){const w=world();return skyNames.has(w?.vista?.theme)?w.vista.theme:skyNames.has(S.site.archiveArt)?S.site.archiveArt:'black'}
+function appearance(obj,isPerson){
+ const v=obj.vista||{},[e,h]=panel(obj.name+' · '+(isPerson?'角色配色':'世界觀美術'));
+ const sel=archiveSelect([['','跟隨全站'],...skyThemes],v.theme||'',()=>{},'版面主題');
+ let use=!!v.color,animate=!!v.animate,water=!!v.water;
+ const color=input('color',v.color||'#9a7048'),sample=n('div',obj.name,'ux-sample');color.setAttribute('aria-label','代表色');
+ const refresh=()=>{sample.dataset.skin=sel.value||skyDefault();sample.style.borderLeftColor=use?color.value:'transparent'};
+ if(!isPerson){h.append(label('版面主題',sel),sample,n('small','已手動選擇主題的訪客可按「跟隨全站與世界觀」還原。'));sel.onchange=refresh}
+ const toggle=check(isPerson?'使用角色代表色':'使用世界觀代表色',use,x=>{use=x;refresh()});
+ color.oninput=()=>{toggle.firstChild.checked=use=true;refresh()};h.append(toggle,color);refresh();
+ if(!isPerson)h.append(check('星光緩動與頁面淡入',animate,x=>animate=x),check('內文使用側邊 LOGO 作為淡色浮水印',water,x=>water=x),n('small','沿用已設定的第一張側邊 LOGO。請只使用有權使用的圖案。'));
+ h.append(b('套用並儲存',()=>{if(!can())return;obj.vista={color:use?color.value:'',...(!isPerson?{theme:sel.value,animate,water}:{})};if(!isPerson)delete archivePrefs.art;archiveSave();save();e.close();render()}))
+}
+function theme(){
+ const w=world(),c=char(),v=w?.vista||{},color=c?.vista?.color||v.color;
+ root.toggleAttribute('data-still',!!pref.still);
+ root.toggleAttribute('data-glide',!!v.animate&&!pref.still);
+ const main=app.querySelector('main');if(!main)return;
+ for(const k of ['--gold','--ac','--on-ac','--ux-color'])main.style.removeProperty(k);
+ if(/^#[0-9a-f]{6}$/i.test(color)){
+  const dark=root.style.colorScheme==='dark';let a=color;
+  for(let i=0;i<12&&(dark?lum(a)<.42:lum(a)>.115);i++)a='#'+a.slice(1).match(/../g).map(x=>Math.round(parseInt(x,16)*.83+(dark?43:0)).toString(16).padStart(2,'0')).join('');
+  main.style.setProperty('--gold',a);main.style.setProperty('--ux-color',color);main.style.setProperty('--ac',a);main.style.setProperty('--on-ac',dark?'#10111c':'white')
+ }
+}
+function art(main){
+ theme();const w=world(),c=char(),v=w?.vista||{};
+ if(!w)return;
+ const info=main.querySelector('.chead .info,.whead .in');
+ if(can()&&info)info.append(b(c?'角色配色':'世界觀美術',()=>appearance(c||w,!!c)));
+ if(v.water&&w.sideLogos){const src=sideImages(sideSettings(w.sideLogos)).find(Boolean);if(src){const img=n('img','','ux-water');img.alt='';img.src=U(src);main.prepend(img)}}
+ if(v.animate&&info){const fx=n('div','','ux-fx');fx.setAttribute('aria-hidden','true');for(let i=0;i<16;i++){let star=n('i','✦');star.style.cssText='left:'+(i*37%98)+'%;top:'+(i*67%90)+'%;animation-delay:-'+(i*.63)+'s';fx.append(star)}info.parentElement.append(fx)}
+ const a=main.querySelector('[data-world-audio]');
+ if(a&&!a.dataset.resume){
+  a.dataset.resume='yes';const k='oc-track:'+w.id+':'+a.src.slice(-56);
+  try{const v=JSON.parse(localStorage.getItem(k));if(v){a.volume=v.volume;if(v.time>0)a.currentTime=v.time}}catch{}
+  let last=0;function keep(e){if(e.type==='timeupdate'&&Date.now()-last<4000)return;last=Date.now();try{localStorage.setItem(k,JSON.stringify({time:a.ended?0:a.currentTime,volume:a.volume}))}catch{}}
+  for(const k of ['timeupdate','volumechange','pause','ended','seeked'])a.addEventListener(k,keep)
+ }
+}
+function organizer(main,c){
+ const host=main.querySelector('[data-sort="Fld"]');if(!host||!can()||!c||C(c.id)!==c)return;
+ const stamp=n('small');
+ function showStamp(){stamp.textContent=c.profileUpdated?'介紹編輯於 '+new Date(c.profileUpdated).toLocaleString('zh-TW',{dateStyle:'short',timeStyle:'short'}):''}
+ showStamp();
+ host.addEventListener('input',ev=>{if(ev.target.closest('.erow')&&EDIT&&!PUB){c.profileUpdated=Date.now();showStamp()}},true);
+ const bar=n('div','','ux-bar'),pins=archivePrefs.pinnedFields??={},pinned=new Set(pins[c.id]||[]);
+ const fields=()=>genderFieldList(c).filter(f=>!f._genderSlot);
+ const jumpTo=id=>{const x=[...host.children].find(r=>r.dataset.sid===id);if(x){sectionJumpScroll(x);x.querySelector('.k')?.focus({preventScroll:true})}};
+ function paint(){
+  bar.replaceChildren(b('欄位整理',organize),b('只看欄名',e=>{const state=host.classList.toggle('ux-short');e.currentTarget.textContent=state?'顯示內容':'只看欄名';host.querySelectorAll('.ux-unfold').forEach(x=>x.classList.remove('ux-unfold'))}));
+  bar.append(stamp);for(const f of fields())if(pinned.has(f.id))bar.append(b('◆ '+f.label,()=>jumpTo(f.id)))
+ }
+ paint();host.before(bar);
+ host.addEventListener('focusin',e=>{if(host.classList.contains('ux-short')){host.querySelector('.ux-unfold')?.classList.remove('ux-unfold');e.target.closest('.erow')?.classList.add('ux-unfold')}});
+ function organize(){
+ const [e,h]=panel('欄位整理 · '+c.name,true),q=input('search',''),list=n('div','','ux-list'),chosen=new Set(),all=fields(),count=n('small'),actions=n('div','','ux-row');
+ q.placeholder='搜尋欄名或內容';q.setAttribute('aria-label',q.placeholder);
+ const dest=archiveSelect([['','放在最後'],...all.map(f=>[f.id,'放在「'+f.label+'」前'])],'',()=>{},'目的位置');
+ const filtered=()=>all.filter(f=>(f.label+' '+f.value).toLowerCase().includes(q.value.toLowerCase().trim()));
+ const update=()=>count.textContent='已選 '+chosen.size+' / '+all.length;
+ function draw(){list.replaceChildren();for(const f of filtered()){
+ const row=n('div','','ux-row'),x=input('checkbox','');x.checked=chosen.has(f.id);x.setAttribute('aria-label','選取 '+f.label);x.onchange=()=>{x.checked?chosen.add(f.id):chosen.delete(f.id);update()};
+ const pin=b(pinned.has(f.id)?'取消釘選':'釘選',()=>{pinned.has(f.id)?pinned.delete(f.id):pinned.add(f.id);pins[c.id]=[...pinned];archiveSave();paint();draw()});
+ const name=b((f.kind==='heading'?'§ ':'')+(f.label||'未命名'),()=>{e.close();jumpTo(f.id)});name.style.flex='1';row.append(x,name,pin);list.append(row)
+ }update()}
+ async function execute(mode){
+ if(!chosen.size||!can()||C(c.id)!==c)return toast('請先選取欄位');
+ if(mode==='delete'){e.close();return ocSecurity.clearFields(c.id,new Set(chosen))}
+ if(mode==='move'&&chosen.has(dest.value))return toast('目的位置不能在已選欄位內');
+ await flushInlineSave();if(!can()||!e.isConnected||C(c.id)!==c)return;
+ const before=c.fields,rows=genderFieldList(c),selected=rows.filter(f=>chosen.has(f.id)&&!f._genderSlot);
+ let result=rows.filter(f=>mode!=='move'||!chosen.has(f.id)),idx=dest.value?result.findIndex(f=>f.id===dest.value):result.length;
+ if(idx<0)return toast('位置已變動，請重新開啟');
+ result.splice(idx,0,...selected.map(f=>mode==='move'?f:{...JSON.parse(JSON.stringify(f)),id:uid(),label:f.label+'（副本）'}));
+ const pos=c.genderPosition,virtual=result.findIndex(f=>f._genderVirtual);if(virtual>=0)c.genderPosition=virtual;
+ const next=result.filter(f=>!f._genderVirtual).map(f=>{const {_genderSlot,...rest}=f;return rest});
+ const then=c.profileUpdated;c.profileUpdated=Date.now();c.fields=next;e.close();if(!await save()&&c.fields===next){c.profileUpdated=then;c.fields=before;c.genderPosition=pos;toast('儲存失敗，已還原')}render()
+ }
+ q.oninput=draw;actions.append(count,b('全選搜尋結果',()=>{filtered().forEach(f=>chosen.add(f.id));draw()}),b('取消全選',()=>{chosen.clear();draw()}));
+ h.append(q,actions,list,n('small','釘選保存在此裝置。選取大標題只處理標題本身。性別欄位保留。'),dest);
+ const row=n('div','','ux-row');row.append(b('移動',()=>execute('move')),b('複製',()=>execute('copy')),b('刪除所選…',()=>execute('delete')));h.append(row);draw()
+ }
+}
+function aliases(c){
+ const a=[c.name,c.subtitle,...ocFields(c).filter(f=>/^(本名|姓名|別名|舊名|原名|暱稱|外文名|英文名|稱號|外號|日文名|真名)$/.test(f.label)&&!f.long).map(f=>f.value)];
+ return [...new Set(a.filter(x=>typeof x==='string'&&!/[{}<>[\]]/.test(x)).flatMap(x=>x.split(/[、，,；;／/\n]/)).map(x=>x.trim()).filter(x=>x&&x.length<80))]
+}
+function preview(c){
+ const [e,h]=panel(c.name);h.append(n('small',W(c.worldId)?.name||''),n('p',aliases(c).slice(1).join(' · ')));
+ for(const f of ocFields(c).filter(x=>!x.kind&&!x.long&&x.value&&!/[{}<>]/.test(x.value)).slice(0,5))h.append(n('div',f.label+'　'+String(f.value).slice(0,110)));
+ h.append(b('開啟角色頁',()=>{e.close();jump(profileLink(c))}))
+}
+function index(){
+ const [e,h]=panel('姓名與別名索引'),q=input('search',''),ls=n('div','','ux-list'),data=allPeople().map(c=>[c,aliases(c)]);
+ let exact=false;q.placeholder='搜尋姓名、別名、稱號或外文名';
+ const clean=s=>s.normalize('NFKC').toLowerCase().trim();
+ function draw(){ls.replaceChildren();const v=clean(q.value);for(const [c,names] of data){
+ const match=names.find(a=>exact?clean(a)===v:clean(a).includes(v));if(v&&!match)continue;
+ ls.append(b(c.name+(match&&match!==c.name?' · '+match:'')+'　／　'+(W(c.worldId)?.name||''),()=>{e.close();preview(c)}))
+ }if(!ls.children.length)ls.append(n('small','沒有符合的姓名'))}
+ q.oninput=draw;h.append(q,check('完全相符',false,x=>{exact=x;draw()}),ls);draw()
+}
+function trail(c){
+ const [e,h]=panel(c.name+' · 出場與設定核對',true),byID=new Set(),issues=[],hits=[],probably=[];
+ for(const p of S.chars)for(const t of p.tabs||[])if(t.type==='articles')for(const a of t.items||[])if(a.with?.includes(c.id))byID.add('a:'+a.id);
+ const years=ocFields(c).filter(f=>/^(出生|出生日期|出生年份|出生年|生日|生年月日)$/.test(f.label)&&!f.long).map(f=>tlDate(f.value)).filter(x=>x&&Math.abs(x.y)>0);
+ const names=aliases(c).filter(x=>x.length>=2);
+ for(const w of S.worlds){
+ const bm=tlBirths(w),birth=bm.get(c.id);
+ if(birth?.conflict)issues.push(w.name+' · 有多筆不一致的出生紀錄');
+ if(birth&&!birth.conflict&&years.some(d=>d.era===birth.era&&d.y!==birth.y))issues.push(w.name+' · 介紹與時間線出生年份不同');
+ for(const ev of w.events||[])if(ev.chars?.includes(c.id)){
+ byID.add('e:'+ev.id);const at=tlDate(ev.date),age=tlYears(birth?.conflict?null:birth||years[0],at);
+ if(age==='尚未出生')issues.push(w.name+' · '+ev.title+' 早於出生日期');
+ const stated=String(ev.title).match(/(?:滿|年滿|時年)\s*(\d+)\s*歲/);
+ if(stated&&ev.chars.length===1&&/^\d+ 歲$/.test(age)&&Number(stated[1])!==parseInt(age))issues.push(ev.title+' · 依生日計算為 '+age)
+ }}
+ for(const t of ocTargets()){
+ if(!['世界觀','時間線','角色設定','文章','世界設定','角色'].includes(t.type)||t.key==='c:'+c.id)continue;
+ const text=(t.name+' '+(t.body||'')).replace(/\{\{mask:[^}]*\}\}/g,'');
+ if(byID.has(t.key)||text.includes('[[c:'+c.id+']]')||text.includes('[[ref:'+c.id+':'))hits.push(t);
+ else if(names.some(v=>text.includes(v)))probably.push(t)
+ }
+ h.append(n('strong','日期提醒 · '+issues.length),n('small',issues.join(' ／ ')||'可比對的日期中未發現衝突。未填日期或不同紀年會略過。'));
+ for(const [title,items] of [['已標記或引用',hits],['可能提及 · 姓名或別名至少兩字',probably]]){
+ h.append(n('strong',title+' · '+items.length));
+ for(const t of items){const w=S.worlds.find(w=>t.href.startsWith('#w-'+w.id+'-'));h.append(b([w?.name,t.type,t.name].filter(Boolean).join(' ／ '),()=>{e.close();ocOpenTarget(t)}))}
+ }
+}
+function periods(c){
+ const [e,h]=panel(c.name+' · 時期與版本',true),rows=[{name:'目前設定',body:ocFields(c).filter(f=>f.value&&!/[{}]/.test(f.value)).map(f=>f.label+'　'+f.value).join('\n')},...(S.ocEvolution?.periods||[]).filter(p=>p.person===c.id).map(p=>({name:p.name,body:[p.date,...Object.entries(p.fields||{}).map(([k,v])=>k+'　'+v)].filter(Boolean).join('\n')}))],opts=rows.map((r,i)=>[String(i),r.name]);
+ const related=allPeople().filter(x=>x.id!==c.id&&((x.paroOf||x.id)===(c.paroOf||c.id)||c.worldPair&&x.worldPair===c.worldPair||(S.ocParallelGroups||[]).some(g=>g.members?.some(m=>m.id===c.id)&&g.members?.some(m=>m.id===x.id))));
+ for(const x of related){opts.push([String(rows.length),x.name+' · '+(W(x.worldId)?.name||'分支')]);rows.push({name:x.name,body:ocFields(x).filter(f=>f.value&&!/[{}]/.test(f.value)).map(f=>f.label+'　'+f.value).join('\n')})}
+ const grid=n('div','','ux-pair');h.append(n('small','左右切換比對。現有檔案以文字摘要顯示，略過遮蔽與特殊區塊。'),grid);
+ for(let i=0;i<Math.min(2,rows.length);i++){
+ const col=n('div'),body=n('div','','ux-body'),tools=n('div','','ux-row');
+ function draw(v){const row=rows[v];body.textContent=row.body||'尚無文字';tools.replaceChildren();}
+ col.append(archiveSelect(opts,String(i),draw,'版本 '+(i+1)),tools,body);grid.append(col);draw(i)
+ }
+ if(can())h.append(b('管理角色時期',()=>{e.close();evolution.periods(c)}))
+}
+function links(main,c){
+ if(c){const bar=n('div','','ux-row ux-profile');bar.append(b('出場與核對',()=>trail(c)));
+ if(can()||S.ocEvolution?.periods?.some(p=>p.person===c.id)||c.worldPair||c.paroOf||S.chars.some(x=>x.paroOf===c.id)||(S.ocParallelGroups||[]).some(g=>g.members?.some(m=>m.id===c.id)))bar.append(b('時期與版本',()=>periods(c)));
+ main.querySelector('.chead .info')?.append(bar)}
+ if(EDIT&&!PUB)return;
+ const names=new Map();
+ for(const x of allPeople())if(x.name?.length>=2&&x.id!==c?.id)names.set(x.name,names.has(x.name)?null:x);
+ const keys=[...names.keys()].filter(k=>names.get(k)).sort((a,b)=>b.length-a.length);
+ if(!keys.length)return;
+ const re=new RegExp(keys.map(x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&')).join('|'),'gu');
+ for(const area of main.querySelectorAll('.prose,.dl dd')){
+ const walk=document.createTreeWalker(area,NodeFilter.SHOW_TEXT),nodes=[];while(walk.nextNode()){const a=walk.currentNode;if(!a.parentElement.closest('a,button,summary,.m-mask,textarea,code,pre,script,style,svg,.wy,[contenteditable=true]'))nodes.push(a)}
+ for(const a of nodes){let i=0;const text=a.nodeValue,frag=document.createDocumentFragment();for(const m of text.matchAll(re)){const x=names.get(m[0]);if(!x||/^[a-z]+$/i.test(m[0])&&(/[a-z]/i.test(text[m.index-1]||'')||/[a-z]/i.test(text[m.index+m[0].length]||'')))continue;
+ const el=n('button',m[0],'ux-mention');el.type='button';el.onclick=()=>preview(x);frag.append(text.slice(i,m.index),el);i=m.index+m[0].length}
+ if(i){frag.append(text.slice(i));a.replaceWith(frag)}
+ }}
+}
+let frame=0;
+function progress(){
+ frame=0;const p=app.querySelector('.ux-progress');if(!p)return;
+ const max=pageScrollLimit(),pct=max?Math.min(1,Math.max(0,scrollY/max)):0;p.style.transform='scaleX('+pct+')';
+ if(max>300&&scrollY>80&&!EDIT){const k='oc-position:'+location.hash.split('~')[0];try{sessionStorage.setItem(k,String(pct))}catch{}}
+}
+addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(progress)},{passive:true});
+function reader(main,c){
+ const rd=main.querySelector('.iii-reader>div');if(!rd)return;
+ const page=location.hash.split('~')[0]||'#',marks=archivePrefs.readMarks??=[];
+ const settings=n('details','','ux-settings');settings.append(n('summary','閱讀偏好與書籤'));
+ const box=n('div','','ux-panel');settings.append(box);rd.append(settings);
+ function apply(){
+ root.style.setProperty('--ux-line',String(pref.line||1.9));root.style.setProperty('--ux-space',(pref.space||0)+'em');
+ root.toggleAttribute('data-typeset',!!(pref.line||pref.space));root.toggleAttribute('data-quiet',!!pref.quiet&&EDIT&&!PUB);
+ root.toggleAttribute('data-still',!!pref.still);archiveReading()
+ }
+ function option(title,pairs,k){box.append(label(title,archiveSelect(pairs,String(pref[k]??''),v=>{pref[k]=v;archiveSave();apply()},title)))}
+ option('行距',[['','預設'],['1.6','緊湊'],['1.95','舒適'],['2.3','寬鬆']],'line');
+ option('字距',[['','預設'],['0.04','微寬'],['0.1','寬鬆']],'space');
+ box.append(label('閱讀寬度',archiveSelect([['','預設'],['narrow','窄版'],['wide','寬版']],archivePrefs.width||'',v=>{archivePrefs.width=v;archiveSave();apply()},'閱讀寬度')));
+ box.append(check('省電 · 關閉裝飾動畫',pref.still,v=>{pref.still=v;archiveSave();apply()}));
+ if(EDIT&&!PUB)box.append(check('專注寫作 · 隱藏頁首圖與延伸工具',pref.quiet,v=>{pref.quiet=v;archiveSave();apply()}));
+ box.append(b('姓名與別名索引',index));
+ const line=n('div','','ux-progress');line.setAttribute('aria-hidden','true');main.append(line);
+ function resume(){let pos;try{pos=+sessionStorage.getItem('oc-position:'+page)}catch{}if(pos>0)scrollTo(0,pos*pageScrollLimit());else toast('此分頁尚無閱讀紀錄')}
+ const list=n('div','','ux-panel');function draw(){list.replaceChildren();for(const v of marks){
+ const row=n('div','','ux-row');row.append(b(v.name+' · '+Math.round(v.pos*100)+'%',()=>{rd.parentElement.open=false;jump(v.page);requestAnimationFrame(()=>scrollTo(0,pageScrollLimit()*v.pos))}),b('移除',()=>{marks.splice(marks.indexOf(v),1);archiveSave();draw()}));list.append(row)
+ }}
+ function mark(){const pos=Math.min(1,Math.max(0,scrollY/Math.max(1,pageScrollLimit()))),name=prompt('書籤名稱（只存於此裝置）',c?.name||world()?.name||S.site.title);if(!name?.trim())return;marks.unshift({page,name:name.trim().slice(0,80),pos});archiveSave();draw();toast('已加入書籤')}
+ box.append(b('收藏閱讀位置',mark),b('接續閱讀',resume),list);draw();apply();
+ const dock=n('nav','','ux-dock');dock.setAttribute('aria-label','閱讀快捷列');dock.append(b('首頁',()=>go('')),b('搜尋',archiveSearch),b('人名',index),b('書籤',()=>{rd.parentElement.open=true;settings.open=true;list.scrollIntoView({block:'nearest'})}));main.append(dock);
+ if(!EDIT&&!page.includes('~')&&!location.hash.includes('~')&&page!=='#'){
+ let last;try{last=+sessionStorage.getItem('oc-position:'+page)}catch{}
+ if(last>.04&&last<.98){const btn=b('接續 '+Math.round(last*100)+'%',()=>{scrollTo(0,last*pageScrollLimit());btn.remove()});btn.classList.add('ux-resume');main.append(btn);setTimeout(()=>btn.remove(),8500)}
+ }
+ requestAnimationFrame(progress)
+}
+function mount(){
+ const m=app.querySelector('main');if(!m||m.classList.contains('folio-gate'))return;
+ const c=char();art(m);reader(m,c);links(m,c);if(c)organizer(m,c)
+}
+return {mount,theme,styleBase,index}
+})();
 
 ocSecurity.startup();
 }
