@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t9+E+xAAPCDy3LP/YBCUwvGKilFzjgEkCYxQjUqulVA=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta id="oc-csp" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mBDzZCMrKW+A3B7n5E7kgUFmawsxfJ8PoVFm23bSNV8=' 'sha256-QDwkrMU7xzP5T6UXq7/ytY/BmWiH7m75ZVr6tB1boGw=' 'sha256-rzUWV8FnajcOv480z8+Pp0rJBplH7s3iiSCZd2KiobE=' 'sha256-qeJn120wmg2BP8BW6VmhIpAaJ99MZstCiEz35dETTOg=' 'sha256-I5nNuegQEFoHDaSGWjPZv9Pe7NSawNFVUz/pGWqbB0A=' 'sha256-fFJea8i0GNJuB+kLSTsH+sUUHszsVHIDgpieTBrzXx0=' 'sha256-OxrdJgfxQTS1xBsI7TvjymcTpRHljYEtVCvFeuAgtGk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://font.emtech.cc https://fontsapi.zeoseven.com https://cdn.jsdelivr.net/gh/max32002/ https://raw.githubusercontent.com/google/fonts/ data:; img-src 'self' https: http: data: blob:; media-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>薩摩不耶總會</title>
@@ -15329,6 +15329,26 @@ html[data-archive-art=ken] #app main .wcard>.wb{border-top:4px double #91baff}
 html:is([data-archive-art=ken],[data-archive-art=gt]) #app main>.hero .archive-finder-open{border-left:4px solid var(--stripe);box-shadow:0 6px 16px #0003}
 @media(max-width:760px){html:is([data-archive-art=ken],[data-archive-art=gt]) #app main>.hero .sky-picture{width:100%;right:0}.sky-picture .ux-fx svg{height:var(--art-h);width:100%}}
 @media(min-width:680px){dialog.sky-gallery{width:min(94vw,755px)}.sky-gallery .sky-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><style>.sky-live{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.sky-live span{position:absolute;width:var(--sz);height:var(--sz);animation:var(--motion) var(--t) ease-in-out var(--delay) infinite}
+.sky-live .dawn{--motion:dawnPulse;width:58%;height:auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fffdd4ae,transparent 64%),repeating-conic-gradient(#fff5b642 0 2deg,transparent 3deg 12deg);mask-image:radial-gradient(black 15%,transparent 69%)}
+.sky-live .fireseed{--motion:seedLift;background:#fffacd;border-radius:90% 20%;box-shadow:0 0 7px 2px #ffb13b}
+.sky-live .glint{--motion:glitter;background:#fff;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%)}
+.live-star .glint{background:#663112}
+.sky-live .silk{--motion:silverFlow;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 6px #98cfff}
+.sky-live .comet{--motion:skyShoot;height:3px;background:linear-gradient(90deg,#fff,#be6121,transparent);box-shadow:0 1px 6px #fff7b1}
+.comet:before{content:'';position:absolute;width:8px;height:8px;top:-3px;background:white;border-radius:50%;box-shadow:0 0 6px #ab5a11}
+.sky-live .mist{--motion:mistCross;height:auto;animation-direction:alternate}
+.sky-live .mist:nth-child(even){animation-direction:alternate-reverse}
+.sky-live .mist svg{width:100%;height:auto;display:block}
+@keyframes dawnPulse{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.86)}50%{opacity:.98;transform:translate(-50%,-50%) scale(1.13) rotate(10deg)}}
+@keyframes seedLift{0%{opacity:0;transform:translateY(15px)}35%{opacity:1}100%{opacity:0;transform:translate(34px,-170px) rotate(90deg)}}
+@keyframes glitter{0%,100%{opacity:.12;transform:scale(.32)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+@keyframes silverFlow{0%,100%{opacity:.25;transform:translateX(-75%) scaleX(.4)}50%{opacity:1;transform:translateX(-18%) scaleX(1.2)}}
+@keyframes skyShoot{0%{opacity:0;transform:translate(15%,-12px) rotate(-32deg)}10%{opacity:1}34%,100%{opacity:0;transform:translate(-125%,90px) rotate(-32deg)}}
+@keyframes mistCross{from{transform:translate(-90%,0);opacity:.48}to{transform:translate(0,-9px);opacity:1}}
+html[data-still] .sky-live{display:none}
+@media(prefers-reduced-motion:reduce){.sky-live{display:none}}
 </style></head>
 <body>
 <div id="app"><p class="boot">載入中…</p></div>
@@ -19049,6 +19069,26 @@ function archiveArtApply(){
  const hero=app.querySelector('main>.hero.oc-library-hero');
  const picture=hero?.querySelector('.sky-picture');
  if(picture)picture.replaceChildren(...(ux.signature.has(m)?[ux.scenery(m)]:[]));
+ if(picture&&['sun','moon','star','cloud'].includes(m)){
+ const layer=document.createElement('div');layer.className='sky-live live-'+m;picture.append(layer);
+ function add(cls,x,y,t,num,size){
+ const a=document.createElement('span');a.className=cls;a.style.cssText='left:'+x+'%;top:'+y+'%;--t:'+t+'s;--delay:-'+(num*.713%t)+'s;--sz:'+size+'px';layer.append(a)}
+ if(m==='sun'){
+ add('dawn',58,45,4,2,0);
+ for(let i=0;i<26;i++)add('fireseed',23+i*37%76,45+i*19%55,3.3+i%4,i,3+i%5)
+ }else if(m==='moon'){
+ for(let i=0;i<17;i++)add('glint',4+i*29%72,5+i*17%49,2+i%3,i,7+i%5*2);
+ for(let i=0;i<8;i++)add('silk',38+i%3*2,74+i*3,2.7+i%3,i,25+i*19%80)
+ }else if(m==='star'){
+ for(let i=0;i<6;i++)add('comet',i%2?92-i*2:30-i*3,6+i*13,4.3,i,80+i*10);
+ for(let i=0;i<14;i++)add('glint',i%2?77+i*3%22:4+i*7%22,9+i*31%77,2.6,i,12+i%4*4)
+ }else{
+ for(let i=0;i<4;i++){
+ add('mist',i%2?70:26,14+i*20,6+i,i,80+i*22);
+ layer.lastChild.innerHTML='<svg viewBox="0 0 150 40" fill="none" stroke="#548b9e" stroke-width="1.5" stroke-linecap="round"><path fill="#fcffff" d="M2 28h44a12 12 0 1 1 8-21 19 19 0 0 1 34 8 10 10 0 1 1 9 13h50Z"/><path d="M20 35h70m-71-14h26a5 5 0 1 0-4-7m18 5h11a6 6 0 1 0-4-8m24 10h44"/></svg>'
+ }}
+ }
+
  if(hero&&!ornPrefs().folioSky)hero.classList.toggle('folio-sky',r.hasAttribute('data-sky'));
  const b=app.querySelector('.sky-switch');
  if(b){
